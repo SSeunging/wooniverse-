@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1421">
+<title>힘의 합성 · 역학과 에너지</title>
+<style>
+:root{color-scheme:dark;--page:#0c1320;--panel:#101b2c;--ink:#f2f7ff;--muted:#acbbcf;--outline:#31415b;--lime:#c8f781;--blue:#65d8ff;--orange:#ffb66e;--pink:#fa99d9;--mono:Consolas,ui-monospace,monospace;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 70% -65%,#183552 0%,transparent 65%),var(--page);word-break:keep-all}button,input,select{font:inherit}button,select{cursor:pointer}button,select{color:var(--ink);border:1px solid var(--outline);border-radius:8px;background:#18253a;min-height:38px;padding:6px 11px;font-weight:700}button:hover,select:hover{border-color:#9bb8d7;background:#223350}button:disabled{cursor:default;opacity:.42}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px}[hidden]{display:none!important}.shell{width:min(1720px,100%);min-height:100svh;margin:auto;padding:0 clamp(16px,3.4vw,59px);display:flex;flex-direction:column}.top,.topbuttons,.footer,.footerButtons,.tabs,.visualBar,.labTools,.paperBar,.liveControls{display:flex;align-items:center;gap:8px}.top,.footer,.visualBar,.paperBar{justify-content:space-between}.top{min-height:66px;border-bottom:1px solid var(--outline)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:-.045em}.brand i{display:grid;place-items:center;width:36px;height:36px;background:var(--lime);color:#101d28;border-radius:10px;font:800 25px var(--mono);font-style:normal}.brand small{color:var(--muted);font-size:14px;font-weight:650;padding-left:12px;border-left:1px solid var(--outline)}.topbuttons button,.labTools button,.paperBar button{font-size:14px}.course{padding:12px 0;border-bottom:1px solid var(--outline)}.tabs{gap:7px;margin-bottom:10px}.tabs button{min-height:35px;padding:5px 11px;font-size:14px;background:none}.tabs button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#252f2e}.steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px}.steps button{background:none;border:0;border-top:2px solid var(--outline);border-radius:0;text-align:left;font-size:14px;min-height:34px;color:var(--muted);padding:6px 1px 0}.steps button[aria-current=step]{border-color:var(--lime);color:var(--lime)}.steps button:hover{color:white}
+main{flex:1;display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.45fr);gap:clamp(23px,3.3vw,62px);padding:clamp(19px,3.5vh,44px) 0;align-items:center}.copy{min-width:0}.kicker{margin:0 0 12px;color:var(--lime);font-size:14px;font-weight:750;letter-spacing:.025em}.kicker:before{content:'';display:inline-block;width:22px;height:2px;background:var(--lime);margin:0 8px 4px 0}h1{margin:0 0 14px;font-size:clamp(40px,4.1vw,75px);line-height:1.12;letter-spacing:-.085em}h1 em{display:block;color:var(--lime);font-style:normal}h1:focus{outline:none}.lead{margin:0;color:#e4ebf8;font-size:clamp(17px,1.44vw,25px);line-height:1.63;letter-spacing:-.045em}.callout{padding:13px 0 0;margin-top:18px;border-top:1px solid var(--outline);color:var(--muted);line-height:1.6;font-size:clamp(15px,1.17vw,20px);letter-spacing:-.035em}.callout b{display:block;margin-bottom:4px;color:var(--ink);font-weight:800;font-size:15px}.callout p{margin:0}.formula{font:700 clamp(17px,1.53vw,24px) var(--mono);letter-spacing:-.035em;color:var(--lime);margin:9px 0 0;line-height:1.55}
+.workspace{min-width:0}.visual{border:1px solid #304360;border-radius:18px;overflow:hidden;background:#101b2d;box-shadow:0 18px 40px -33px #02040d}.visualBar{padding:12px 15px 11px;background:linear-gradient(95deg,#152338,#172843);border-bottom:1px solid #33445c}.visualBar h2{margin:0;font-size:clamp(16px,1.45vw,23px);letter-spacing:-.045em}.visualBar button{font-size:13px;min-height:32px;white-space:nowrap}.plot{height:clamp(245px,34vh,395px);position:relative;background:radial-gradient(ellipse at 46% 62%,#233650,#101a2c 74%);overflow:hidden}.plot canvas{height:100%;width:100%;display:block;touch-action:pan-y}.plot canvas.drag{cursor:grab}.plot canvas.drag:active{cursor:grabbing}.overlay{position:absolute;bottom:9px;left:13px;z-index:1;color:#ddedfa;background:#111b2ae8;padding:3px 7px;border-radius:4px;font-size:12px;pointer-events:none}.legend{background:#121e30;padding:8px 15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #2c3f59;color:#dee9fb;font-size:13px}.legend span{white-space:nowrap}.legend i{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--dot)}.labTools{flex-wrap:wrap;border-top:1px solid #293c56;background:#142034;padding:7px 13px}.labTools:empty{display:none}.labTools button,.liveControls button,.liveControls select{min-height:33px}.labTools button[aria-pressed=true],.liveControls button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#242f35}.liveControls{align-items:stretch;flex-wrap:wrap;padding:8px 11px;margin-top:9px;border-radius:10px;border:1px solid var(--outline);background:#121d2d}.liveControls:empty{display:none}.range{flex:1 1 157px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:2px 6px}.range label{font-size:13px;font-weight:750}.range output{color:var(--lime);text-align:right;font:700 13px var(--mono)}.range input{grid-column:1/-1;margin:0;width:100%;height:18px;accent-color:var(--lime)}.selectlabel{display:flex;align-items:center;gap:8px;margin:0 4px;font-size:14px}.liveControls button,.liveControls select{font-size:13px}
+.meters{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--outline);border-radius:10px;margin-top:9px;background:#111d2e}.meters:empty{display:none}.meter{min-width:0;padding:8px 11px}.meter+.meter{border-left:1px solid var(--outline)}.meter span{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}.meter b{font-family:var(--mono);font-size:clamp(15px,1.55vw,24px);line-height:1.2;overflow-wrap:anywhere}.meter i{font-size:12px;color:#c2d0e0;font-style:normal;margin-left:4px;white-space:nowrap}.paper{margin-top:12px;border:1px solid var(--outline);border-radius:12px;background:#111c2d}.paperBar{padding:8px 12px}.paperBar button:first-child{min-height:31px}.paperBar h2{font-size:15px;margin:0}.paperBar .paperCount{font:12px var(--mono);color:var(--muted);margin-left:auto}.paperBody{padding:0 12px 9px}.q{margin:0;padding:7px 0;line-height:1.48;font-size:clamp(14px,1.15vw,19px);border-top:1px solid #2f3c52}.q small{display:inline-block;min-width:30px;padding-right:5px;color:var(--lime);font:800 13px var(--mono)}.q button{min-height:26px;padding:0 8px;margin:1px 3px;font-size:.9em;border:1px dashed #98accc;color:#edf3ff}.q button[aria-pressed=true]{background:var(--lime);color:#13212a;border-style:solid;border-color:var(--lime)}.paperActions{display:flex;gap:7px;margin-top:5px}.paperActions button{font-size:13px;min-height:30px}
+.footer{border-top:1px solid var(--outline);padding:10px 0 13px}.footer span{color:var(--muted);font-size:13px}.footer span b{color:var(--ink);font:800 18px var(--mono)}.footer button{min-height:40px;padding-inline:15px}.primary{color:#152021;background:var(--lime);border-color:var(--lime)}.primary:hover{background:#d9ffa9;border-color:#d9ffa9}.termList,.activities{padding:16px;display:grid;gap:10px}.term,.activity{padding:10px 12px;background:#192a42;border:1px solid #3a4e67;border-radius:9px;font-size:clamp(15px,1.25vw,21px);line-height:1.5}.term b,.activity b{display:block;color:var(--lime);margin-bottom:4px}.term p,.activity p{margin:0}.termPair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.activities{grid-template-columns:1fr 1fr}.activity button{margin-top:7px;font-size:14px;min-height:34px}dialog{width:min(440px,93vw);border:1px solid #586989;border-radius:15px;background:#162238;color:var(--ink);padding:19px}dialog::backdrop{background:#080d16c9}dialog h2{margin:0 0 10px}dialog p{display:flex;align-items:center;justify-content:space-between}kbd{color:var(--lime);background:#253652;padding:4px 8px;border-radius:4px;font:14px var(--mono)}
+@media(max-height:820px) and (min-width:901px){.top{min-height:54px}.course{padding:8px 0}.tabs{margin-bottom:6px}main{padding:13px 0}.plot{height:28vh;min-height:190px}.paper{margin-top:8px}.paperBar{padding-block:5px}.callout{margin-top:13px;padding-top:9px}.footer{padding-block:7px}.visualBar{padding-block:8px}h1{font-size:clamp(38px,3.7vw,64px)}}
+@media(max-width:1050px){main{gap:20px}.shell{padding-inline:18px}.steps button{font-size:13px}.legend{gap:7px;font-size:12px}.liveControls{padding:5px}}
+@media(max-width:750px){.shell{padding:0 12px}.top{min-height:53px}.brand{font-size:18px;gap:8px}.brand i{width:30px;height:30px}.brand small,.footer .keyHint{display:none}.topbuttons button{padding-inline:8px;font-size:12px}.course{padding-block:8px}.steps{display:flex;flex-wrap:wrap;gap:4px 10px}.steps button{min-height:24px;padding:3px 2px;font-size:12px}.tabs{gap:4px;margin-bottom:6px}.tabs button{font-size:12px;min-height:31px}.plot{height:clamp(221px,32vh,330px)}main{display:block;padding:16px 0}.copy{margin-bottom:14px}h1{font-size:clamp(34px,7vw,50px);margin-bottom:9px}h1 em{display:inline}h1 em:before{content:' '}.lead{font-size:17px}.callout{margin-top:9px;padding-top:7px}.range{flex-basis:136px}.activities{grid-template-columns:1fr}.meter{padding:7px}.footer button{min-height:36px}.legend{font-size:11px}}
+
+@media(min-width:901px) and (max-height:820px){
+  .top{min-height:50px}.topbuttons button{min-height:33px}.course{padding:6px 0}.tabs button{min-height:30px}.steps button{min-height:27px}
+  .plot{height:28vh;min-height:180px}.visualBar{padding:5px 12px}.legend{padding-block:5px}.labTools{padding-block:5px}.liveControls .range{flex-basis:115px}
+  .meter{padding-block:5px}.meters,.liveControls{margin-top:6px}.footer{padding-block:5px}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><i aria-hidden="true">↗</i>힘의 합성<small>Ⅰ 시공간과 운동 · 힘과 운동</small></div><div class="topbuttons"><button type="button" id="shortcuts">단축키</button><button type="button" id="full">전체 화면</button></div></header>
+<nav class="course" aria-label="수업 목차"><div class="tabs" id="periods"></div><div class="steps" id="steps"></div></nav>
+<main>
+  <section class="copy" aria-labelledby="title"><p class="kicker" id="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p><div class="callout"><b id="promptTitle"></b><p id="prompt"></p><div class="formula" id="formula"></div></div></section>
+  <div class="workspace">
+    <section class="visual" aria-labelledby="visualTitle"><div class="visualBar"><h2 id="visualTitle"></h2><button type="button" id="view" hidden>입체 보기</button></div>
+      <div class="plot" id="plot"><canvas id="vectorCanvas" role="img" aria-label="힘의 벡터 시각화"></canvas><canvas id="motionCanvas" role="img" aria-label="물체의 운동과 작용하는 힘"></canvas><canvas id="extraCanvas" role="img" aria-label="스타팅 블록에서 힘의 성분과 알짜힘"></canvas><span id="overlay" class="overlay" hidden></span></div>
+      <div id="staticPanel" hidden></div><div id="legend" class="legend" hidden></div><div id="labTools" class="labTools"></div>
+    </section>
+    <div id="controls" class="liveControls" aria-label="실험 변인"></div><div id="meters" class="meters"></div>
+    <section id="paper" class="paper" aria-labelledby="paperTitle" hidden><div class="paperBar"><h2 id="paperTitle">학습지와 연결</h2><span id="paperCount" class="paperCount"></span><button type="button" id="paperToggle" aria-controls="paperBody" aria-expanded="false">학습지 보기</button></div>
+      <div id="paperBody" class="paperBody" hidden><div id="paperQuestions"></div><div class="paperActions"><button type="button" id="reveal">다음 답 공개</button><button type="button" id="hide">이 장면 답 가리기</button></div></div>
+    </section>
+  </div>
+</main>
+<footer class="footer"><span><b id="progress"></b> <span class="keyHint">　·　방향키로 이동</span></span><div class="footerButtons"><button type="button" id="back">이전</button><button type="button" id="next" class="primary">다음 장면</button></div></footer>
+</div>
+<dialog id="help"><h2>수업 단축키</h2><p>이전 · 다음 장면 <kbd>← · →</kbd></p><p>재생 · 멈춤 <kbd>Space</kbd></p><p>다음 빈칸의 답 공개 <kbd>R</kbd></p><p>전체 화면 전환 <kbd>F</kbd></p><form method="dialog"><button>닫기</button></form></dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  const colors = {
+    a: '#65d8ff',
+    b: '#ffb66e',
+    result: '#c6f676',
+    balance: '#fa99d9',
+    axes: '#8d9abc',
+    guides: '#94a4ce'
+  };
+  const origin = {x: 0, y: 0};
+  const toRadians = Math.PI / 180;
+  const epsilon = 1e-8;
+  const vector = (n, degrees) => ({x: n * Math.cos(degrees * toRadians), y: n * Math.sin(degrees * toRadians)});
+  const length = ({x, y}) => Math.hypot(x, y);
+  const sum = (a, b) => ({x: a.x + b.x, y: a.y + b.y});
+  const magnitude = value => Math.max(0, Number(value) || 0);
+  const angle = value => ((Number(value) || 0) % 360 + 360) % 360;
+
+  window.createForceSim = function createForceSim(canvas) {
+    const context = canvas.getContext('2d');
+    let camera, point3, lastLabels = [];
+
+    function projection(width, height, scale, view3d, yaw) {
+      const cx = width * .5;
+      const cy = height * .5;
+      if (!view3d) {
+        return (x, y, z = 0) => ({x: cx + x * scale, y: cy - y * scale});
+      }
+      const pitch = .49;
+      const sinYaw = Math.sin(yaw), cosYaw = Math.cos(yaw);
+      const sinPitch = Math.sin(pitch), cosPitch = Math.cos(pitch);
+
+      // A physical vector stays in the xy plane while the camera rotates around it.
+      if (window.THREE) {
+        if (!camera) {
+          camera = new window.THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100);
+          point3 = new window.THREE.Vector3();
+        }
+        const aspect = width / height;
+        camera.left = -aspect;
+        camera.right = aspect;
+        camera.updateProjectionMatrix();
+        camera.position.set(10 * sinYaw * cosPitch, -10 * sinPitch, 10 * cosYaw * cosPitch);
+        camera.lookAt(0, 0, 0);
+        camera.updateMatrixWorld();
+        const screenScale = 2 * scale / height;
+        return (x, y, z = 0) => {
+          point3.set(x * screenScale, y * screenScale, z * screenScale).project(camera);
+          return {x: cx * (1 + point3.x), y: cy * (1 - point3.y)};
+        };
+      }
+      return (x, y, z = 0) => ({
+        x: cx + scale * (cosYaw * x - sinYaw * z),
+        y: cy - scale * (cosPitch * y + sinPitch * (sinYaw * x + cosYaw * z))
+      });
+    }
+
+    function stroke(start, end, color, width = 1, dash = []) {
+      context.beginPath();
+      context.setLineDash(dash);
+      context.strokeStyle = color;
+      context.lineWidth = width;
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    function pathLabel(text, x, y, color, bold = true) {
+      context.font = (bold ? '700 ' : '500 ') + '14px system-ui, sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.lineWidth = 4;
+      context.strokeStyle = '#11152a';
+      context.strokeText(text, x, y);
+      context.fillStyle = color;
+      context.fillText(text, x, y);
+    }
+
+    function vectorLabel(text, tip, start, color, width, height) {
+      const vx = tip.x - start.x, vy = tip.y - start.y;
+      const size = Math.hypot(vx, vy) || 1;
+      const dx = vx / size, dy = vy / size;
+      const padding = 22;
+      const possibilities = [
+        [tip.x + dx * 20 - dy * 6, tip.y + dy * 20 + dx * 6],
+        [tip.x - dy * 18 + dx * 7, tip.y + dx * 18 + dy * 7],
+        [tip.x + dy * 20 - dx * 4, tip.y - dx * 20 - dy * 4],
+        [tip.x - dx * 13 - dy * 21, tip.y - dy * 13 + dx * 21],
+        [tip.x + dx * 28 + dy * 15, tip.y + dy * 28 - dx * 15],
+        [tip.x - dx * 22 + dy * 26, tip.y - dy * 22 - dx * 26]
+      ];
+      const available = possibilities.map(([x, y]) => ({
+        x: Math.max(padding, Math.min(width - padding, x)),
+        y: Math.max(14, Math.min(height - 14, y))
+      }));
+      const best = available.find(p => lastLabels.every(q => Math.hypot(p.x-q.x, p.y-q.y) >= 27)) || available[available.length-1];
+      lastLabels.push(best);
+      pathLabel(text, best.x, best.y, color);
+    }
+
+    function drawArrow(arrow, project, width, height) {
+      const a = project(arrow.start.x, arrow.start.y);
+      const b = project(arrow.end.x, arrow.end.y);
+      const distance = Math.hypot(b.x - a.x, b.y - a.y);
+      if (distance < 2) return;
+      const ux = (b.x - a.x) / distance, uy = (b.y - a.y) / distance;
+      const head = Math.min(distance * .58, arrow.ghost ? 10 : 14);
+      const halfHead = head * .43;
+      const foot = {x: b.x - ux * head, y: b.y - uy * head};
+      context.globalAlpha = arrow.ghost ? .82 : 1;
+      context.shadowColor = arrow.color;
+      context.shadowBlur = arrow.strong ? 13 : 5;
+      const inset = {x: foot.x + ux * 1.5, y: foot.y + uy * 1.5};
+      stroke(a, inset, arrow.color, arrow.ghost ? 2 : arrow.strong ? 4 : 3, arrow.dash || (arrow.ghost ? [6, 6] : []));
+      context.beginPath();
+      context.moveTo(b.x, b.y);
+      context.lineTo(foot.x - uy * halfHead, foot.y + ux * halfHead);
+      context.lineTo(foot.x + uy * halfHead, foot.y - ux * halfHead);
+      context.closePath();
+      context.fillStyle = arrow.color;
+      context.fill();
+      context.shadowBlur = 0;
+      context.globalAlpha = 1;
+      if (arrow.label) vectorLabel(arrow.label, b, a, arrow.color, width, height);
+    }
+
+    function drawGrid(project, extent, gridStep, view3d, width, height) {
+      const bound = Math.ceil(extent / gridStep) * gridStep;
+      for (let n = -bound; n <= bound + epsilon; n += gridStep) {
+        if (Math.abs(n) < epsilon) continue;
+        const gridColor = '#6476a438';
+        stroke(project(n, -bound), project(n, bound), gridColor);
+        stroke(project(-bound, n), project(bound, n), gridColor);
+      }
+
+      const xAxis = project(extent, 0);
+      const yAxis = project(0, extent);
+      stroke(project(-extent, 0), xAxis, colors.axes, 1.25);
+      stroke(project(0, -extent), yAxis, colors.axes, 1.25);
+      const center = project(0, 0);
+      for (const [tip, label] of [[xAxis, '+x'], [yAxis, '+y']]) {
+        const dx = tip.x - center.x, dy = tip.y - center.y;
+        const size = Math.hypot(dx, dy);
+        const ux = dx / size, uy = dy / size;
+        const a = {x: tip.x - 7 * ux - 3 * uy, y: tip.y - 7 * uy + 3 * ux};
+        const b = {x: tip.x - 7 * ux + 3 * uy, y: tip.y - 7 * uy - 3 * ux};
+        stroke(a, tip, colors.axes, 1.25);
+        stroke(b, tip, colors.axes, 1.25);
+        const x = Math.max(15, Math.min(width - 15, tip.x + 16 * ux));
+        const y = Math.max(13, Math.min(height - 13, tip.y + 16 * uy));
+        if (width >= 420 || !view3d) pathLabel(label, x, y, '#bfcbe6', false);
+      }
+      const tick = project(gridStep, 0);
+      const tick2 = project(gridStep, -.16 * gridStep);
+      stroke(tick, tick2, '#a5b3d5', 1.2);
+      pathLabel(gridStep + ' N', tick2.x, tick2.y + 9, '#aebcda', false);
+      context.beginPath();
+      context.arc(center.x, center.y, 3.3, 0, Math.PI * 2);
+      context.fillStyle = '#dae4fb';
+      context.fill();
+      pathLabel('O', center.x - 12, center.y + 13, '#aebcda', false);
+    }
+
+    function drawAngle(project, azimuth, radius) {
+      if (azimuth < .1 || radius < .15) return;
+      const last = azimuth * toRadians;
+      context.beginPath();
+      context.setLineDash([2, 3]);
+      context.strokeStyle = '#bddaf0b5';
+      context.lineWidth = 1.4;
+      const divisions = Math.max(10, Math.round(azimuth / 6));
+      for (let i = 0; i <= divisions; i++) {
+        const t = last * i / divisions;
+        const p = project(radius * Math.cos(t), radius * Math.sin(t));
+        if (i === 0) context.moveTo(p.x, p.y); else context.lineTo(p.x, p.y);
+      }
+      context.stroke();
+      context.setLineDash([]);
+      const label = project((radius * 1.55) * Math.cos(last / 2), (radius * 1.55) * Math.sin(last / 2));
+      pathLabel(azimuth + '°', label.x, label.y, '#d9edf6', false);
+    }
+
+    function drawTug(project, extent) {
+      const unit = extent / 13;
+      const toScreen = (x, y, z = 0) => project(x * unit, y * unit, z * unit);
+      function shape(points, fill, outline) {
+        context.beginPath();
+        points.forEach(([x, y, z], index) => {
+          const spot = toScreen(x, y, z);
+          if (index === 0) context.moveTo(spot.x, spot.y); else context.lineTo(spot.x, spot.y);
+        });
+        context.closePath();
+        context.fillStyle = fill;
+        context.fill();
+        context.strokeStyle = outline;
+        context.lineWidth = 1;
+        context.stroke();
+      }
+      // The bow meets the origin, the point at which the two idealized pulls act.
+      const hull = [[-7.2,-1.35],[-2.1,-1.35],[-1.05,-.88],[-.13,0],[-1.05,.88],[-2.1,1.35],[-7.2,1.35],[-7.7,.8],[-7.7,-.8]];
+      for (const offset of [-1, 1]) {
+        for (let i = 0; i < 4; i++) {
+          stroke(toScreen(-8.15-i*.41,offset*(.4+i*.35)),toScreen(-9.3-i*.61,offset*(.55+i*.42)),'#477b9d63',1.2,[4,5]);
+        }
+      }
+      shape(hull, '#1d3049', '#5d8ea8');
+      shape([[-7,-1.04],[-2.16,-1.04],[-.64,0],[-2.16,1.04],[-7,1.04],[-7.38,.57],[-7.38,-.57]], '#293e57', '#7594a754');
+      shape([[-7,-.71,.18],[-5.74,-.71,.18],[-5.74,.71,.18],[-7,.71,.18]], '#3f5e78', '#93bed0');
+      for (let i = 0; i < 3; i++) {
+        const left = -5.32+i*.96;
+        shape([[left,-.73,.09],[left+.73,-.73,.09],[left+.73,.73,.09],[left,.73,.09]], '#425279', '#899bb7');
+        stroke(toScreen(left+.14,0,.10),toScreen(left+.60,0,.10),'#a5acd0',1.1);
+      }
+
+      // Tug silhouettes are placed along the rope directions; the arrow scale represents force.
+      for (const [sign, hullColor] of [[1,'#285f78'],[-1,'#80553e']]) {
+        const heading = sign * 40 * Math.PI / 180;
+        const c = Math.cos(heading), s = Math.sin(heading);
+        const toBoat = ([long, across, z]) => [c*(10.3+long)-s*across,s*(10.3+long)+c*across,z];
+        stroke(toScreen(0,0),toScreen(9.1*c,9.1*s),'#a9bbcb79',1.12,[4,4]);
+        shape([[-1.40,-.52],[-.9,-.7],[.7,-.66],[1.46,0],[.7,.66],[-.9,.7],[-1.4,.52]].map(toBoat),hullColor,'#acc4d4');
+        shape([[-.61,-.37],[.48,-.37],[.62,.35],[-.61,.38]].map(toBoat),'#6d8da6','#b1d3e6');
+        for(const offset of [-1,1]){
+          const wakeA=toBoat([-1.62,offset*.44]),wakeB=toBoat([-2.7,offset*.9]);
+          stroke(toScreen(...wakeA),toScreen(...wakeB),'#73b6cf71',1.12,[3,4]);
+        }
+      }
+
+      const pin = toScreen(-.2,0);
+      context.beginPath();
+      context.arc(pin.x, pin.y, 3, 0, Math.PI * 2);
+      context.fillStyle = '#e5f0ff';
+      context.fill();
+    }
+
+    function draw(options = {}) {
+      if (!context) return;
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(height * ratio);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.lineJoin = 'round';
+      context.lineCap = 'round';
+      lastLabels = [];
+
+      const {mode = 'resultant', construction = 'parallelogram', showResult = true, view3d = false} = options;
+      const yaw = Number.isFinite(options.yaw) ? options.yaw : -.4;
+      const aMagnitude = magnitude(options.magnitudeA ?? 4);
+      const bMagnitude = magnitude(options.magnitudeB ?? 3);
+      const aAngle = angle(options.angleA ?? 0);
+      const bAngle = angle(options.angleB ?? 90);
+      const a = vector(aMagnitude, aAngle);
+      const b = vector(bMagnitude, bAngle);
+      const r = sum(a, b);
+      const balance = {x: -r.x, y: -r.y};
+      const xComp = {x: a.x, y: 0}, yComp = {x: 0, y: a.y};
+      const resultantMode = mode === 'resultant' || mode === 'equilibrium' || mode === 'tug';
+      const region = resultantMode ? [a, b, r] : [a];
+      if (mode === 'equilibrium') region.push(balance);
+      const values = region.map(length);
+      const extent = Math.max(options.frameMagnitude || 9, ...values) * 1.19;
+      const scale = mode === 'tug' ? Math.min((width - 45) / (extent * 1.8), (height - 40) / (extent * 1.30)) : Math.min((width - 45) / (extent * 2), (height - 42) / (extent * 2));
+      const gridStep = scale >= 25 ? 1 : scale >= 13 ? 2 : 5;
+      const project = projection(width, height, scale, view3d, yaw);
+      drawGrid(project, extent, gridStep, view3d, width, height);
+      if (mode === 'tug') drawTug(project, extent);
+      if (typeof options.renderUnderlay === 'function') {
+        context.save();
+        options.renderUnderlay(context, project, {width, height, extent, scale});
+        context.restore();
+      }
+
+      const arrows = [];
+      const arrow = (end, color, label, style = {}) => {
+        arrows.push({start: origin, end, color, label, ...style});
+      };
+      const guide = (from, to, color = colors.guides) => {
+        stroke(project(from.x, from.y), project(to.x, to.y), color + 'a6', 1.55, [5, 5]);
+      };
+
+      if (mode === 'decomposition') {
+        if (showResult) {
+          guide(xComp, a);
+          guide(yComp, a);
+          arrow(xComp, colors.a, 'Fₓ');
+          arrow(yComp, colors.b, 'Fᵧ');
+        }
+        arrow(a, colors.result, 'F', {strong: true});
+      } else if (resultantMode) {
+        const drawR = showResult && length(r) >= epsilon;
+        if (construction === 'parallelogram' && aMagnitude >= epsilon && bMagnitude >= epsilon) {
+          guide(a, r, colors.b);
+          guide(b, r, colors.a);
+        }
+        if (construction === 'triangle' && aMagnitude >= epsilon && bMagnitude >= epsilon) {
+          arrow(r, colors.b, 'F₂′', {start: a, ghost: true});
+        }
+        const isAligned = Math.abs(Math.sin((aAngle - bAngle) * toRadians)) < epsilon;
+        const overlapping = isAligned && Math.cos((aAngle - bAngle) * toRadians) > 0;
+        const showByLength = [
+          {end: a, color: colors.a, label: options.labelA || 'F₁', dash: overlapping && aMagnitude <= bMagnitude ? [6, 4] : []},
+          {end: b, color: colors.b, label: options.labelB || 'F₂', dash: overlapping && bMagnitude < aMagnitude ? [6, 4] : []}
+        ].sort((one, two) => length(two.end) - length(one.end));
+        if (drawR && isAligned) {
+          const resultArrow = {end: r, color: colors.result, label: 'R', strong: true};
+          showByLength.push(resultArrow);
+          showByLength.sort((one, two) => length(two.end) - length(one.end));
+          showByLength.forEach((item, index) => {
+            if (index > 0 && !item.dash?.length) item.dash = [6, 4];
+          });
+        }
+        showByLength.forEach(({end, color, label, ...style}) => arrow(end, color, label, style));
+        if (drawR && !isAligned) arrow(r, colors.result, 'R', {strong: true});
+        if (showResult && mode === 'equilibrium') arrow(balance, colors.balance, '−R', {strong: true});
+      } else {
+        arrow(a, colors.a, 'F');
+      }
+
+      if (options.showAngle ?? (mode === 'vector' || mode === 'decomposition')) {
+        drawAngle(project, aAngle, Math.min(extent * .21, aMagnitude * .66));
+      }
+      arrows.forEach(item => drawArrow(item, project, width, height));
+
+      if (resultantMode && showResult && length(r) < epsilon) {
+        const center = project(0, 0);
+        pathLabel('R = 0 N', center.x, center.y - 22, colors.result);
+      } else if (!resultantMode && aMagnitude < epsilon) {
+        const center = project(0, 0);
+        pathLabel('F = 0 N', center.x, center.y - 22, colors.a);
+      }
+      return {a, b, resultant: r, balance, resultantMagnitude: length(r)};
+    }
+    return {draw};
+  };
+})();
+
+(() => {
+  'use strict';
+
+  const palette = {
+    gravity: '#ffb876',
+    normal: '#65dfff',
+    friction: '#ffa9db',
+    net: '#c7f87d',
+    component: '#ffd9af',
+    neutral: '#c2cae5'
+  };
+  const width = 720;
+  const height = 360;
+  const rad = degrees => degrees * Math.PI / 180;
+  const vector = (x, y) => ({ x, y });
+  const add = (a, b) => vector(a.x + b.x, a.y + b.y);
+  const multiply = (a, scalar) => vector(a.x * scalar, a.y * scalar);
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const weightDirection = vector(0, 1);
+  const format = n => (Math.abs(n) < 0.005 ? 0 : n).toFixed(2);
+  const pointOn = (a, b, ratio) => vector(a.x + (b.x - a.x) * ratio, a.y + (b.y - a.y) * ratio);
+
+  function createForceMotion(canvas) {
+    const ctx = canvas.getContext('2d');
+
+    function stroke(a, b, color, weight = 1, dash = []) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = weight;
+      ctx.setLineDash(dash);
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function fillPolygon(points, fill) {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function text(content, x, y, color = '#e1e9ff', size = 14, align = 'center') {
+      ctx.font = '700 ' + size + 'px "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = align;
+      ctx.lineWidth = 3.8;
+      ctx.strokeStyle = '#141b35';
+      ctx.strokeText(content, x, y);
+      ctx.fillStyle = color;
+      ctx.fillText(content, x, y);
+    }
+
+    function dot(p, radius, color, glow = 0) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = glow;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function arrow(origin, change, color, title, options = {}) {
+      const length = Math.hypot(change.x, change.y);
+      if (length < 8) return;
+      const tip = add(origin, change);
+      const u = multiply(change, 1 / length);
+      const side = vector(-u.y, u.x);
+      const base = add(tip, multiply(u, -Math.min(13, length * .35)));
+      ctx.save();
+      ctx.shadowColor = color;
+      ctx.shadowBlur = options.dashed ? 0 : 11;
+      stroke(origin, base, color, options.dashed ? 2.2 : 3.1, options.dashed ? [5, 5] : []);
+      fillPolygon([tip, add(base, multiply(side, 5)), add(base, multiply(side, -5))], color);
+      ctx.restore();
+      if (title) {
+        const labelPos = options.label || add(tip, add(multiply(side, 14), multiply(u, 7)));
+        text(title, clamp(labelPos.x, 57, width - 57), clamp(labelPos.y, 14, height - 14), color, 14);
+      }
+    }
+
+    function ambient() {
+      const glow = ctx.createRadialGradient(365, 105, 24, 365, 150, 370);
+      glow.addColorStop(0, '#2f3764');
+      glow.addColorStop(.62, '#1c2646');
+      glow.addColorStop(1, '#141b35');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+      for (let x = 24; x < width; x += 24) {
+        for (let y = 24; y < height; y += 24) dot(vector(x, y), .95, '#a4b7ec33');
+      }
+    }
+
+    function drawBlock(center, angle, label, fillTop = '#596bce', fillBottom = '#323b84', size = 46) {
+      ctx.save();
+      ctx.translate(center.x, center.y);
+      ctx.rotate(angle);
+      const block = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+      block.addColorStop(0, fillTop);
+      block.addColorStop(1, fillBottom);
+      ctx.beginPath();
+      ctx.roundRect(-size / 2, -size / 2, size, size, 8);
+      ctx.fillStyle = block;
+      ctx.fill();
+      ctx.strokeStyle = '#abb6ff';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.strokeStyle = '#ebf1ff55';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-size / 2 + 7, -size / 2 + 7, size - 14, size - 14);
+      text(label, 0, 0, '#ffffff', 17);
+      ctx.restore();
+    }
+
+    function ramp(theta, diagram) {
+      const floor = diagram === 'pulley' ? vector(94, 313) : vector(140, 318);
+      const up = vector(Math.cos(theta), -Math.sin(theta));
+      const normal = vector(-Math.sin(theta), -Math.cos(theta));
+      const rampLength = Math.min(diagram === 'pulley' ? 375 : 500, 219 / Math.max(Math.sin(theta), .01));
+      const top = add(floor, multiply(up, rampLength));
+      const base = vector(top.x, floor.y);
+      const gradient = ctx.createLinearGradient(0, top.y, 0, floor.y);
+      gradient.addColorStop(0, '#5367b3');
+      gradient.addColorStop(1, '#273961');
+      fillPolygon([floor, top, base], gradient);
+      stroke(floor, base, '#9cabe65e', 1.2);
+      stroke(top, base, '#adbafb56', 1.2);
+      stroke(floor, top, '#a7bbff', 2.1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(floor.x, floor.y);
+      ctx.lineTo(top.x, top.y);
+      ctx.lineTo(base.x, base.y);
+      ctx.closePath();
+      ctx.clip();
+      for (let x = floor.x - 90; x < top.x + 170; x += 19) {
+        stroke(vector(x, floor.y), vector(x + 106, top.y), '#cad4ff20', 1);
+      }
+      ctx.restore();
+      if (theta > .03) {
+        ctx.beginPath();
+        ctx.strokeStyle = '#b8c9f6';
+        ctx.lineWidth = 1.1;
+        ctx.arc(floor.x, floor.y, 51, -theta, 0);
+        ctx.stroke();
+        const thetaPoint = add(floor, vector(75 * Math.cos(theta / 2), -75 * Math.sin(theta / 2)));
+        text(Math.round(theta * 180 / Math.PI) + '°', thetaPoint.x, thetaPoint.y, '#e0e8ff', 15);
+      }
+      return { floor, up, normal, length: rampLength, top };
+    }
+
+    function incline({ theta, massA, mu, stage, g }) {
+      const angle = rad(theta);
+      const { floor, up, normal, length } = ramp(angle, 'incline');
+      const center = add(add(floor, multiply(up, length * .63)), multiply(normal, 25));
+      drawBlock(center, -angle, 'A');
+      const weight = massA * g;
+      const normalForce = weight * Math.cos(angle);
+      const friction = mu * normalForce;
+      const along = weight * Math.sin(angle);
+      const normalPart = multiply(normal, -normalForce);
+      const downPart = multiply(up, -along);
+      const scale = 99 / Math.max(weight, friction, 1);
+      if (stage >= 4) {
+        const d = multiply(downPart, scale);
+        const n = multiply(normalPart, scale);
+        const w = add(center, add(d, n));
+        stroke(add(center, d), w, '#ffca9a81', 1.2, [4, 5]);
+        stroke(add(center, n), w, '#ffca9a81', 1.2, [4, 5]);
+        arrow(center, d, palette.component, 'mg sin θ', { dashed: true, label: add(add(center, d), vector(-26, -14)) });
+        arrow(center, n, palette.component, 'mg cos θ', { dashed: true, label: add(add(center, n), vector(34, 14)) });
+        const rebase = add(center, multiply(normal, 49));
+        const resultant = friction - along;
+        arrow(rebase, multiply(up, scale * resultant), palette.net, '알짜힘', { label: add(add(rebase, multiply(up, scale * resultant)), vector(-32, -15)) });
+        if (Math.abs(resultant * scale) < 8) text('알짜힘  ' + format(resultant) + ' N', rebase.x + 28, rebase.y - 10, palette.net);
+      }
+      if (stage >= 1) arrow(center, vector(0, weight * scale), palette.gravity, '중력 mg', { label: add(center, vector(-37, weight * scale + 10)) });
+      if (stage >= 2) arrow(center, multiply(normal, scale * normalForce), palette.normal, '수직 항력 N', { label: add(add(center, multiply(normal, scale * normalForce)), vector(18, -12)) });
+      if (stage >= 3 && friction > 0) arrow(center, multiply(up, scale * friction), palette.friction, '마찰력 fₖ', { label: add(add(center, multiply(up, scale * friction)), vector(35, 16)) });
+      if (stage > 0) dot(center, 4.3, '#ffffff', 11);
+    }
+
+    function pulley({ theta, massA, massB, elapsed, stage, g }) {
+      const angle = rad(theta);
+      const { floor, up, normal, length, top } = ramp(angle, 'pulley');
+      const acceleration = g * (massB - massA * Math.sin(angle)) / (massA + massB);
+      const ropeTravel = clamp(.5 * acceleration * elapsed ** 2 * 18, -80, 91);
+      const centerA = add(add(floor, multiply(up, length * .57 + ropeTravel)), multiply(normal, 25));
+      const approach = add(centerA, multiply(up, 23));
+      const wheel = add(top, vector(38, -9));
+      const centerB = vector(wheel.x + 15, clamp(wheel.y + 115 + ropeTravel, wheel.y + 37, height - 29));
+      const tangent = add(wheel, multiply(normal, 15));
+      stroke(top, wheel, '#9faedb', 5);
+      stroke(approach, tangent, '#d1d8f4', 2.4);
+      stroke(vector(wheel.x + 15, wheel.y), vector(centerB.x, centerB.y - 22), '#d1d8f4', 2.4);
+      dot(wheel, 16, '#5467b0', 8);
+      dot(wheel, 13, '#293659');
+      dot(wheel, 4.2, '#a2acef');
+      drawBlock(centerA, -angle, 'A');
+      drawBlock(centerB, 0, 'B', '#a76fb5', '#613873');
+      const weightA = massA * g, weightB = massB * g;
+      const tension = massB * (g - acceleration);
+      const scale = 63 / Math.max(weightA, weightB, tension, 1);
+      if (stage >= 1) {
+        arrow(centerA, vector(0, scale * weightA), palette.gravity, 'mₐg', { label: add(centerA, vector(-22, scale * weightA + 12)) });
+        arrow(centerB, vector(0, scale * weightB), palette.gravity, 'mᵦg', { label: add(centerB, vector(30, scale * weightB * .5)) });
+      }
+      if (stage >= 2) {
+        arrow(centerA, multiply(up, scale * tension), palette.normal, 'T', { label: add(add(centerA, multiply(up, scale * tension)), vector(15, 13)) });
+        arrow(centerB, vector(0, -scale * tension), palette.normal, 'T', { label: add(centerB, vector(19, -scale * tension)) });
+      }
+      if (stage >= 3) {
+        arrow(centerA, multiply(up, -scale * weightA * Math.sin(angle)), palette.component, 'mₐg sin θ', { dashed: true, label: add(centerA, vector(-47, 5)) });
+        arrow(centerA, multiply(normal, scale * weightA * Math.cos(angle)), palette.normal, 'N', { label: add(add(centerA, multiply(normal, scale * weightA * Math.cos(angle))), vector(-12, -12)) });
+      }
+      if (stage >= 4) {
+        const motionLabel = acceleration > 1e-8 ? 'A는 빗면 위로' : acceleration < -1e-8 ? 'A는 빗면 아래로' : '정지 상태 유지';
+        text(motionLabel, 130, 34, palette.net, 17);
+      }
+    }
+
+    function scaleBody(top, bottom, readout, index) {
+      const center = pointOn(top, bottom, .47);
+      const rotation = Math.atan2(bottom.y - top.y, bottom.x - top.x) - Math.PI / 2;
+      stroke(top, bottom, '#bac9f4', 2.4);
+      dot(top, 5, '#a6aff1', 9);
+      ctx.save();
+      ctx.translate(center.x, center.y);
+      ctx.rotate(rotation);
+      const shell = ctx.createLinearGradient(-15, 0, 15, 0);
+      shell.addColorStop(0, '#4b518a');
+      shell.addColorStop(.43, '#798ad3');
+      shell.addColorStop(1, '#36416e');
+      ctx.beginPath();
+      ctx.roundRect(-15, -45, 30, 90, 8);
+      ctx.fillStyle = shell;
+      ctx.fill();
+      ctx.strokeStyle = '#a8b6fc';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#242d4c';
+      ctx.fillRect(-9, -30, 18, 59);
+      for (let i = 0; i < 9; i++) {
+        const y = -24 + i * 6;
+        stroke(vector(-6, y), vector(i % 2 ? 0 : 4, y), '#b8c1ed8d', 1);
+      }
+      const marker = clamp(-24 + readout * 2.4, -24, 25);
+      stroke(vector(-7, marker), vector(7, marker), palette.normal, 2.5);
+      ctx.restore();
+      const horizontal = center.x < width / 2 ? -46 : 46;
+      text((index ? index + '  ' : '') + format(readout) + ' N', center.x + horizontal, center.y - 9, palette.normal, 15);
+    }
+
+    function springs({ theta, massA, stage, g, springLayout }) {
+      const weight = massA * g;
+      const center = vector(width / 2, 270);
+      const anchor = add(center, vector(0, -32));
+      const half = springLayout === 'angle' ? rad(clamp(theta, 0, 160) / 2) : 0;
+      const support = weight / (2 * Math.cos(half));
+      const reach = Math.min(185, 236 / Math.max(.01, Math.sin(half)));
+      const leftAxis = vector(-Math.sin(half), -Math.cos(half));
+      const rightAxis = vector(Math.sin(half), -Math.cos(half));
+      if (springLayout === 'single') {
+        scaleBody(add(anchor, vector(0, -180)), anchor, weight, '');
+      } else if (springLayout === 'parallel' || half < .01) {
+        for (const i of [-1, 1]) {
+          const joint = add(anchor, vector(i * 71, 0));
+          scaleBody(add(joint, vector(0, -180)), joint, support, i < 0 ? '①' : '②');
+          stroke(anchor, joint, '#bac9f4', 2.2);
+        }
+      } else {
+        scaleBody(add(anchor, multiply(leftAxis, reach)), anchor, support, '①');
+        scaleBody(add(anchor, multiply(rightAxis, reach)), anchor, support, '②');
+        if (half > .13) {
+          ctx.beginPath();
+          ctx.strokeStyle = '#b8c9f6';
+          ctx.lineWidth = 1.1;
+          ctx.arc(anchor.x, anchor.y, 28, -Math.PI / 2 - half, -Math.PI / 2 + half);
+          ctx.stroke();
+          text(theta.toFixed(0) + '°', anchor.x, anchor.y - 47, '#e2eaff', 15);
+        }
+      }
+      stroke(anchor, center, '#bac9f4', 2.2);
+      dot(anchor, 4, '#ecf1ff', 8);
+      drawBlock(center, 0, '추', '#8d7cc1', '#4b457c', 42);
+      const forceScale = 56 / Math.max(weight, support);
+      if (stage >= 1) arrow(center, vector(0, weight * forceScale), palette.gravity, '무게', { label: add(center, vector(33, weight * forceScale - 7)) });
+      if (stage >= 2) {
+        if (springLayout === 'single') arrow(anchor, vector(0, -50), palette.normal, '장력', { label: add(anchor, vector(30, -39)) });
+        else if (springLayout === 'parallel' || half < .01) {
+          for (const i of [-1, 1]) arrow(add(anchor, vector(i * 71, -2)), vector(0, -40), palette.normal, '');
+        } else {
+          arrow(anchor, multiply(leftAxis, support * forceScale), palette.normal, '');
+          arrow(anchor, multiply(rightAxis, support * forceScale), palette.normal, '');
+        }
+      }
+    }
+
+    // Profile in metres. Screen scale is fixed, so tangent and curvature both retain their angles.
+    const slideX = x => 94 + 49 * x;
+    const slideY = x => 250 - 164 * Math.exp(-.37 * x);
+    function slideShape(x) {
+      const slope = 164 * .37 / 49 * Math.exp(-.37 * x);
+      const root = Math.sqrt(1 + slope * slope);
+      return {
+        p: vector(slideX(x), slideY(x)),
+        down: vector(1 / root, slope / root),
+        normal: vector(slope / root, -1 / root),
+        curvature: .37 * slope / (root ** 3)
+      };
+    }
+
+    function slideState(elapsed, mu, g) {
+      let x = .19;
+      let velocity = 0;
+      const dt = 1 / 120;
+      const count = Math.min(1440, Math.floor(elapsed / dt));
+      for (let i = 0; i < count && x < 10.7; i++) {
+        const { down, curvature } = slideShape(x);
+        const normalPerMass = g * down.x + curvature * velocity ** 2;
+        const tangential = g * down.y - mu * normalPerMass;
+        velocity = Math.max(0, velocity + dt * tangential);
+        x = Math.min(10.7, x + velocity * dt * down.x);
+      }
+      return { x, velocity };
+    }
+
+    function slide({ massA, mu, elapsed, stage, g }) {
+      const track = Array.from({ length: 110 }, (_, i) => slideShape(i / 10).p);
+      const trackShadow = track.map(p => add(p, vector(0, 12)));
+      const gradient = ctx.createLinearGradient(0, 88, 0, 265);
+      gradient.addColorStop(0, '#b0a7ff');
+      gradient.addColorStop(1, '#57c3ec');
+      fillPolygon([...track, ...trackShadow.reverse()], gradient);
+      for (let i = 0; i < track.length; i += 18) {
+        stroke(add(track[i], vector(0, 13)), vector(track[i].x, 302), '#788dca', 2.3);
+        stroke(vector(track[i].x - 13, 303), vector(track[i].x + 13, 303), '#a2b4e8aa', 1.7);
+      }
+      stroke(vector(66, 303), vector(668, 303), '#94abeb55', 1.2);
+      const { x, velocity } = slideState(elapsed, mu, g);
+      const { p, down, normal, curvature } = slideShape(x);
+      const center = add(p, multiply(normal, 22));
+      drawBlock(center, Math.atan2(down.y, down.x), 'A', '#6e82c4', '#3a547e', 42);
+      const mg = massA * g;
+      const normalForce = massA * (g * down.x + curvature * velocity ** 2);
+      const tangentWeight = mg * down.y;
+      const friction = velocity > 0 || tangentWeight > mu * normalForce ? mu * normalForce : tangentWeight;
+      const total = add(vector(0, mg), add(multiply(normal, normalForce), multiply(down, -friction)));
+      const forceScale = 72 / Math.max(1, mg, normalForce, friction);
+      if (stage >= 1) arrow(center, multiply(weightDirection, mg * forceScale), palette.gravity, '중력', { label: add(center, vector(-31, mg * forceScale)) });
+      if (stage >= 2) arrow(center, multiply(normal, normalForce * forceScale), palette.normal, '수직 항력');
+      if (stage >= 3) arrow(center, multiply(down, -friction * forceScale), palette.friction, '마찰력');
+      if (stage >= 4) {
+        const netOrigin = add(center, multiply(normal, 29));
+        arrow(netOrigin, multiply(total, forceScale), palette.net, '알짜힘');
+      }
+      if (stage > 0) dot(center, 4.2, '#ffffff', 10);
+    }
+
+    function draw(opts = {}) {
+      if (!ctx || canvas.clientWidth < 2 || canvas.clientHeight < 2) return;
+      const options = {
+        mode: 'incline', theta: 32, massA: 2, massB: 1.5, mu: .19,
+        elapsed: 0, stage: 4, g: 10, springLayout: 'angle', ...opts
+      };
+      const cssWidth = canvas.clientWidth, cssHeight = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(cssWidth * dpr), pixelHeight = Math.round(cssHeight * dpr);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssWidth, cssHeight);
+      ctx.fillStyle = '#141b35';
+      ctx.fillRect(0, 0, cssWidth, cssHeight);
+      const zoom = Math.min(cssWidth / width, cssHeight / height);
+      ctx.translate((cssWidth - width * zoom) / 2, (cssHeight - height * zoom) / 2);
+      ctx.scale(zoom, zoom);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ambient();
+      if (options.mode === 'springs') springs(options);
+      else if (options.mode === 'pulley') pulley(options);
+      else if (options.mode === 'slide') slide(options);
+      else incline(options);
+    }
+
+    return { draw };
+  }
+
+  window.createForceMotion = createForceMotion;
+})();
+</script>
+<script>
+
+'use strict';
+const periods = ['1차시 · 여러 가지 힘의 합력', '2차시 · 힘이 작용하는 물체의 운동'];
+const scenes = [
+  {tab:'화물선', page:'12쪽', title:['두 예인선이', '한 배를 끌면'], lead:'작은 예인선 두 척이 각기 다른 방향으로 화물선을 끕니다. 두 줄의 장력이 만드는 합력은 어느 방향을 향할까요?', prompt:['먼저 예측하기','두 힘이 같을 때와 한쪽 힘이 더 클 때를 비교해 보세요. 수평면에서 두 장력만 고려한 모형입니다.'], label:'예인선 두 척이 만든 합력', mode:'tug'},
+  {tab:'용수철저울', page:'12쪽', title:['저울 두 개의 눈금,','그냥 더해도 될까?'], lead:'추의 무게는 그대로 두고 용수철저울을 한 개, 두 개 나란히, 두 개 비스듬히 연결해 보세요.', prompt:['학습지 탐구 (가)~(다)','각 배열에서 눈금과 추의 무게를 비교하세요. (다)에서 두 눈금의 합이 무게와 달라지는 이유를 토의해 보세요.'], label:'두 용수철저울을 이용한 무게 측정',mode:'springs', qs:[
+    ['가','저울 하나의 눈금은 ','추의 무게','와 같다.'],
+    ['나','나란한 두 저울의 눈금의 합은 추의 무게와 ','같다','.'],
+    ['다','대칭으로 비스듬한 두 저울에서는 눈금의 합이 무게보다 ','크다','. 두 장력의 벡터 합 크기가 무게와 같다.']
+  ]},
+  {tab:'벡터', page:'12~13쪽', title:['힘을 읽는 두 단서','크기와 방향'], lead:'화살표의 길이로 크기를, 화살표가 향하는 쪽으로 방향을 나타냅니다. 크기와 방향이 같으면 같은 벡터입니다.', prompt:['벡터와 스칼라','변위·속도·가속도·운동량은 벡터입니다. 시간·질량·온도·속력·에너지는 스칼라입니다.'], label:'같은 벡터 · 반대 방향 · 크기가 두 배',mode:'vector',qs:[
+    ['➊','힘은 크기와 ','방향','을 가진 물리량이다.'],
+    ['➋','화살표로 벡터의 크기와 ','방향','을 표시한다.'],
+    ['➌','반대 벡터는 크기가 같고 ','방향','이 반대이다.'],
+    ['➍','화살표가 두 배 길면 방향은 같고 ','크기','가 2배이다.']
+  ]},
+  {tab:'합성법', page:'13쪽', title:['두 화살표를','하나로 합치기'], lead:'같은 시작점에서 평행사변형을 그리거나, 한 화살표의 끝에 다른 화살표의 시작점을 이어 보세요.', prompt:['두 가지 방법으로 확인하기','방법을 바꿔도 합력의 크기와 방향이 같은 이유는 무엇일까요? 세 힘 이상도 화살표를 차례로 이어 합성합니다.'], label:'평행사변형법과 삼각형법',mode:'resultant',qs:[
+    ['➎','두 힘을 두 변으로 하는 평행사변형의 ','대각선','으로 합력을 구한다.'],
+    ['➏','시작점에서 그은 대각선의 길이는 합력의 ','크기','를 나타낸다.'],
+    ['➐','그 대각선이 향하는 쪽은 합력의 ','방향','을 나타낸다.']
+  ]},
+  {tab:'각도와 알짜힘', page:'14쪽', title:['두 힘 사이의 각이','커지면?'], lead:'두 힘의 크기를 각각 5 N으로 고정합니다. 두 힘 사이의 각도를 0°에서 180°까지 바꿔 보세요.', prompt:['같은 물체를 함께 들 때','알짜힘의 크기를 같게 유지하면서 두 힘 사이의 각을 벌리면, 대칭으로 드는 두 사람이 각각 더 큰 힘을 내야 합니다.'],label:'같은 크기의 두 힘과 사이각',mode:'angle',qs:[
+    ['➑','알짜힘은 한 물체에 작용하는 모든 힘의 ','합력','이다.'],
+    ['➒','각 힘의 크기가 일정할 때, 두 힘 사이의 각도가 ','작을수록',' 알짜힘이 크다.']
+  ]},
+  {tab:'힘의 분해',page:'14쪽',title:['한 힘을','두 방향으로 읽기'],lead:'한 벡터를 서로 수직인 두 성분으로 나누면, 각 방향에서 힘의 효과를 따로 계산할 수 있습니다.',prompt:['각도는 어디부터 재나요?','θ는 +x축에서 힘 벡터까지 잰 각도입니다. 화살표가 축의 음의 방향을 향하면 해당 성분의 값은 음수입니다.'],label:'힘의 수평 성분과 수직 성분',mode:'decomposition',formula:'Fₓ = F cos θ　 /　 Fᵧ = F sin θ',qs:[['➓','두 성분이 서로 ','수직','이 되도록 힘을 분해하는 방법을 주로 사용한다.']]},
+  {tab:'개념 확인',page:'14쪽',title:['합력을','직접 구해보기'],lead:'먼저 학습지의 두 문제를 풀고, 계산에서 사용한 화살표와 방향을 짝에게 설명해 보세요.',prompt:['확인할 것','먼저 같은 방향 성분끼리 더하고, 반대 방향 성분끼리는 부호를 포함해 더합니다.'],label:'개념 확인 1 · 2',mode:'quiz'},
+  {tab:'빗면과 도르래', page:'15쪽',title:['손을 놓으면','A는 어느 쪽으로?'],lead:'마찰 없는 빗면 위의 물체 A와 매달린 물체 B를 가벼운 실로 연결합니다. 정지 상태에서 손을 놓았을 때의 운동을 예측해 보세요.',prompt:['학습지 탐구 ➊ · ➋','A의 운동 방향과 1초·2초 후 속력과 이동 거리를 먼저 구해 보세요.'],label:'빗면에 놓인 물체의 운동 예측',mode:'pulley'},
+  {tab:'빗면의 힘', page:'15쪽',title:['경사면 위의','세 가지 힘'],lead:'빗면을 아래로 미끄러지는 물체에 중력, 수직 항력, 운동 마찰력이 작용합니다. 힘을 하나씩 표시해 보세요.',prompt:['각 방향의 알짜힘','빗면에 수직한 방향의 알짜힘은 0입니다. 빗면을 따라 작용하는 두 힘의 차이로 가속도를 구합니다.'],label:'빗면을 내려오는 물체의 자유물체도',mode:'incline',formula:'N = mg cos θ　 /　 fₖ = μₖN',qs:[
+    ['⑪','빗면 위를 양의 방향으로 할 때 중력의 빗면 방향 성분은 ','−mg sin θ','이다.'],
+    ['⑫','수직 항력과 빗면에 수직인 중력 성분은 힘의 ','평형','을 이룬다.'],
+    ['⑬','알짜힘이 시간에 따라 일정하면 물체는 ','등가속도',' 운동을 한다.']
+  ]},
+  {tab:'육상 출발', page:'16쪽',title:['선수가 뒤로 밀면','무엇이 앞으로 밀까?'],lead:'선수가 스타팅 블록을 뒤쪽으로 밉니다. 블록이 선수에게 주는 힘을 수평 성분과 연직 성분으로 나눠 보세요.',prompt:['힘의 주체 구분하기','선수가 블록에 가하는 힘과 블록이 선수에게 가하는 힘은 다른 물체에 작용합니다.'],label:'스타팅 블록이 선수에게 작용하는 힘',mode:'runner',qs:[
+    ['⑭','선수와 블록 사이에는 ','작용·반작용',' 법칙이 성립한다.'],
+    ['⑮','블록이 선수에게 가한 힘의 연직 성분이 ','중력','과 평형이면, 남은 수평 성분이 선수에게 작용하는 알짜힘이다.']
+  ]},
+  {tab:'미끄럼틀', page:'16쪽',title:['곡선 위에서는','가속도도 변한다'],lead:'미끄럼틀을 내려오며 접선 방향과 곡률이 바뀌면, 중력·수직 항력·마찰력의 합력도 달라질 수 있습니다.',prompt:['직선 빗면과 비교하기','직선 빗면에서 경사각과 운동 마찰 계수가 일정하면 가속도는 일정합니다. 곡선 모형에서는 위치를 옮겨 합력의 변화를 확인하세요.'],label:'곡선 미끄럼틀에서 힘의 변화',mode:'slide',qs:[['⑯','알짜힘의 크기와 방향이 변하면 ','가속도','의 크기와 방향도 변한다.']]},
+  {tab:'놀이기구 탐구', page:'17쪽',title:['가속도 센서로','운동 기록하기'],lead:'그네, 시소, 미끄럼틀 중 하나를 골라 위치에 따라 가속도 센서의 기록이 어떻게 달라질지 예측해 보세요.',prompt:['자기 점검','가속도의 크기와 방향을 설명했나요? 측정한 정보를 표와 그래프로 표현했나요? 반복 측정에서 얻은 차이도 설명해 보세요.'],label:'스마트 기기로 가속도 데이터 분석하기',mode:'activities'}
+];
+
+const get = id => document.getElementById(id);
+const button = (name, action, pressed) => {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = name;
+  element.onclick = action;
+  if (pressed !== undefined) element.setAttribute('aria-pressed', String(pressed));
+  return element;
+};
+const number = (value,digits=2) => (Math.abs(value) < 0.5*10**-digits ? 0 : value).toFixed(digits).replace('-', '−');
+const rad = degrees => degrees*Math.PI/180;
+const colors = {a:'#65d8ff', b:'#ffb66e', net:'#c6f676', gravity:'#ffb876', support:'#65dfff', friction:'#ffa9db'};
+const vectorModes = new Set(['tug','vector','resultant','angle','decomposition']);
+const motionModes = new Set(['springs','pulley','incline','slide']);
+const vectorCanvas = get('vectorCanvas'), motionCanvas = get('motionCanvas'), extraCanvas = get('extraCanvas');
+const vectorSim = window.createForceSim(vectorCanvas), motionSim = window.createForceMotion(motionCanvas);
+const revealed = scenes.map(() => new Set());
+const periodOf = i => i < 7 ? 0 : 1;
+const base = {magnitudeA:5,magnitudeB:4,angleA:30,angleB:105,construction:'none',view3d:false,yaw:-.42,showResult:false,theta:60,massA:1,massB:2,mu:.18,elapsed:0,stage:0,g:10,springLayout:'single',vectorKind:'same',runnerMoment:0};
+const presets = {
+  tug:{angleA:40,angleB:-40,magnitudeB:5,view3d:false},
+  vector:{angleA:40,frameMagnitude:10,showResult:true},
+  resultant:{construction:'parallelogram',angleA:20,angleB:95,showResult:true},
+  angle:{theta:70,construction:'parallelogram',showResult:true},
+  decomposition:{magnitudeA:8,angleA:40,showResult:true},
+  springs:{stage:2,g:10},
+  pulley:{massA:2,massB:2,theta:30,stage:0},
+  incline:{theta:30,massA:2,stage:0},
+  runner:{runnerMoment:0},
+  slide:{massA:2,mu:0.1,stage:4}
+};
+const vectorSets = {
+  tug:[[colors.a,'왼쪽 예인선의 장력'],[colors.b,'오른쪽 예인선의 장력'],[colors.net,'두 장력의 합력']],
+  vector:[[colors.a,'기준 벡터 F'],[colors.b,'비교 벡터']],
+  resultant:[[colors.a,'힘 F₁'],[colors.b,'힘 F₂'],[colors.net,'합력 R']],
+  angle:[[colors.a,'힘 F₁'],[colors.b,'힘 F₂'],[colors.net,'알짜힘']],
+  decomposition:[[colors.net,'힘 F'],[colors.a,'수평 성분 Fₓ'],[colors.b,'수직 성분 Fᵧ']],
+  springs:[[colors.support,'장력'],[colors.gravity,'추에 작용하는 중력']],
+  pulley:[[colors.gravity,'중력'],[colors.support,'장력·수직 항력']],
+  incline:[[colors.gravity,'중력'],[colors.support,'수직 항력'],[colors.friction,'운동 마찰력'],[colors.net,'알짜힘']],
+  runner:[[colors.a,'수평 성분'],[colors.b,'연직 성분·중력'],[colors.net,'블록이 선수에게 가하는 힘']],
+  slide:[[colors.gravity,'중력'],[colors.support,'수직 항력'],[colors.friction,'운동 마찰력'],[colors.net,'순간 알짜힘']]
+};
+let current = 0, state, isPaperOpen = false, isPlaying = false, animation = 0, previousTime = null, drag, meterValueNodes = [], playButton, timeControl, controlFields;
+const scene = () => scenes[current];
+function el(tag,text,className){
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function navigation(){
+  const period = periodOf(current);
+  get('periods').replaceChildren(...periods.map((name,i)=>button(name,()=>openScene(i===0?0:7),i===period)));
+  get('steps').replaceChildren(...scenes.flatMap((item,i)=>{
+    if(periodOf(i)!==period) return [];
+    const b = button(item.tab,()=>openScene(i));
+    if(i===current) b.setAttribute('aria-current','step');
+    return [b];
+  }));
+  get('back').disabled=current===0;
+  get('next').textContent=current===scenes.length-1?'처음으로':'다음 장면';
+  const local = period===0?current+1:current-6;
+  get('progress').textContent=(period+1)+'차시　'+local+' / '+(period===0?7:5);
+}
+function openScene(index,moveFocus=true){
+  if(index<0 || index>=scenes.length) return;
+  pause();
+  current=index;
+  state={...base,...presets[scene().mode]};
+  const s=scene();
+  get('kicker').textContent=(periodOf(current)+1)+'차시 · 교과서 '+s.page;
+  get('title').replaceChildren(s.title[0],el('em',s.title[1]));
+  get('lead').textContent=s.lead;
+  get('promptTitle').textContent=s.prompt[0];
+  get('prompt').textContent=s.prompt[1];
+  get('formula').textContent=s.formula??'';
+  get('formula').hidden=!s.formula;
+  get('visualTitle').textContent=s.label;
+  document.title=s.tab+' · 힘의 합성';
+  vectorCanvas.hidden=!vectorModes.has(s.mode);
+  motionCanvas.hidden=!motionModes.has(s.mode);
+  extraCanvas.hidden=s.mode!=='runner';
+  const canvasAvailable=!vectorCanvas.hidden||!motionCanvas.hidden||!extraCanvas.hidden;
+  get('plot').hidden=!canvasAvailable;
+  get('staticPanel').hidden=canvasAvailable;
+  get('view').hidden=!vectorModes.has(s.mode);
+  get('legend').replaceChildren(...(vectorSets[s.mode]??[]).map(([color,name])=>{
+    const circle=el('i');circle.style.setProperty('--dot',color);
+    const item=el('span');item.append(circle,name);return item;
+  }));
+  get('legend').hidden=!vectorSets[s.mode];
+  if(!canvasAvailable) renderStatic();
+  navigation();
+  buildTools();buildControls();buildMeters();
+  isPaperOpen=false;
+  updatePaper();draw();
+  if(moveFocus){get('title').focus({preventScroll:true});if(innerWidth<=750) get('kicker').scrollIntoView({block:'nearest'})}
+}
+function updatePaper(){
+  const list=scene().qs??[], hits=revealed[current];
+  get('paper').hidden=list.length===0;
+  get('paperTitle').textContent=list.length ? '학습지 '+(list.length===1?list[0][0]:list[0][0]+'~'+list.at(-1)[0]) : '학습지';
+  get('paperBody').hidden=!isPaperOpen;
+  get('paperToggle').textContent=isPaperOpen?'접기':'학습지 보기';
+  get('paperToggle').setAttribute('aria-expanded',String(isPaperOpen));
+  get('paperCount').textContent=hits.size+' / '+list.length+' 공개';
+  get('reveal').disabled=hits.size===list.length;
+  get('hide').disabled=hits.size===0;
+  if (!isPaperOpen) return;
+  get('paperQuestions').replaceChildren(...list.map(([tag,prefix,answer,suffix],i)=>{
+    const q=el('p',undefined,'q');
+    const revealedNow=hits.has(i);
+    const b=button(revealedNow?answer:'빈칸',()=>{
+      if(hits.has(i)) hits.delete(i);else hits.add(i);
+      updatePaper();get('paperQuestions').querySelectorAll('button')[i].focus({preventScroll:true});
+    },revealedNow);
+    b.setAttribute('aria-label',revealedNow?tag+' 정답 '+answer+' 가리기':tag+' 정답 공개');
+    q.append(el('small',tag),prefix,b,suffix);return q;
+  }));
+}
+function nextAnswer(){
+  const list=scene().qs??[];
+  if(!list.length) return;
+  isPaperOpen=true;
+  const hits=revealed[current],i=list.findIndex((_,j)=>!hits.has(j));
+  if(i>=0) hits.add(i);
+  updatePaper();
+  if(get('reveal').disabled) get('hide').focus({preventScroll:true});
+}
+get('paperToggle').onclick=()=>{isPaperOpen=!isPaperOpen;updatePaper()};
+get('reveal').onclick=nextAnswer;
+get('hide').onclick=()=>{revealed[current].clear();updatePaper()};
+function range(label,key,min,max,step,badge){
+  const field=el('div',undefined,'range'), input=el('input'), output=el('output'), heading=el('label',label);
+  input.type='range';input.id='input-'+key;heading.htmlFor=input.id;
+  input.min=min;input.max=max;input.step=step;input.value=state[key];output.htmlFor=input.id;
+  input.oninput=()=>{if(key==='elapsed')pause();state[key]=Number(input.value);draw()};
+  controlFields.push({key,input,output,badge});if(key==='elapsed') timeControl=input;
+  field.append(heading,output,input);return field;
+}
+const nLabel=value=>number(value,1)+' N', angleLabel=value=>number(value,0)+'°', kgLabel=value=>number(value,1)+' kg', tLabel=value=>number(value,2)+' s';
+function buildControls(){
+  const mode=scene().mode;
+  controlFields=[];timeControl=null;
+  let fields=[];
+  if(mode==='tug'||mode==='resultant'){
+    fields=[range(mode==='tug'?'왼쪽 장력':'힘 F₁','magnitudeA',0,10,.5,nLabel),range(mode==='tug'?'오른쪽 장력':'힘 F₂','magnitudeB',0,10,.5,nLabel)];
+    if(mode==='resultant') fields.push(range('F₁의 방향','angleA',-180,180,5,angleLabel),range('F₂의 방향','angleB',-180,180,5,angleLabel));
+  }
+  if(mode==='vector'||mode==='decomposition') fields=[range('힘의 크기','magnitudeA',1,10,.5,nLabel),range('힘의 방향','angleA',-180,180,5,angleLabel)];
+  if(mode==='angle')fields=[range('두 힘 사이의 각','theta',0,180,1,angleLabel)];
+  if(mode==='springs'){
+    fields=[range('추의 질량','massA',.1,2,.1,kgLabel)];
+    if(state.springLayout==='angle') fields.push(range('두 저울 사이의 각','theta',0,150,1,angleLabel));
+  }
+  if(mode==='incline')fields=[range('경사각','theta',12,44,1,angleLabel),range('물체의 질량','massA',.5,5,.5,kgLabel),range('운동 마찰 계수','mu',0,.65,.01,v=>number(v))];
+  if(mode==='pulley')fields=[range('경사각','theta',15,55,1,angleLabel),range('A의 질량','massA',.5,5,.5,kgLabel),range('B의 질량','massB',.5,5,.5,kgLabel),range('지난 시간','elapsed',0,2,.05,tLabel)];
+  if(mode==='slide')fields=[range('경과 시간','elapsed',0,2,.02,tLabel),range('운동 마찰 계수','mu',0,.24,.01,v=>number(v))];
+  get('controls').replaceChildren(...fields);
+}
+function updateToolPressed(group,value){
+  get('labTools').querySelectorAll('button[data-group="'+group+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===String(value))));
+}
+function buildTools(){
+  const mode=scene().mode, buttons=[];
+  playButton=null;
+  const choice=(group,value,label,initial,action)=>{
+    const b=button(label,()=>{action();updateToolPressed(group,value);draw()},initial);
+    b.dataset.group=group;b.dataset.value=value;buttons.push(b);
+  };
+  if(mode==='springs'){
+    for(const [key,label] of [['single','(가) 한 개'],['parallel','(나) 나란히'],['angle','(다) 비스듬히']]){
+      choice('scale',key,label,state.springLayout===key,()=>{state.springLayout=key;buildControls()});
+    }
+  }
+  if(mode==='vector'){
+    for(const [key,label] of [['same','평행 이동'],['opposite','반대 벡터'],['double','두 배 벡터']]){
+      choice('vector',key,label,state.vectorKind===key,()=>{state.vectorKind=key});
+    }
+  }
+  if(mode==='resultant'){
+    for(const [key,label] of [['parallelogram','평행사변형법'],['triangle','삼각형법']]){
+      choice('method',key,label,state.construction===key,()=>{state.construction=key});
+    }
+  }
+  if(mode==='tug'||mode==='resultant'||mode==='decomposition'){
+    const noun=mode==='decomposition'?'성분':'합력';
+    const toggle=button(state.showResult?noun+' 가리기':noun+' 표시',()=>{
+      state.showResult=!state.showResult;
+      toggle.textContent=state.showResult?noun+' 가리기':noun+' 표시';
+      toggle.setAttribute('aria-pressed',String(state.showResult));draw();
+    },state.showResult);buttons.push(toggle);
+  }
+  if(mode==='incline'||mode==='pulley'){
+    const stages=mode==='incline'?['물체만','중력','수직 항력','마찰력','성분과 알짜힘']:['장치만','중력','장력','수직 항력','운동 방향'];
+    stages.forEach((name,i)=>choice('forces',i,name,i===state.stage,()=>{state.stage=i}));
+  }
+  if(mode==='runner'){
+    [['선수가 블록을 밀 때',0],['블록이 선수를 밀 때',1],['연직 성분이 중력과 평형일 때',2]].forEach(([name,i])=>choice('runner',i,name,state.runnerMoment===i,()=>{state.runnerMoment=i}));
+  }
+  if(mode==='pulley'||mode==='slide'){
+    playButton=button('재생',togglePlay,false);buttons.push(playButton);
+    buttons.push(button('처음 상태',()=>setTime(0)));
+    if(mode==='pulley')buttons.push(button('1초',()=>setTime(1)),button('2초',()=>setTime(2)));
+  }
+  get('labTools').replaceChildren(...buttons);
+}
+function setTime(value){pause();state.elapsed=value;draw()}
+function pause(){
+  isPlaying=false;previousTime=null;cancelAnimationFrame(animation);
+  if(playButton){playButton.textContent='재생';playButton.setAttribute('aria-pressed','false')}
+}
+function togglePlay(){
+  if(isPlaying){pause();return}
+  if(!playButton) return;
+  if(state.elapsed>=2)state.elapsed=0;
+  isPlaying=true;playButton.textContent='일시 정지';playButton.setAttribute('aria-pressed','true');
+  previousTime=null;animation=requestAnimationFrame(tick);
+}
+function tick(stamp){
+  if(!isPlaying)return;
+  if(previousTime!==null)state.elapsed=Math.min(2,state.elapsed+Math.min(.075,(stamp-previousTime)/1000));
+  previousTime=stamp;draw();
+  if(state.elapsed>=2)pause();else animation=requestAnimationFrame(tick);
+}
+const meterDefinitions = {
+  tug:[['합력의 크기','N'],['합력 방향 (+x 기준)','°']],
+  resultant:[['합력의 크기','N'],['합력 방향 (+x 기준)','°']],
+  angle:[['각 힘의 크기','N'],['두 힘 사이의 각','°'],['알짜힘의 크기','N']],
+  decomposition:[['수평 성분 Fₓ','N'],['수직 성분 Fᵧ','N']],
+  springs:[['추의 무게','N'],['저울 1 / 저울 2','N'],['눈금의 합','N']],
+  incline:[['수직 항력','N'],['알짜힘 (+빗면 위)','N'],['가속도 (+빗면 위)','m/s²']],
+  pulley:[['가속도 (+A가 빗면 위)','m/s²'],['A의 속력','m/s'],['A의 이동 거리','m']],
+  slide:[['경과 시간','s'],['운동 마찰 계수','']]
+};
+function buildMeters(){
+  const definitions=meterDefinitions[scene().mode]??[];
+  meterValueNodes=[];
+  get('meters').replaceChildren(...definitions.map(([name,unit])=>{
+    const box=el('div',undefined,'meter'), b=el('b');meterValueNodes.push(b);
+    box.append(el('span',name),b,el('i',unit));return box;
+  }));
+}
+function setMeters(...values){
+  values.forEach((value,i)=>{if(meterValueNodes[i]&&meterValueNodes[i].textContent!==value)meterValueNodes[i].textContent=value});
+}
+function draw(){
+  if(!state) return;
+  const mode=scene().mode;
+  controlFields.forEach(({key,output,badge})=>{const value=badge(state[key]);if(output.textContent!==value)output.textContent=value});
+  if(timeControl && +timeControl.value!==state.elapsed)timeControl.value=state.elapsed;
+  get('view').textContent=state.view3d?'정면 보기':'입체 보기';
+  vectorCanvas.classList.toggle('drag',state.view3d);
+  get('overlay').hidden=!state.view3d||!vectorModes.has(mode);
+  get('overlay').textContent='드래그로 시점 회전';
+  if(vectorModes.has(mode)) drawVector(mode);
+  if(motionModes.has(mode)){motionSim.draw({...state,mode});motionMeters(mode)}
+  if(mode==='runner')drawRunner();
+}
+function drawVector(mode){
+  let options={...state,mode,frameMagnitude:mode==='angle'?10:Math.max(5,state.magnitudeA,state.magnitudeB)};
+  if(mode==='angle') options={...options,mode:'resultant',angleA:90-state.theta/2,angleB:90+state.theta/2,magnitudeA:5,magnitudeB:5};
+  if(mode==='tug') Object.assign(options,{labelA:'T₁',labelB:'T₂'});
+  if(mode==='vector'){options.frameMagnitude=Math.max(5,state.magnitudeA*1.6);options.renderUnderlay=vectorComparison}
+  const result=vectorSim.draw(options);
+  if(!result) return;
+  const direction = result.resultantMagnitude<.0001 ? '—' : number(Math.atan2(result.resultant.y,result.resultant.x)*180/Math.PI,1);
+  if(mode==='tug'||mode==='resultant')setMeters(state.showResult?number(result.resultantMagnitude):'—',state.showResult?direction:'—');
+  if(mode==='angle')setMeters('5.00',number(state.theta,0),number(result.resultantMagnitude));
+  if(mode==='decomposition')setMeters(state.showResult?number(result.a.x):'—',state.showResult?number(result.a.y):'—');
+}
+function motionMeters(mode){
+  const {theta,g,massA,massB,springLayout,mu,stage,elapsed}=state, weight=massA*g;
+  if(mode==='springs'){
+    const angle=springLayout==='angle'?theta:0, each=springLayout==='single'?weight:weight/(2*Math.cos(rad(angle/2)));
+    setMeters(number(weight),number(each)+(springLayout==='single'?' / —':' / '+number(each)),number(springLayout==='single'?each:2*each));
+  }
+  if(mode==='incline'){
+    const normal=weight*Math.cos(rad(theta)), net=mu*normal-weight*Math.sin(rad(theta));
+    setMeters(stage>=2?number(normal):'—',stage>=4?number(net):'—',stage>=4?number(net/massA):'—');
+  }
+  if(mode==='pulley'){
+    const a=g*(massB-massA*Math.sin(rad(theta)))/(massA+massB);
+    setMeters(stage>=4||elapsed>0?number(a):'—',elapsed>0?number(Math.abs(a)*elapsed):'—',elapsed>0?number(.5*Math.abs(a)*elapsed**2):'—');
+  }
+  if(mode==='slide')setMeters(number(elapsed),number(mu));
+}
+get('view').onclick=()=>{state.view3d=!state.view3d;state.yaw=-.42;draw()};
+vectorCanvas.addEventListener('pointerdown',e=>{if(!state.view3d)return;drag={x:e.clientX,angle:state.yaw};vectorCanvas.setPointerCapture(e.pointerId)});
+vectorCanvas.addEventListener('pointermove',e=>{if(drag){state.yaw=Math.max(-1.2,Math.min(1.2,drag.angle+.006*(e.clientX-drag.x)));draw()}});
+vectorCanvas.addEventListener('lostpointercapture',()=>{drag=null});
+get('back').onclick=()=>openScene(current-1);
+get('next').onclick=()=>{
+  if(current===scenes.length-1){revealed.forEach(x=>x.clear());openScene(0)}
+  else openScene(current+1);
+};
+const help=get('help');
+get('shortcuts').onclick=()=>help.showModal();
+async function fullscreen(){
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{get('full').textContent='F11로 전체 화면'}
+}
+get('full').onclick=fullscreen;
+document.addEventListener('fullscreenchange',()=>{get('full').textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면';draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||help.open||e.target.matches('input,select,textarea'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();openScene(current+1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();openScene(current-1)}
+  else if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen()}
+  else if(e.key.toLowerCase()==='r'){e.preventDefault();nextAnswer()}
+  else if(e.code==='Space'&&playButton&&!e.target.closest('button')){e.preventDefault();togglePlay()}
+});
+
+
+const examples = {
+  quiz1:{title:'개념 확인 1 · 두 힘',question:'연습값으로, 3 N과 4 N의 두 힘이 90°를 이룬다면 알짜힘은 몇 N일까요?',solution:'서로 수직인 성분의 제곱을 더한 뒤 제곱근을 구합니다. √(3² + 4²) = 5 N.'},
+  quiz2:{title:'개념 확인 2 · 세 힘',question:'연습값으로, 6 N, 4 N, 4 N의 힘이 차례로 0°, 120°, 240°를 향하면 합력의 크기는 얼마일까요?',solution:'두 4 N의 연직 성분이 상쇄됩니다. 수평 성분은 각각 −2 N이므로 6 − 2 − 2 = 2 N입니다.'}
+};
+scenes[7].lead += ' 화면의 조절값은 연습용입니다.';
+scenes[7].qs = [
+  ['➊','기본 설정에서 손을 놓으면 A는 빗면을 따라 ','올라간다','. B의 무게가 A의 빗면 방향 중력 성분보다 크다.'],
+  ['➋','기본 설정의 1초 후 속력과 이동 거리, 2초 후 속력과 이동 거리는 ','2.5 m/s·1.25 m, 5 m/s·5 m','이다. v = at, s = ½at²를 사용한다.']
+];
+function renderStatic(){
+  const panel=get('staticPanel');
+  if(scene().mode==='quiz'){
+    const group=el('div',undefined,'termList');
+    const hint=el('div','학습지의 문제를 먼저 풀고 화면의 연습값으로 같은 풀이를 확인하세요.','term');group.append(hint);
+    for(const {title,question,solution} of Object.values(examples)){
+      const card=el('div',undefined,'term'), answer=el('p',solution);answer.hidden=true;
+      const revealButton=button('풀이 보기',()=>{
+        answer.hidden=!answer.hidden;
+        revealButton.textContent=answer.hidden?'풀이 보기':'풀이 접기';
+        revealButton.setAttribute('aria-expanded',String(!answer.hidden));
+      });revealButton.setAttribute('aria-expanded','false');
+      revealButton.style.marginTop='8px';answer.style.marginTop='8px';answer.style.color=colors.net;
+      card.append(el('b',title),el('p',question),revealButton,answer);group.append(card);
+    }
+    panel.replaceChildren(group);return;
+  }
+  const plan=[
+    ['운동 선택','그네·시소·미끄럼틀 중 하나를 고릅니다.'],
+    ['측정 방향과 위치 정하기','어느 축을 기록할지 정하고 같은 위치에서의 센서값을 예측합니다.'],
+    ['기록하고 비교하기','정지 상태의 기준값을 확인하고, 같은 조건에서 반복 측정한 뒤 위치나 시간에 따른 그래프를 그립니다.'],
+    ['결과 설명하기','예상과 다르면 경사각, 센서 축, 속도, 곡률 같은 변인을 확인합니다.']
+  ];
+  const group=el('div',undefined,'activities');
+  plan.forEach(([title,description])=>{
+    const card=el('div',undefined,'activity');
+    card.append(el('b',title),el('p',description));group.append(card);
+  });
+  const note=el('div',undefined,'term');
+  note.style.margin='0 16px 16px';
+  note.append(el('b','그네의 가속도 비교'),el('p','가장 높은 점에서는 속력이 순간적으로 0이라 접선 성분을, 가장 낮은 점에서는 속력과 곡률로 생기는 중심 방향 성분을 살펴봅니다. 실제 크기는 출발 각도와 속력에 따라 달라집니다.'));
+  panel.replaceChildren(group,note);
+}
+function vectorComparison(ctx,project,{extent}){
+  const direction=rad(state.angleA), flipped=state.vectorKind==='opposite'?-1:1, multiplier=state.vectorKind==='double'?2:1;
+  const start=project(-extent*.24,-extent*.39),end=project(-extent*.24+flipped*multiplier*state.magnitudeA*Math.cos(direction),-extent*.39+flipped*multiplier*state.magnitudeA*Math.sin(direction));
+  const title=state.vectorKind==='double'?'2F':state.vectorKind==='opposite'?'−F':'F′';
+  const edge=Math.atan2(end.y-start.y,end.x-start.x);
+  ctx.strokeStyle=colors.b;ctx.fillStyle=colors.b;ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(end.x,end.y);ctx.lineTo(end.x-11*Math.cos(edge-.43),end.y-11*Math.sin(edge-.43));ctx.lineTo(end.x-11*Math.cos(edge+.43),end.y-11*Math.sin(edge+.43));ctx.closePath();ctx.fill();
+  ctx.font='bold 14px system-ui';ctx.textAlign='center';
+  const dx=Math.min(ctx.canvas.clientWidth-14,Math.max(14,end.x+Math.sin(edge)*12));
+  const dy=Math.min(ctx.canvas.clientHeight-5,Math.max(14,end.y-Math.cos(edge)*12));
+  ctx.fillText(title,dx,dy);
+}
+function drawRunner(){
+  const w=extraCanvas.clientWidth,h=extraCanvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+  if(w<2||h<2)return;
+  const ctx=extraCanvas.getContext('2d');
+  if(extraCanvas.width!==Math.round(w*dpr)||extraCanvas.height!==Math.round(h*dpr)){extraCanvas.width=Math.round(w*dpr);extraCanvas.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const scale=Math.min(w/680,h/320);
+  ctx.translate((w-680*scale)/2,(h-320*scale)/2);ctx.scale(scale,scale);
+  const path=(points,color,lineWidth=1,dashes=[])=>{
+    ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dashes);
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([]);
+  };
+  const dot=(x,y,r,fill)=>{ctx.beginPath();ctx.fillStyle=fill;ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()};
+  const text=(value,x,y,fill='#e8f4ff')=>{ctx.font='700 15px "Malgun Gothic",sans-serif';ctx.textAlign='left';ctx.fillStyle=fill;ctx.fillText(value,x,y)};
+  const arrow=(x,y,a,b,fill,label,tx,ty)=>{
+    const angle=Math.atan2(b-y,a-x);
+    ctx.shadowBlur=9;ctx.shadowColor=fill;
+    path([[x,y],[a,b]],fill,3);
+    path([[a-11*Math.cos(angle-.53),b-11*Math.sin(angle-.53)],[a,b],[a-11*Math.cos(angle+.53),b-11*Math.sin(angle+.53)]],fill,3);
+    ctx.shadowBlur=0;text(label,tx,ty,fill);
+  };
+  for(let i=20;i<680;i+=30)path([[i,18],[i,292]],'#54708d34');
+  for(let i=20;i<300;i+=27)path([[22,i],[658,i]],'#54708d34');
+  path([[35,265],[646,265]],'#9badc5',3);
+  ctx.fillStyle='#365978';ctx.beginPath();ctx.moveTo(116,263);ctx.lineTo(160,216);ctx.lineTo(197,263);ctx.closePath();ctx.fill();
+  path([[116,263],[160,216],[197,263]],'#69a3c4',3);
+  path([[180,239],[233,203],[252,151],[307,118]],'#deebff',12);
+  path([[252,151],[295,184],[281,225],[300,233]],'#deebff',10);
+  path([[304,120],[323,156],[369,160]],'#abc4e5',8);
+  path([[292,129],[265,170],[226,165]],'#abc4e5',7);
+  dot(329,99,17,'#deebff');
+  if(state.runnerMoment===0)arrow(176,234,105,282,colors.b,'선수가 블록을 미는 힘',73,306);
+  if(state.runnerMoment===1)arrow(176,234,278,148,colors.net,'블록이 선수를 미는 힘',146,111);
+  if(state.runnerMoment===2){
+    dot(469,155,5,'#e9f5ff');
+    path([[469,75],[574,75],[574,155]],'#a5b3cc',1,[4,5]);
+    arrow(469,155,574,75,colors.net,'블록의 힘',544,54);
+    arrow(469,155,574,155,colors.a,'수평 성분 = 알짜힘',511,181);
+    arrow(469,155,469,75,colors.b,'연직 성분',397,68);
+    arrow(469,155,469,235,colors.b,'중력',480,235);
+  }
+}
+new ResizeObserver(draw).observe(get('plot'));
+openScene(0,false);
+const engine=document.createElement('script');
+engine.async=true;
+engine.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js';
+engine.onload=draw;
+document.head.append(engine);
+
+
+</script>
+</body>
+</html>
+
