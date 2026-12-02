@@ -20,8 +20,9 @@ dialog.addEventListener('close', () => {
   releaseModal = () => {};
 });
 
+const equations = {motion:'y = v₀ᵧt − ½gt²', wave:'v = fλ', circuit:'V = IR'};
 $('#sim-list').innerHTML = Object.entries(units).map(([key, unit]) =>
-  '<article class="card"><canvas class="cover" data-cover="'+key+'" aria-hidden="true"></canvas><div class="card-body">'+unitTag(key)+'<h3>'+unit.title+
+  '<article class="card"><figure class="sim-figure"><canvas class="cover" data-cover="'+key+'" aria-hidden="true"></canvas><figcaption class="formula">'+equations[key]+'</figcaption></figure><div class="card-body">'+unitTag(key)+'<h3>'+unit.title+
   '</h3><p>'+unit.summary+'</p><button type="button" class="btn paper" data-lab="'+key+'" aria-label="'+unit.title+' 실행">실험하기</button></div></article>'
 ).join('') + extraSimulations.map(simulation =>
   '<article class="card">'+ (simulation.image ? '<img class="cover external-cover" src="'+markup(simulation.image)+'" alt="">' : '')+

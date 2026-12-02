@@ -1,6 +1,6 @@
-# 물리궤도
+# WOONIVERSE 물리우주
 
-고등학생을 위한 물리 수업 자료실입니다. 첫 화면의 궤도 효과는 Three.js로 그리고, 실험 그래프와 회로는 Canvas에서 그립니다.
+강착 원반에서 출발하는 물리학 관측실입니다. 첫 화면은 HyperFrames로 렌더링한 8초 무음 영상이며, ‘중력 퍼텐셜’에서는 Three.js로 그린 Φ = −GM/r의 표면을 질량에 따라 관찰할 수 있습니다. 화면의 높이는 뉴턴 퍼텐셜 값을 나타냅니다.
 
 ## 내 컴퓨터에서 미리보기
 
@@ -12,7 +12,7 @@ Node.js가 설치되어 있다면 이 폴더에서 다음 명령을 실행하고
 
 ## GitHub Pages에 올리기
 
-1. 홈페이지 파일은 저장소 최상위에 나란히 둡니다. 현재 wooniverse- 저장소에서는 index.html, content.js, orbit.js, site.js, README.md를 같은 이름의 수정본으로 교체합니다.
+1. 이 폴더 속 파일을 저장소 최상위에 나란히 올립니다. 기존 wooniverse- 저장소에서 디자인만 적용할 때는 index.html, observatory.css, observatory.js, horizon.jpg, horizon.mp4, site.js를 올리면 됩니다. 수업 자료와 문제 데이터는 content.js에서 관리합니다.
 2. Settings → Pages → Build and deployment에서 Deploy from a branch를 선택합니다.
 3. Branch에서 main과 /(root)를 선택한 뒤 Save를 누릅니다.
 4. Pages 설정에 나타나는 Visit site로 접속합니다. main에 자료를 추가해 커밋하면 같은 주소에 반영됩니다.
