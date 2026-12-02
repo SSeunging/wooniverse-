@@ -1,6 +1,10 @@
 # WOONIVERSE 물리우주
 
-강착 원반에서 출발하는 물리학 관측실입니다. 첫 화면은 HyperFrames로 렌더링한 8초 무음 영상이며, ‘중력 퍼텐셜’에서는 Three.js로 그린 Φ = −GM/r의 표면을 질량에 따라 관찰할 수 있습니다. 화면의 높이는 뉴턴 퍼텐셜 값을 나타냅니다.
+첫 화면은 Three.js로 구현한 쌍성계입니다. 질량비가 2 대 1인 두 별이 공통 질량중심(◇)을 초점으로 하는 타원 궤도를 그립니다. 같은 순간에 푸른 별에서 질량중심까지의 거리는 주황 별의 절반입니다. 궤도의 작은 점은 같은 시간 간격을 표시합니다. 별의 크기와 색, 화면에서 한 바퀴 도는 시간은 설명을 위해 정한 값입니다.
+
+실제 쌍성의 관측 사례와 공통 질량중심에 대한 설명은 [NASA 쌍성 수업 자료](https://imagine.gsfc.nasa.gov/educators/lessons/time/binary_stars.html)에서 볼 수 있습니다.
+
+‘공전 멈춤’을 누른 뒤 ‘위에서 보기’를 선택하면 동일한 순간의 두 궤도를 비교할 수 있습니다. 장면을 드래그하거나 장면에 키보드 초점을 맞추고 방향키를 눌러 시점을 돌립니다. Home 키는 기본 시점으로 돌아갑니다. 동작 줄이기 설정에서는 멈춘 상태로 시작하며, WebGL을 사용할 수 없는 기기에는 같은 모형의 정지 이미지가 표시됩니다.
 
 ## 내 컴퓨터에서 미리보기
 
@@ -12,7 +16,7 @@ Node.js가 설치되어 있다면 이 폴더에서 다음 명령을 실행하고
 
 ## GitHub Pages에 올리기
 
-1. 이 폴더 속 파일을 저장소 최상위에 나란히 올립니다. 기존 wooniverse- 저장소에서 디자인만 적용할 때는 index.html, observatory.css, observatory.js, horizon.jpg, horizon.mp4, site.js를 올리면 됩니다. 수업 자료와 문제 데이터는 content.js에서 관리합니다.
+1. 처음 배포할 때는 이 폴더 속 파일을 저장소 최상위에 나란히 올립니다. 이미 운영 중인 wooniverse- 사이트에 쌍성계를 적용할 때는 쌍성계 업데이트 압축을 풀어 그 안의 파일들을 저장소 최상위에 올립니다. 기존 수업 자료와 문제 목록은 content.js에서 관리합니다.
 2. Settings → Pages → Build and deployment에서 Deploy from a branch를 선택합니다.
 3. Branch에서 main과 /(root)를 선택한 뒤 Save를 누릅니다.
 4. Pages 설정에 나타나는 Visit site로 접속합니다. main에 자료를 추가해 커밋하면 같은 주소에 반영됩니다.
@@ -24,16 +28,18 @@ GitHub Free에서 Pages를 사용하려면 공개 저장소를 이용합니다. 
 
 ## 새 수업 자료 등록
 
-1. GitHub 저장소 최상위에서 Add file → Upload files로 공개용 PDF, 이미지 또는 활동지를 올리고 커밋합니다. 파일명은 영문 소문자와 하이픈을 쓰면 경로를 입력하기 편합니다.
+1. GitHub 저장소에서 Add file → Upload files로 PDF 학습지 또는 HTML 수업자료를 올리고 커밋합니다. HTML이 별도 그림이나 스타일 파일을 사용한다면 컴퓨터에서 열 때와 같은 폴더 구조로 함께 올립니다.
 2. content.js의 materials 배열에 아래 항목을 추가하고 커밋합니다. file은 파일 이름과 확장자까지 정확히 적습니다.
-3. 홈페이지의 수업 자료 메뉴에서 카드와 파일 링크를 확인합니다.
+3. 홈페이지의 수업 자료 메뉴에서 제목 옆에 표시된 파일 형식을 확인하고 자료를 열어 봅니다.
 
 ```js
 { unit: 'motion', title: '속도 그래프 활동지', summary: '그래프를 읽고 이동 거리를 계산합니다.',
   file: './velocity-worksheet.pdf', fileLabel: 'PDF 열기' },
+{ unit: 'wave', title: '파동 수업', summary: '진동수에 따른 파형의 변화를 관찰합니다.',
+  file: './wave-lesson/index.html', fileLabel: 'HTML 수업 열기' },
 ```
 
-unit 값은 motion(역학), wave(파동), circuit(전기) 중 하나를 사용합니다. 개념 정리나 탐구 활동을 페이지에서 바로 보여주려면 concepts와 activity에 문장을 배열로 넣으세요. 사이트의 ‘교사용 자료 올리기’에서도 같은 순서를 볼 수 있습니다. 파일 등록은 GitHub 저장소 편집 권한이 있는 계정에서 이루어집니다.
+unit 값은 motion(역학), wave(파동), circuit(전기) 중 하나를 사용합니다. 개념 정리나 탐구 활동을 페이지에서 바로 보여주려면 concepts와 activity에 문장을 배열로 넣으세요. 사이트의 ‘교사용 자료 등록’에서도 같은 순서를 볼 수 있습니다. 파일 등록은 GitHub 저장소 편집 권한이 있는 계정에서 이루어집니다.
 
 ## 문제와 진로 주제 추가
 

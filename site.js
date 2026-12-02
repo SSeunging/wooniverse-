@@ -21,14 +21,24 @@ dialog.addEventListener('close', () => {
 });
 
 const equations = {motion:'y = v₀ᵧt − ½gt²', wave:'v = fλ', circuit:'V = IR'};
-$('#sim-list').innerHTML = Object.entries(units).map(([key, unit]) =>
-  '<article class="card"><figure class="sim-figure"><canvas class="cover" data-cover="'+key+'" aria-hidden="true"></canvas><figcaption class="formula">'+equations[key]+'</figcaption></figure><div class="card-body">'+unitTag(key)+'<h3>'+unit.title+
-  '</h3><p>'+unit.summary+'</p><button type="button" class="btn paper" data-lab="'+key+'" aria-label="'+unit.title+' 실행">실험하기</button></div></article>'
-).join('') + extraSimulations.map(simulation =>
-  '<article class="card">'+ (simulation.image ? '<img class="cover external-cover" src="'+markup(simulation.image)+'" alt="">' : '')+
-  '<div class="card-body">'+unitTag(simulation.unit)+'<h3>'+markup(simulation.title)+'</h3><p>'+markup(simulation.summary)+
-  '</p><a class="btn paper" href="'+markup(simulation.url)+'" target="_blank" rel="noopener">새 탭에서 실험하기</a></div></article>'
-).join('');
+const builtInCards = Object.keys(labSettings).map(key => {
+  const unit = units[key];
+  const featured = key === 'motion';
+  const art = featured
+    ? '<img class="cover" src="./projectile-study.webp" width="1200" height="800" loading="lazy" alt="">'
+    : '<canvas class="cover" data-cover="'+key+'" aria-hidden="true"></canvas>';
+  return '<article class="sim-card '+(featured ? 'feature' : 'companion')+'"><figure class="sim-figure">'+art+
+    '<figcaption class="formula">'+equations[key]+'</figcaption></figure><div class="card-body">'+unitTag(key)+
+    '<h3>'+markup(unit.title)+'</h3><p>'+markup(unit.summary)+'</p><button type="button" class="sim-link" data-lab="'+key+'" aria-label="'+
+    markup(unit.title)+' 실행">실험하기 <span aria-hidden="true">↗</span></button></div></article>';
+});
+const externalCards = extraSimulations.map(simulation => {
+  const cover = simulation.image ? '<img class="cover" src="'+markup(simulation.image)+'" loading="lazy" alt="">' : '';
+  return '<article class="sim-card extra">'+cover+'<div class="card-body">'+unitTag(simulation.unit)+'<h3>'+markup(simulation.title)+
+    '</h3><p>'+markup(simulation.summary)+'</p><a class="sim-link" href="'+markup(simulation.url)+'" target="_blank" rel="noopener">새 탭에서 실험하기 <span aria-hidden="true">↗</span></a></div></article>';
+});
+$('#sim-list').innerHTML = '<div class="lab-spread">'+builtInCards.join('')+'</div>'+
+  (externalCards.length ? '<div class="additional-labs">'+externalCards.join('')+'</div>' : '');
 
 const covers = new ResizeObserver(entries => {
   for (const {target} of entries) {
@@ -153,10 +163,13 @@ function renderMaterials() {
   });
   materialList.innerHTML = matches.map(({material,index}) => {
     const hasNotes = material.concepts?.length || material.activity?.length;
-    return '<article class="card"><div class="card-body">'+unitTag(material.unit)+'<h3>'+markup(material.title)+'</h3><p>'+markup(material.summary)+'</p><div class="material-actions">'+
-      (hasNotes ? '<button type="button" data-notes="'+index+'" class="btn paper">자료 읽기</button>' : '')+
-      (material.file ? '<a class="btn paper" href="'+markup(material.file)+'">'+markup(material.fileLabel || '파일 열기')+'</a>' : '')+
-      '</div></div></article>';
+    const extension = material.file?.split(/[?#]/)[0].split('/').pop().match(/\.([a-z0-9]+)$/i)?.[1].toUpperCase();
+    const format = material.file ? (extension === 'HTM' ? 'HTML' : extension || '파일') : '노트';
+    return '<article class="material-row"><div class="archive-meta"><span class="file-format">'+markup(format)+'</span>'+unitTag(material.unit)+'</div>'+
+      '<div class="archive-description"><h3>'+markup(material.title)+'</h3><p>'+markup(material.summary || '')+'</p></div><div class="material-actions">'+
+      (hasNotes ? '<button type="button" data-notes="'+index+'" class="archive-link">자료 읽기 <span aria-hidden="true">→</span></button>' : '')+
+      (material.file ? '<a class="archive-link" href="'+markup(material.file)+'">'+markup(material.fileLabel || format+' 열기')+' <span aria-hidden="true">→</span></a>' : '')+
+      '</div></article>';
   }).join('');
   $('#material-state').textContent = matches.length ? '' : '검색 조건에 맞는 자료가 없습니다.';
   $$('[data-notes]',materialList).forEach(button => button.addEventListener('click',() => {
@@ -176,7 +189,7 @@ $('#teacher').addEventListener('click',() => {
   const repo = project && !project.includes('.') ? project : owner+'.github.io';
   const github = owner ? 'https://github.com/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo) : '';
   openModal('교사용 · 자료 등록','수업 자료 올리기',
-    '<div class="teacher-guide"><p>GitHub 저장소를 편집할 수 있는 교사가 아래 순서로 자료를 등록합니다.</p><ol><li>저장소 최상위에 PDF, 활동지 또는 이미지 파일을 올립니다.</li><li><code>content.js</code>의 <code>materials</code> 목록에 제목, 단원, 파일 경로를 한 줄 추가합니다.</li><li>변경 사항을 커밋하고, 배포된 사이트의 수업 자료 메뉴에서 파일을 확인합니다.</li></ol><h3>등록할 항목 예시</h3><pre>{ unit: "motion", title: "운동 활동지", summary: "속도 그래프 해석", file: "./motion.pdf" },</pre>'+
+    '<div class="teacher-guide"><p>GitHub 저장소를 편집할 수 있는 교사가 아래 순서로 자료를 등록합니다.</p><ol><li>PDF 학습지나 HTML 수업자료를 올립니다. HTML이 그림이나 스타일 파일을 사용한다면 같은 폴더 구조로 함께 올립니다.</li><li><code>content.js</code>의 <code>materials</code> 목록에 제목, 단원, 파일 경로를 추가합니다.</li><li>변경 사항을 커밋하고 홈페이지 수업 자료실에서 자료를 열어 봅니다.</li></ol><h3>등록할 항목 예시</h3><pre>{ unit: "motion", title: "운동 활동지", summary: "속도 그래프 해석", file: "./motion.pdf" },</pre>'+
     (github ? '<a href="'+github+'/upload/main/" target="_blank" rel="noopener" class="btn paper teacher-link">GitHub에서 파일 올리기</a> ' : '')+
     '<a href="./README.md" class="btn paper teacher-link">운영 안내 읽기</a></div>');
 });
@@ -229,6 +242,16 @@ renderQuestion();
 const careerForm = $('#career-form');
 const careerInput = $('#career-input');
 const careerResults = $('#career-results');
+const exampleCareer = careers.find(career => career.terms.includes('건축')) || careers[0];
+if (exampleCareer?.ideas.length) {
+  const idea = exampleCareer.ideas[1] || exampleCareer.ideas[0];
+  careerResults.innerHTML = '<div class="career-empty"><p>예시 탐구 · '+markup(exampleCareer.name)+'</p><b>'+markup(idea.title)+'</b>'+
+    '<button type="button" class="example-link" id="career-example">이 분야 탐구 보기 <span aria-hidden="true">→</span></button></div>';
+  $('#career-example').addEventListener('click',() => {
+    careerInput.value = exampleCareer.name;
+    careerForm.requestSubmit();
+  });
+}
 $('#career-chips').innerHTML = careers.map((career,index) => '<button type="button" data-track="'+index+'">'+markup(career.name)+'</button>').join('');
 $$('[data-track]').forEach(button => button.addEventListener('click',() => {
   const career = careers[Number(button.dataset.track)];

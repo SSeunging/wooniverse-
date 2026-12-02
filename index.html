@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#141a35">
   <meta name="description" content="WOONIVERSE 물리우주. 시뮬레이션과 실험 데이터로 물리학을 탐구하는 수업 아카이브.">
   <title>WOONIVERSE 물리우주 | Physics Observatory</title>
-  <link rel="stylesheet" href="./observatory.css">
-  <link rel="preload" as="image" href="./horizon.jpg">
+  <link rel="stylesheet" href="./observatory.css?v=binary-1">
+  <link rel="preload" as="image" href="./binary-stars.webp">
   <script defer src="./content.js"></script>
   <script defer src="./labs.js"></script>
-  <script defer src="./site.js"></script>
-  <script defer src="./observatory.js"></script>
+  <script defer src="./site.js?v=exhibit-1"></script>
+  <script defer src="./observatory.js?v=binary-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -19,52 +19,53 @@
     <div class="shell header-inner">
       <a class="brand" href="#main" aria-label="WOONIVERSE 물리우주 홈"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a>
       <nav aria-label="주 메뉴"><a href="#labs">시뮬레이션</a><a href="#library">수업 자료</a><a href="#practice">문제 풀이</a><a href="#career">진로 탐구</a></nav>
-      <a class="lab-door" href="#labs"><i aria-hidden="true"></i> 실험실 입장</a>
+      <a class="lab-door" href="#material-search"><i class="magnifier" aria-hidden="true"></i> 자료 검색</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" data-view="film">
-      <div class="panorama" aria-hidden="true">
-        <img class="film-poster" src="./horizon.jpg" alt="" fetchpriority="high">
-        <video id="horizon-film" loop muted playsinline preload="none" poster="./horizon.jpg" data-src="./horizon.mp4"></video>
-      </div>
-      <div id="spacetime" aria-hidden="true"></div>
-      <div class="shade"></div>
+    <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-content">
         <div class="hero-lead">
-          <p class="overline"><i></i> THE PHYSICS OBSERVATORY</p>
+          <p class="overline" lang="en"><i aria-hidden="true"></i> Physics Observatory</p>
           <h1 id="hero-title">물리우주</h1>
-          <p class="intro">물리라는 우주에 온 여러분을 환영해요.<br>작은 호기심부터 어려운 문제까지, 실험과 풀이로 답을 찾아보세요.</p>
-          <div class="actions"><a class="btn gold" href="#labs"><span class="play-triangle" aria-hidden="true"></span>시뮬레이션 실행</a><a class="btn glass" href="#library">수업 자료 탐색</a></div>
+          <p class="intro">물리라는 우주에 온 여러분을 환영해요.<br><span>작은 호기심부터 어려운 문제까지,</span> <span>실험과 풀이로 답을 찾아보세요.</span></p>
+          <div class="actions"><a class="btn primary" href="#labs">가상 실험실 <span aria-hidden="true">↗</span></a><a class="text-link" href="#library">수업 자료 보기 <span aria-hidden="true">↓</span></a></div>
         </div>
-        <aside class="hero-legend" aria-live="polite"><span class="legend-rule"></span><b id="scene-en">ACCRETION DISK</b><p id="scene-ko">블랙홀을 둘러싼 강착 원반 · 예술적 재구성</p></aside>
+        <figure class="binary-exhibit">
+          <div class="binary-stage" id="binary-stage" role="group" aria-label="쌍성계 입체 모형">
+            <img src="./binary-stars.webp" width="1200" height="740" alt="푸른 별과 주황 별의 타원 궤도. 마름모 표시는 두 별의 공통 질량중심입니다." fetchpriority="high">
+          </div>
+          <figcaption class="binary-caption">
+            <div><h2>쌍성의 공전</h2><p>두 별은 같은 질량중심(<span>◇</span>)을 돌아요. 질량이 두 배인 푸른 별의 궤도는 절반 크기예요.</p></div>
+            <div class="binary-controls" hidden>
+              <button type="button" id="binary-view">위에서 보기</button>
+              <button type="button" id="binary-play">공전 멈춤</button>
+            </div>
+          </figcaption>
+          <p class="binary-hint" id="binary-hint" hidden>드래그하거나 방향키로 시점을 돌려 보세요.</p>
+        </figure>
       </div>
-      <div class="hero-desk"><div class="shell desk-inner">
-        <div class="scene-selector" role="group" aria-label="관측 장면 선택"><span class="desk-label">관측 장면</span><button type="button" data-scene="film" aria-pressed="true">강착 원반</button><button type="button" data-scene="well" aria-pressed="false">중력 퍼텐셜</button></div>
-        <label class="mass-control" id="mass-control" hidden><span>질량 M/M₀</span><input type="range" id="mass" min="0.5" max="1.6" step="0.1" value="1" aria-label="기준 질량에 대한 질량 비"><output for="mass">1.0</output></label>
-        <button type="button" id="motion" class="transport" hidden><span aria-hidden="true">Ⅱ</span> <b>장면 정지</b></button>
-      </div></div>
     </section>
     <section id="labs" class="section shell">
-      <div class="section-head"><div><p class="kicker">SIMULATION LAB</p><h2>가상 실험실</h2><p>같은 현상도 조건을 바꾸면 다른 곡선을 그립니다. 모델의 예측을 직접 확인하세요.</p></div></div>
-      <div class="cards simulation-cards" id="sim-list"></div>
+      <div class="section-head"><div><p class="kicker" lang="en">Simulation Lab</p><h2>가상 실험실</h2></div><p class="section-note">조건을 바꾸고 결과를 비교하며 <br>물리 법칙을 직접 확인하세요.</p></div>
+      <div class="simulation-cards" id="sim-list"></div>
     </section>
     <section id="library" class="section-band"><div class="section shell">
-      <div class="section-head"><div><p class="kicker">RESEARCH ARCHIVE</p><h2>수업 자료실</h2><p>개념 해설과 실험 활동지를 단원별로 열람하세요.</p></div><button class="btn paper" id="teacher" type="button">＋ 교사용 자료 등록</button></div>
-      <div class="filter-bar"><div class="filter-group" id="material-filters" role="group" aria-label="자료 단원"></div><label class="search"><span aria-hidden="true">⌕</span><input id="material-search" type="search" placeholder="제목 또는 개념 검색" aria-label="수업 자료 검색"></label></div>
-      <div id="material-list" class="cards material-cards"></div><p id="material-state" role="status"></p>
+      <div class="section-head"><div><p class="kicker" lang="en">Teaching Archive</p><h2>수업 자료실</h2></div><button class="btn paper" id="teacher" type="button">교사용 자료 등록 <span aria-hidden="true">＋</span></button></div>
+      <div class="filter-bar"><div class="filter-group" id="material-filters" role="group" aria-label="자료 단원"></div><label class="search"><i class="magnifier" aria-hidden="true"></i><input id="material-search" type="search" placeholder="제목 또는 개념 검색" aria-label="수업 자료 검색"></label></div>
+      <div id="material-list" class="material-list"></div><p id="material-state" role="status"></p>
     </div></section>
     <section id="practice" class="section shell">
-      <div class="section-head"><div><p class="kicker">PROBLEM SETS</p><h2>문제와 해설</h2><p>답을 선택하고, 어떤 가정과 식으로 결론에 도달하는지 확인하세요.</p></div></div>
+      <div class="section-head"><div><p class="kicker" lang="en">Problem Sets</p><h2>문제와 해설</h2></div><p class="section-note">스스로 답을 고른 뒤 <br>힌트와 풀이를 비교해 보세요.</p></div>
       <div class="practice-grid"><div class="question-nav" id="question-nav" role="group" aria-label="문제 선택"></div><section class="quiz" id="quiz" aria-label="선택한 문제"></section></div>
     </section>
     <section id="career" class="career-band"><div class="section shell">
-      <div class="section-head"><div><p class="kicker">INQUIRY STUDIO</p><h2>진로에서 출발하는 탐구</h2><p>관심 전공을 입력하면 탐구 질문, 측정할 물리량, 실험 방법을 제안합니다.</p></div></div>
+      <div class="section-head"><div><p class="kicker" lang="en">Inquiry Studio</p><h2>진로에서 출발하는 탐구</h2></div><p class="section-note">관심 있는 전공과 연결되는 <br>탐구 질문과 실험 방법을 찾아보세요.</p></div>
       <div class="career-layout"><form id="career-form" class="career-form">
         <label for="career-input">관심 진로 또는 전공</label>
         <div class="career-input-row"><input id="career-input" name="career" type="text" placeholder="예: 건축가, 의공학, 스포츠과학" maxlength="80" required><button type="submit" class="btn bright">탐구 주제 찾기</button></div>
         <p>분야로 찾아보기</p><div class="career-chips" id="career-chips"></div>
-      </form><div id="career-results" class="career-results" aria-live="polite"><p class="career-empty"><b>어떤 현상을 연구하고 싶나요?</b><br>전공을 입력하거나 관심 분야를 선택하세요.</p></div></div>
+      </form><div id="career-results" class="career-results" aria-live="polite"><p>관심 진로 또는 전공을 입력하면 관련 탐구 주제가 표시됩니다.</p></div></div>
     </div></section>
   </main>
   <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#main"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a><p>물리우주 · Physics Observatory</p><a href="#main">맨 위로</a></div></footer>
