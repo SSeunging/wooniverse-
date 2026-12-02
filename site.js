@@ -175,8 +175,8 @@ $('#teacher').addEventListener('click',() => {
   const repo = project && !project.includes('.') ? project : owner+'.github.io';
   const github = owner ? 'https://github.com/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo) : '';
   openModal('교사용 · 자료 등록','수업 자료 올리기',
-    '<div class="teacher-guide"><p>GitHub 저장소를 편집할 수 있는 교사가 아래 순서로 자료를 등록합니다.</p><ol><li>저장소의 <code>materials/</code> 폴더에 PDF, 활동지 또는 이미지 파일을 올립니다.</li><li><code>assets/content.js</code>의 <code>materials</code> 목록에 제목, 단원, 파일 경로를 한 줄 추가합니다.</li><li>변경 사항을 커밋하고, 배포된 사이트의 수업 자료 메뉴에서 파일을 확인합니다.</li></ol><h3>등록할 항목 예시</h3><pre>{ unit: "motion", title: "운동 활동지", summary: "속도 그래프 해석", file: "./materials/motion.pdf" },</pre>'+
-    (github ? '<a href="'+github+'/upload/main/materials" target="_blank" rel="noopener" class="btn paper teacher-link">GitHub에서 파일 올리기</a> ' : '')+
+    '<div class="teacher-guide"><p>GitHub 저장소를 편집할 수 있는 교사가 아래 순서로 자료를 등록합니다.</p><ol><li>저장소 최상위에 PDF, 활동지 또는 이미지 파일을 올립니다.</li><li><code>content.js</code>의 <code>materials</code> 목록에 제목, 단원, 파일 경로를 한 줄 추가합니다.</li><li>변경 사항을 커밋하고, 배포된 사이트의 수업 자료 메뉴에서 파일을 확인합니다.</li></ol><h3>등록할 항목 예시</h3><pre>{ unit: "motion", title: "운동 활동지", summary: "속도 그래프 해석", file: "./motion.pdf" },</pre>'+
+    (github ? '<a href="'+github+'/upload/main/" target="_blank" rel="noopener" class="btn paper teacher-link">GitHub에서 파일 올리기</a> ' : '')+
     '<a href="./README.md" class="btn paper teacher-link">운영 안내 읽기</a></div>');
 });
 

@@ -13,7 +13,7 @@ let frame = 0;
 async function start() {
   const {Scene, OrthographicCamera, WebGLRenderer, Group, LineLoop, LineBasicMaterial, BufferGeometry,
     Vector3, Points, PointsMaterial, Float32BufferAttribute, Sprite, SpriteMaterial, CanvasTexture} =
-    await import('./vendor/three.module.js');
+    await import('./three.module.js');
   const renderer = new WebGLRenderer({alpha:true,antialias:true});
   renderer.domElement.setAttribute('aria-hidden','true');
   renderer.setClearColor(0x000000,0);
