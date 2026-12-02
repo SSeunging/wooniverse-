@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1c">
+  <meta name="description" content="수업 자료, 물리 시뮬레이션, 문제 풀이, 진로 탐구를 한곳에서 만나는 고등학교 물리 학습실">
+  <title>물리궤도 | 고등학교 물리 학습실</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/content.js"></script>
+  <script defer src="./assets/labs.js"></script>
+  <script defer src="./assets/site.js"></script>
+  <script type="module" src="./assets/orbit.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="물리궤도 홈"><span class="brand-icon" aria-hidden="true">◎</span> 물리궤도<span class="brand-point">.</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="#library">수업 자료</a><a href="#labs">시뮬레이션</a><a href="#practice">문제 풀이</a><a href="#career">진로 탐구</a>
+      </nav>
+      <a class="top-action" href="#career">탐구 주제 찾기</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="orbit-visual" aria-hidden="true">
+          <div class="orbit-art"></div>
+          <div id="orbit-scene"></div>
+        </div>
+        <div class="hero-copy">
+          <span class="kicker hero-kicker">PHYSICS ORBIT <span></span> 고등학교 물리</span>
+          <h1 id="hero-title">물리를 읽고,<br><em>세상을 실험하다.</em></h1>
+          <p>개념에서 출발해 변수를 움직이고, 데이터로 설명해 보세요.<br class="desktop-break"> 교실에서 시작한 물리가 여러분의 진로로 이어집니다.</p>
+          <div class="actions"><a class="btn bright" href="#labs"><span aria-hidden="true">▶</span> 실험실 열기</a><a class="btn ghost" href="#library">수업 자료 둘러보기</a></div>
+        </div>
+        <div class="orbit-caption"><span aria-hidden="true"></span> 궤도 운동 <b>·</b> 첫 화면 일러스트</div>
+        <button type="button" id="orbit-toggle" class="orbit-toggle" hidden>모션 정지</button>
+      </div>
+    </section>
+    <div class="portal-band">
+      <nav class="shell portals" aria-label="학습 바로가기">
+        <a href="#library"><span class="portal-icon purple" aria-hidden="true">▤</span><span><b>수업 자료</b><small>개념 정리와 탐구 활동지</small></span></a>
+        <a href="#labs"><span class="portal-icon cyan" aria-hidden="true">∿</span><span><b>시뮬레이션</b><small>변수를 조절하는 물리 실험</small></span></a>
+        <a href="#practice"><span class="portal-icon peach" aria-hidden="true">✓</span><span><b>문제 풀이</b><small>힌트와 단계별 해설</small></span></a>
+        <a href="#career"><span class="portal-icon lime" aria-hidden="true">✧</span><span><b>진로 탐구</b><small>관심 분야별 탐구 주제</small></span></a>
+      </nav>
+    </div>
+    <section class="section shell" id="labs">
+      <div class="section-head"><div><span class="kicker">SIMULATION LAB</span><h2>시뮬레이션 실험실</h2><p>어떤 결과가 나올지 먼저 예측한 뒤, 변수를 바꿔 확인해 보세요.</p></div></div>
+      <div class="cards simulation-cards" id="sim-list"></div>
+    </section>
+    <section class="section-band" id="library"><div class="section shell">
+      <div class="section-head"><div><span class="kicker">TEACHING MATERIALS</span><h2>수업 자료</h2><p>실험 전에 개념을 읽고, 활동지에 관찰 결과를 기록해 보세요.</p></div><button class="btn paper" id="teacher" type="button"><span aria-hidden="true">＋</span> 교사용 자료 올리기</button></div>
+      <div class="filter-bar">
+        <div class="filter-group" id="material-filters" role="group" aria-label="자료 단원"></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="material-search" type="search" placeholder="자료 제목이나 개념 검색" aria-label="수업 자료 검색"></label>
+      </div>
+      <div id="material-list" class="cards material-cards"></div>
+      <p id="material-state" role="status"></p>
+    </div></section>
+    <section class="section shell" id="practice">
+      <div class="section-head"><div><span class="kicker">PRACTICE &amp; SOLUTIONS</span><h2>문제 풀이</h2><p>답을 고르고, 그렇게 생각한 이유를 풀이와 비교해 보세요.</p></div></div>
+      <div class="practice-grid"><div class="question-nav" id="question-nav" role="group" aria-label="문제 선택"></div><section class="quiz" id="quiz" aria-label="선택한 문제"></section></div>
+    </section>
+    <section class="career-band" id="career"><div class="section shell">
+      <div class="section-head"><div><span class="kicker">CAREER EXPLORER</span><h2>내 진로에서 찾는 물리</h2><p>관심 있는 진로나 전공을 입력하면 교실에서 해볼 만한 탐구를 제안합니다.</p></div></div>
+      <div class="career-layout">
+        <form id="career-form" class="career-form">
+          <label for="career-input">관심 진로 또는 전공</label>
+          <div class="career-input-row"><input id="career-input" name="career" type="text" placeholder="예: 의공학, 건축가, 스포츠과학" maxlength="80" required><button type="submit" class="btn bright">탐구 주제 찾기</button></div>
+          <p>관심 분야로 시작해도 좋아요.</p>
+          <div class="career-chips" id="career-chips"></div>
+        </form>
+        <div id="career-results" class="career-results" aria-live="polite"><p class="career-empty"><span aria-hidden="true">✧</span><b>어떤 분야에 관심이 있나요?</b><br>탐구 질문과 측정 방법을 함께 보여드려요.</p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">◎</span> 물리궤도<span class="brand-point">.</span></a><p>고등학교 물리 학습실</p><a href="#main">맨 위로</a></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-top"><p class="kicker" id="modal-tag"></p><form method="dialog"><button type="submit" class="close" aria-label="닫기">×</button></form></div>
+    <h2 id="modal-title"></h2><div id="modal-body"></div>
+  </dialog>
+  <noscript><p class="shell">시뮬레이션, 문제 풀이, 진로 탐구를 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>
