@@ -1,4 +1,5 @@
 const units = {
+  '시공간과 운동': {label:'시공간과 운동'},
   motion: {label:'역학', title:'포물선 운동', color:'#bbadff', summary:'발사 각도와 초기 속력으로 궤적이 어떻게 달라지는지 살펴보세요.'},
   wave: {label:'파동', title:'파동의 속력', color:'#81deff', summary:'진동수와 파장을 조절하며 파형이 나아가는 속력을 비교해 보세요.'},
   circuit: {label:'전기', title:'옴의 법칙', color:'#ffcc8c', summary:'전압과 저항을 바꿔 단일 저항 회로의 전류를 관찰해 보세요.'}
@@ -8,18 +9,19 @@ const units = {
 const extraSimulations = [];
 
 // 새 자료는 아래 목록에 추가합니다. 올린 파일이 있다면 file에 상대 경로를 적습니다.
-const materials = [  {
+const materials = [
+  {
     unit: '시공간과 운동',
     title: '힘의 합성',
     summary: '1-1-1 힘의 합성 활동지입니다.',
-    file: './힘의 합성/학습지.pdf',
+    file: './수업자료 업데이트 용/01_힘의_합성_학생용.pdf',
     fileLabel: 'PDF 학습지 열기'
   },
   {
     unit: '시공간과 운동',
     title: '힘의 합성 수업자료',
     summary: '힘의 합성 수업자료입니다.',
-    file: './힘의 합성/수업자료.html',
+    file: './수업자료 업데이트 용/01_힘의_합성_학생용.html',
     fileLabel: 'HTML 수업 열기'
   },
   {unit:'motion', title:'포물선 운동을 두 방향으로 나누기', summary:'속도의 성분과 중력가속도로 비행 시간과 도달 거리를 설명합니다.',
