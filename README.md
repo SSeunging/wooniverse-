@@ -14,9 +14,25 @@ Node.js가 설치되어 있다면 이 폴더에서 다음 명령을 실행하고
 
 기본 주소는 http://127.0.0.1:4173/ 입니다. 서버를 종료하려면 터미널에서 Ctrl+C를 누르세요.
 
-## GitHub Pages에 올리기
+## 운영 중인 홈페이지 업데이트
 
-1. 처음 배포할 때는 이 폴더 속 파일을 저장소 최상위에 나란히 올립니다. 이미 운영 중인 wooniverse- 사이트에 쌍성계를 적용할 때는 쌍성계 업데이트 압축을 풀어 그 안의 파일들을 저장소 최상위에 올립니다. 기존 수업 자료와 문제 목록은 content.js에서 관리합니다.
+WOONIVERSE-거점-업데이트.zip의 압축을 풀고 안에 있는 파일 9개를 [GitHub 업로드 화면](https://github.com/SSeunging/wooniverse-/upload/main/)에 끌어다 놓은 뒤 Commit changes를 누릅니다. 같은 이름의 파일은 수정되고 새로운 파일은 추가됩니다. 기존 content.js와 수업자료 폴더는 그대로 유지됩니다. 공지를 올린 뒤에는 초기 notices.txt를 다시 업로드하지 마세요.
+
+## 시험과 수행평가 공지
+
+1. [공지 편집 화면](https://github.com/SSeunging/wooniverse-/edit/main/notices.txt)을 엽니다.
+2. 맨 위에 새 공지를 쓰고 기존 글은 아래에 남깁니다. 제목 앞에 [시험], [수행평가], [알림] 중 하나를 붙입니다. 다음 줄부터 일시와 범위 등을 씁니다.
+3. Commit changes를 누릅니다. 첫 공지 제목이 홈페이지 상단에 표시되고 모든 공지의 본문은 공지사항에서 볼 수 있습니다. #으로 시작하는 줄은 학생들에게 표시되지 않습니다.
+
+## 학습 사이트 주소 바꾸기
+
+시뮬레이션은 [물리 탐험 기지](https://sseunging.github.io/wooniverse-base/#base)로 연결합니다. 수업자료, 문제풀이, 진로탐구는 기존 콘텐츠를 각각 별도 페이지에서 보여줍니다.
+
+새 사이트를 공개하면 [portal.js](https://github.com/SSeunging/wooniverse-/edit/main/portal.js) 맨 위에서 해당 메뉴의 작은따옴표 사이 주소를 https://로 시작하는 새 주소로 바꿔 저장하세요. library는 수업자료, practice는 문제풀이, career는 진로탐구입니다. 기존 자료가 새 사이트에 자동으로 복사되지는 않습니다. 아래의 자료 등록 방법은 기존 페이지에만 적용됩니다.
+
+## 새 저장소에 처음 배포하는 경우
+
+1. 전체 사이트 폴더 속 파일을 저장소 최상위에 나란히 올립니다. 업데이트 압축 파일만으로는 처음부터 배포할 수 없습니다.
 2. Settings → Pages → Build and deployment에서 Deploy from a branch를 선택합니다.
 3. Branch에서 main과 /(root)를 선택한 뒤 Save를 누릅니다.
 4. Pages 설정에 나타나는 Visit site로 접속합니다. main에 자료를 추가해 커밋하면 같은 주소에 반영됩니다.
@@ -39,21 +55,9 @@ GitHub Free에서 Pages를 사용하려면 공개 저장소를 이용합니다. 
   file: './wave-lesson/index.html', fileLabel: 'HTML 수업 열기' },
 ```
 
-unit 값은 motion(역학), wave(파동), circuit(전기) 중 하나를 사용합니다. 개념 정리나 탐구 활동을 페이지에서 바로 보여주려면 concepts와 activity에 문장을 배열로 넣으세요. 사이트의 ‘교사용 자료 등록’에서도 같은 순서를 볼 수 있습니다. 파일 등록은 GitHub 저장소 편집 권한이 있는 계정에서 이루어집니다.
+unit 값은 시공간과 운동, motion(역학), wave(파동), circuit(전기) 중 하나를 사용합니다. 개념 정리나 탐구 활동을 페이지에서 바로 보여주려면 concepts와 activity에 문장을 배열로 넣으세요. 사이트의 ‘교사용 자료 등록’에서도 같은 순서를 볼 수 있습니다. 파일 등록은 GitHub 저장소 편집 권한이 있는 계정에서 이루어집니다.
 
 ## 문제와 진로 주제 추가
 
 - 문제는 content.js의 questions 배열에 추가합니다. correct는 선택지 순서를 0부터 센 값입니다. 예를 들어 두 번째 선택지가 정답이면 1을 적습니다.
 - 진로는 같은 파일의 careers를 수정합니다. terms에는 학생이 입력할 진로 이름이나 유사어를 적습니다. ideas에는 탐구 질문, 방법, 기록할 데이터, 연결 개념을 넣습니다. 브라우저에서 입력한 단어를 목록과 대조합니다.
-- 내장 시뮬레이션의 계산식과 그림 코드는 labs.js에 있습니다.
-
-## 직접 만든 시뮬레이션 올리기
-
-HTML, CSS, JavaScript로 만든 실험은 필요한 파일을 한 폴더에 모아 저장소에 추가합니다. 예를 들어 simulations/pendulum/index.html을 올렸다면 content.js의 extraSimulations 배열에 다음 항목을 넣습니다. image에 실행 화면의 이미지 경로를 입력하면 카드에 표시됩니다.
-
-```js
-{ unit: 'motion', title: '단진자 운동', summary: '진자의 길이에 따라 주기를 비교합니다.',
-  url: './simulations/pendulum/index.html', image: './simulations/pendulum/preview.png' },
-```
-
-외부에서 이미 공개한 실험도 url에 전체 HTTPS 주소를 적어 연결할 수 있습니다.

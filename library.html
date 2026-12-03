@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a35">
+  <title>수업 자료 | WOONIVERSE 물리우주</title>
+  <link rel="stylesheet" href="./observatory.css?v=portal-1">
+  <script defer src="./portal.js"></script>
+  <script defer src="./content.js"></script>
+  <script defer src="./site.js?v=portal-1"></script>
+</head>
+<body class="study-page">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="WOONIVERSE 물리우주 홈"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a>
+      <nav aria-label="주 메뉴">
+        <a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base">시뮬레이션</a>
+        <a data-go="library" href="./library.html">수업 자료</a>
+        <a data-go="practice" href="./practice.html">문제 풀이</a>
+        <a data-go="career" href="./career.html">진로 탐구</a>
+      </nav>
+      <a class="lab-door" href="./#notices">공지사항 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="library" class="section-band"><div class="section shell">
+      <div class="section-head"><div><p class="kicker" lang="en">Teaching Archive</p><h1>수업 자료실</h1></div><button class="btn paper" id="teacher" type="button">교사용 자료 등록 <span aria-hidden="true">＋</span></button></div>
+      <div class="filter-bar"><div class="filter-group" id="material-filters" role="group" aria-label="자료 단원"></div><label class="search"><i class="magnifier" aria-hidden="true"></i><input id="material-search" type="search" placeholder="제목 또는 개념 검색" aria-label="수업 자료 검색"></label></div>
+      <div id="material-list" class="material-list"></div><p id="material-state" role="status"></p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="./"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a><p>물리우주 · Physics Observatory</p><a href="#main">맨 위로</a></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><p class="kicker" id="modal-tag"></p><form method="dialog"><button type="submit" class="close" aria-label="닫기">×</button></form></div><h2 id="modal-title"></h2><div id="modal-body"></div></dialog>
+  <noscript><p class="shell">학습 자료를 보려면 JavaScript를 켜 주세요.</p></noscript>
+</body></html>

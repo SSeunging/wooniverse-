@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a35">
+  <title>진로 탐구 | WOONIVERSE 물리우주</title>
+  <link rel="stylesheet" href="./observatory.css?v=portal-1">
+  <script defer src="./portal.js"></script>
+  <script defer src="./content.js"></script>
+  <script defer src="./site.js?v=portal-1"></script>
+</head>
+<body class="study-page">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="WOONIVERSE 물리우주 홈"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a>
+      <nav aria-label="주 메뉴">
+        <a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base">시뮬레이션</a>
+        <a data-go="library" href="./library.html">수업 자료</a>
+        <a data-go="practice" href="./practice.html">문제 풀이</a>
+        <a data-go="career" href="./career.html">진로 탐구</a>
+      </nav>
+      <a class="lab-door" href="./#notices">공지사항 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="career" class="career-band"><div class="section shell">
+      <div class="section-head"><div><p class="kicker" lang="en">Inquiry Studio</p><h1>진로에서 출발하는 탐구</h1></div><p class="section-note">관심 있는 전공과 연결되는 <br>탐구 질문과 실험 방법을 찾아보세요.</p></div>
+      <div class="career-layout"><form id="career-form" class="career-form">
+        <label for="career-input">관심 진로 또는 전공</label>
+        <div class="career-input-row"><input id="career-input" name="career" type="text" placeholder="예: 건축가, 의공학, 스포츠과학" maxlength="80" required><button type="submit" class="btn bright">탐구 주제 찾기</button></div>
+        <p>분야로 찾아보기</p><div class="career-chips" id="career-chips"></div>
+      </form><div id="career-results" class="career-results" aria-live="polite"><p>관심 진로 또는 전공을 입력하면 관련 탐구 주제가 표시됩니다.</p></div></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="./"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a><p>물리우주 · Physics Observatory</p><a href="#main">맨 위로</a></div></footer>
+  <noscript><p class="shell">학습 자료를 보려면 JavaScript를 켜 주세요.</p></noscript>
+</body></html>
