@@ -1,7 +1,7 @@
 // 새 학습 사이트가 준비되면 해당 메뉴의 주소만 바꾸세요.
 const learningSites = {
   labs: 'https://sseunging.github.io/wooniverse-base/#base',
-  library: './library.html',
+  library: 'https://sseunging.github.io/wooniverse-core/',
   practice: './practice.html',
   career: './career.html'
 };
