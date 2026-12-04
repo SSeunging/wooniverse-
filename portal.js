@@ -3,7 +3,7 @@ const learningSites = {
   labs: 'https://sseunging.github.io/wooniverse-base/#base',
   library: 'https://sseunging.github.io/wooniverse-core/',
   practice: 'https://sseunging.github.io/wooniverse-alps/',
-  career: './career.html'
+  career: 'https://sseunging.github.io/wooniverse-reef/'
 };
 
 for (const link of document.querySelectorAll('[data-go]')) {
