@@ -1,65 +1,85 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141a35">
-  <meta name="description" content="WOONIVERSE 물리우주. 물리 학습 사이트로 이동하고 시험과 수행평가 공지를 확인하세요.">
-  <title>WOONIVERSE 물리우주</title>
-  <link rel="stylesheet" href="./observatory.css?v=portal-1">
-  <script defer src="./portal.js"></script>
-  <link rel="preload" as="image" href="./binary-stars.webp">
-  <script defer src="./observatory.js?v=binary-1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07091d">
+<meta name="description" content="WOONIVERSE 물리우주에서 시뮬레이션, 수업자료, 문제풀이, 진로탐구를 찾아보고 시험과 수행평가 일정을 확인하세요.">
+<title>WOONIVERSE · 물리우주</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffce87' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./cosmos.css?v=1">
+<script defer src="./portal.js?v=cosmos"></script>
+<script defer src="./cosmos.js?v=1"></script>
+<script defer src="./calendar.js?v=1"></script>
 </head>
 <body>
-  <a class="skip" href="#main">본문 바로가기</a>
-  <header class="header">
-    <div class="shell header-inner">
-      <a class="brand" href="#main" aria-label="WOONIVERSE 물리우주 홈"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a>
-      <nav aria-label="주 메뉴">
-        <a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base">시뮬레이션</a>
-        <a data-go="library" href="./library.html">수업 자료</a>
-        <a data-go="practice" href="./practice.html">문제 풀이</a>
-        <a data-go="career" href="./career.html">진로 탐구</a>
-      </nav>
-      <a class="lab-door" href="#notices">공지사항 <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
-  <main id="main">
-    <a class="latest-notice" href="#notices" hidden><div class="shell"><b>최근 공지</b><span></span><i aria-hidden="true">↓</i></div></a>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-content">
-        <div class="hero-lead">
-          <p class="overline" lang="en"><i aria-hidden="true"></i> Physics Observatory</p>
-          <h1 id="hero-title">물리우주</h1>
-          <p class="intro">물리라는 우주에 온 여러분을 환영해요.<br><span>작은 호기심부터 어려운 문제까지,</span> <span>실험과 풀이로 답을 찾아보세요.</span></p>
-          <nav class="portals" aria-label="학습 사이트 바로가기">
-            <a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base"><i class="portal-icon" aria-hidden="true"></i>시뮬레이션<span aria-hidden="true">↗</span></a>
-            <a data-go="library" href="./library.html"><i class="portal-icon" aria-hidden="true"></i>수업 자료<span aria-hidden="true">↗</span></a>
-            <a data-go="practice" href="./practice.html"><i class="portal-icon" aria-hidden="true"></i>문제 풀이<span aria-hidden="true">↗</span></a>
-            <a data-go="career" href="./career.html"><i class="portal-icon" aria-hidden="true"></i>진로 탐구<span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-        <figure class="binary-exhibit">
-          <div class="binary-stage" id="binary-stage" role="group" aria-label="쌍성계 입체 모형">
-            <img src="./binary-stars.webp" width="1200" height="740" alt="푸른 별과 주황 별의 타원 궤도. 마름모 표시는 두 별의 공통 질량중심입니다." fetchpriority="high">
-          </div>
-          <figcaption class="binary-caption">
-            <div><h2>쌍성의 공전</h2><p>두 별은 같은 질량중심(<span>◇</span>)을 돌아요. 질량이 두 배인 푸른 별의 궤도는 절반 크기예요.</p></div>
-            <div class="binary-controls" hidden>
-              <button type="button" id="binary-view">위에서 보기</button>
-              <button type="button" id="binary-play">공전 멈춤</button>
-            </div>
-          </figcaption>
-          <p class="binary-hint" id="binary-hint" hidden>드래그하거나 방향키로 시점을 돌려 보세요.</p>
-        </figure>
-      </div>
-    </section>
-    <section class="section shell" id="notices" aria-labelledby="notices-title">
-      <div class="section-head"><h2 id="notices-title">공지사항</h2></div>
-      <div id="notice-list" aria-live="polite"><p class="notice-empty">공지를 불러오고 있어요.</p></div>
-      <noscript><a href="./notices.txt">시험과 수행평가 공지 읽기</a></noscript>
-    </section>
-  </main>
-  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#main"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a><p>물리우주 · Physics Observatory</p><a href="#main">맨 위로</a></div></footer>
+<main id="main">
+<div class="sky" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header>
+<div><div class="brand"><i class="insignia"><i class="insignia-star"></i></i>WOONIVERSE</div>
+<h1>물리우주</h1></div>
+<button class="glass date" id="today" aria-label="오늘의 공지 달력 열기"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18M8 15h2"/></svg><span>오늘</span></button>
+</header>
+<nav id="map" aria-label="학습 행성과 공지사항">
+<svg class="orbits" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+<g transform="translate(500 500)" fill="none" stroke="#bed8ff">
+<circle r="449" opacity=".38"/><circle r="468" opacity=".33" stroke-dasharray="1 9"/><circle r="303" opacity=".21"/><circle r="212" stroke-dasharray="2 6" opacity=".28"/>
+<path d="M-478 0H478 M0 -478V478" opacity=".13" stroke-dasharray="4 10"/>
+</g></svg>
+<a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base" class="world planet" style="--tone:#89bdff;--x:18%;--y:18%;--delay:-0s">
+<span class="model"><img src="./planet-labs.webp" alt="" draggable="false"></span>
+<span class="label"><b>시뮬레이션</b><small>물리 탐험 기지</small></span></a>
+<a data-go="library" href="https://sseunging.github.io/wooniverse-core/" class="world planet" style="--tone:#ffc180;--x:82%;--y:18%;--delay:-1.4s">
+<span class="model"><img src="./planet-library.webp" alt="" draggable="false"></span>
+<span class="label"><b>수업자료</b><small>지하 물리 자료실</small></span></a>
+<a data-go="practice" href="https://sseunging.github.io/wooniverse-alps/" class="world planet" style="--tone:#c4b6ff;--x:18%;--y:82%;--delay:-2.8s">
+<span class="model"><img src="./planet-practice.webp" alt="" draggable="false"></span>
+<span class="label"><b>문제풀이</b><small>알프스 문제풀이</small></span></a>
+<a data-go="career" href="https://sseunging.github.io/wooniverse-reef/" class="world planet" style="--tone:#76efdf;--x:82%;--y:82%;--delay:-4.199999999999999s">
+<span class="model"><img src="./planet-career.webp" alt="" draggable="false"></span>
+<span class="label"><b>진로탐구</b><small>바닷속 진로 탐구소</small></span></a>
+<button id="notices" class="world star" aria-haspopup="dialog">
+<span class="model"><span class="halo"></span><span class="sun"></span><canvas id="orrery" aria-hidden="true"></canvas></span>
+<span class="label"><b>공지사항</b><small>시험 · 수행평가</small></span></button>
+</nav>
+<footer><div class="glass tools"><button id="turn" title="행성 위치 회전"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7m2-13v6h-6"/></svg>회전</button><button id="motion" aria-pressed="false">움직임 멈춤</button></div>
+<button id="nextNotice" class="glass" hidden></button></footer>
+</main>
+<dialog id="calendar" aria-labelledby="calTitle">
+<div class="top"><h2 id="calTitle">공지사항</h2><button class="close" aria-label="달력 닫기">×</button></div>
+<div class="columns">
+<section aria-label="월간 일정">
+<div class="month"><button id="prev" aria-label="이전 달">‹</button><h3 id="monthName" aria-live="polite"></h3><button id="next" aria-label="다음 달">›</button><button id="now">오늘</button></div>
+<div class="week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="days"></div>
+<div class="legend"><span>시험</span><span>수행평가</span><span>알림</span></div>
+</section>
+<section class="agenda"><h3 id="picked"></h3><div id="entries" aria-live="polite"></div>
+<div id="general"></div>
+<button class="gold" id="add">＋ 공지사항 추가</button>
+</section>
+</div>
+</dialog>
+<dialog id="editor" aria-labelledby="edTitle">
+<div class="top"><h2 id="edTitle">공지사항 추가</h2><button class="close" aria-label="작성창 닫기">×</button></div>
+<form id="unlock">
+<label>교사용 암호<input type="password" id="pass" autocomplete="off" required></label>
+<p>공지를 게시하려면 저장소를 수정할 수 있는 GitHub 계정이 필요합니다.</p>
+<p id="error" role="alert"></p><button class="gold">작성창 열기</button>
+</form>
+<form id="write" hidden>
+<div class="pair"><label>일정 날짜<input id="when" type="date" min="1900-01-01" max="2100-12-31" required></label>
+<label>종류<select id="kind"><option>시험</option><option>수행평가</option><option>알림</option></select></label></div>
+<label>제목<input id="subject" required maxlength="80" placeholder="예) 2학년 물리학 지필평가"></label>
+<label>상세 안내<textarea id="bodyText" rows="4" maxlength="2000" placeholder="교시, 시험 범위, 준비물 등"></textarea></label>
+<p>누구나 볼 수 있는 공지입니다. 학생 개인정보는 적지 마세요.</p>
+<button class="gold">게시할 내용 확인</button>
+</form>
+<section id="publish" hidden>
+<p>아직 게시되지 않았어요. 아래 내용을 복사해 GitHub 편집창 <strong>맨 위</strong>에 붙여 넣고 <strong>Commit changes</strong>를 눌러 주세요. 기존 글은 그대로 두세요.</p>
+<textarea id="snippet" readonly aria-label="게시할 공지" rows="5"></textarea>
+<div class="actions"><button id="back">수정</button><button id="copy">내용 복사</button><a class="gold" href="https://github.com/SSeunging/wooniverse-/edit/main/notices.txt" target="_blank" rel="noopener noreferrer">GitHub 열기</a></div>
+<p id="copied" role="status"></p>
+</section>
+</dialog>
 </body></html>
