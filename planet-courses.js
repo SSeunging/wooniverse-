@@ -22,6 +22,31 @@
   }));
 
   const problemSets = {
+    motion: [
+      {label:'힘과 운동', href:'./역학1_힘과 운동.html'},
+      {label:'포물선 운동', href:'./역학1_포물선 운동.html'},
+      {label:'원운동', href:'./역학1_원운동.html'},
+      {label:'케플러 법칙과 중력', href:'./역학1_케플러 법칙과 중력.html'},
+      {label:'탈출 속도', href:'./역학1_탈출 속도.html'},
+      {label:'일반 상대성 이론', href:'./역학1_일반 상대성 이론.html'},
+      {label:'시공간과 운동 종합', href:'./역학1_시공간과 운동 종합.html'}
+    ],
+    heat: [
+      {label:'단열과 열팽창', href:'./역학2_단열과 열팽창.html'},
+      {label:'이상 기체 법칙', href:'./역학2_이상 기체 법칙.html'},
+      {label:'열역학 제1법칙', href:'./역학2_열역학 제1법칙.html'},
+      {label:'열기관과 열효율', href:'./역학2_열기관과 열효율.html'},
+      {label:'열역학 제2법칙', href:'./역학2_열역학 제2법칙.html'},
+      {label:'열과 에너지 종합', href:'./역학2_열과 에너지 종합.html'}
+    ],
+    sound: [
+      {label:'단진동', href:'./역학3_단진동.html'},
+      {label:'탄성파', href:'./역학3_탄성파.html'},
+      {label:'도플러 효과', href:'./역학3_도플러 효과.html'},
+      {label:'소리의 간섭', href:'./역학3_소리의 간섭.html'},
+      {label:'정상파', href:'./역학3_정상파.html'},
+      {label:'탄성파와 소리 종합', href:'./역학3_탄성파와 소리 종합.html'}
+    ],
     fields: [
       {label:'전기장과 전위', href:'./02_전기장과 전위.html'},
       {label:'정전기 유도와 유전 분극', href:'./02_정전기 유도와 유전 분극.html'},
@@ -75,11 +100,12 @@
       ]
     },
     mechanics: {
+      problemIndex: './역학과 에너지 - 문제풀이.html',
       name: '역학과 에너지', world: '설산 연구 마을', globe: 'planet-practice.webp', tone: '#bbe5ff',
       units: [
-        unit('motion', '시공간과 운동', { lessons: forceLessons, labs: [projectile, satellite, collision] }),
-        unit('heat', '열과 에너지'),
-        unit('sound', '탄성파와 소리', { labs: [interference] })
+        unit('motion', '시공간과 운동', { problems: problemSets.motion, lessons: forceLessons, labs: [projectile, satellite, collision] }),
+        unit('heat', '열과 에너지', { problems: problemSets.heat }),
+        unit('sound', '탄성파와 소리', { problems: problemSets.sound, labs: [interference] })
       ]
     },
     'em-quantum': {
