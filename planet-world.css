@@ -10,7 +10,7 @@
 [data-course="experiments"] { --base: #152b26; --panel: #1a332f }
 #planet-world {
   height: max(100svh, 540px);
-  background: #10192a url('./island-sky.webp') center / cover;
+  background: var(--base);
 }
 .planet-head {
   position: absolute; top:0; left:0; right:0; z-index:3; pointer-events:none;
@@ -73,30 +73,23 @@
   font:700 .73rem/1 ui-monospace,Consolas,monospace; letter-spacing:.025em;
 }
 .station-badge svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
-.on-map .station-badge { border-color:var(--tone); box-shadow:0 2px 9px #050c1fcc; }
-.on-map .unit-building .station-name {
-  display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); padding:.35rem .65rem;
-  background:#0e182ef5; border:1px solid var(--rim); border-radius:7px;
-  width:max-content; max-width:38vw; font-size:.82rem; font-weight:650;
-  pointer-events:none;
+.on-map .unit-building {
+  --sign:color-mix(in srgb,var(--tone) 83%,white);
+  gap:.22rem; padding:3px 7px 3px 5px; min-height:26px; border-radius:7px;
+  color:var(--sign); border:1px solid var(--sign);
+  background:color-mix(in srgb,var(--panel) 94%,#070e17); box-shadow:0 2px 8px #06121ccc;
+  white-space:nowrap;
 }
-.on-map .unit-building:is(:focus-visible,:hover,.is-highlighted) .station-name { display:block; }
-.on-map .unit-building[data-id=worksheets] {
-  gap:3px; padding:1px 7px 1px 4px; min-height:26px; border-radius:7px;
-  background:#202237; border:1px solid #eccc80; color:#ffe4a6; box-shadow:0 2px 9px #050c1fcc;
+.on-map .unit-building .station-badge {
+  min-width:16px; height:18px; padding:0; background:transparent; color:inherit; border:0;
 }
-.on-map .unit-building[data-id=worksheets] .station-badge {
-  min-width:18px; height:21px; padding:0; background:transparent; color:inherit; border:0; box-shadow:none;
-}
-.on-map .unit-building[data-id=worksheets] .station-name {
-  display:block; position:static; transform:none; padding:0; background:none; color:inherit; border:0; font-size:.72rem;
-}
-.on-map .unit-building[data-id=worksheets]:is(:hover,:focus-visible,.is-highlighted) { background:#f7e5b9; color:#142038; }
-.on-map .unit-building:is(:hover,:focus-visible,.is-highlighted) .station-badge { background:#f7e5b9; color:#142038; border-color:white; }
+.on-map .station-badge svg { width:16px; height:16px; }
+.on-map .station-name { font-size:.72rem; line-height:1.2; font-weight:700; }
+.on-map .unit-building:is(:hover,:focus-visible,.is-highlighted) { background:var(--sign); color:#142038; outline:1px solid white; }
 #island-dock {
   position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
   z-index:3; display:flex; gap:.3rem; width:max-content; max-width:95%; padding:.38rem;
-  background:linear-gradient(135deg,#101a30f7,#112039f0); border:1px solid var(--rim);
+  background:color-mix(in srgb,var(--panel) 95%,transparent); border:1px solid var(--rim);
   border-radius:17px; box-shadow:0 6px 25px #03081380;
 }
 .dock-building {
@@ -105,16 +98,14 @@
   max-width:17rem; border:1px solid transparent; border-radius:10px;
 }
 .dock-building:is(:hover,:focus-visible,.is-highlighted) { background:#f0f5ff15; border-color:var(--rim); }
-.dock-building[data-id=worksheets] { background:#ffc96812; color:#ffe4ae; border-color:#f3ce863d; }
-.dock-building[data-id=worksheets] .station-badge { color:#ffd58f; border-color:#d5b77578; }
 @media (max-width:850px) {
   #island-dock { width:min(96%,48rem); gap:.12rem; }
   .dock-building { flex:1; flex-direction:column; justify-content:center; gap:.25rem; text-align:center; padding:.25rem .2rem; font-size:.77rem; }
   .dock-building .station-badge { min-width:23px; height:22px; font-size:.67rem; }
 }
 @media (max-width:500px) {
-  #island-dock { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); bottom:max(6px,env(safe-area-inset-bottom)); }
-  .dock-building { flex-direction:row; justify-content:flex-start; min-height:39px; text-align:left; font-size:.71rem; gap:.3rem; }
+  #island-dock { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); bottom:max(6px,env(safe-area-inset-bottom)); }
+  .dock-building { flex-direction:column; justify-content:center; min-height:43px; text-align:center; font-size:.73rem; gap:.3rem; }
   .dock-building .station-badge { padding:0 3px; }
 }
 #unit-dialog {
@@ -163,6 +154,9 @@
   #planet-title { font-size: 1.6rem }
 }
 @media(max-width:420px) {
+  .on-map .unit-building { padding:2px 4px; min-height:24px; gap:2px; }
+  .on-map .station-name { font-size:.67rem; }
+  .on-map .station-badge svg { width:13px; height:13px; }
   .unit-modes a { flex-direction: column; gap: .25rem; min-height: 62px }
   .planet-brand { display:none }
 }

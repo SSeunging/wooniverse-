@@ -23,7 +23,6 @@ dialog.arrival-flight::backdrop { background: transparent; backdrop-filter: none
 }
 .arrival-globe {
   position: absolute; object-fit: contain; pointer-events: none;
-  filter: hue-rotate(var(--globe-hue));
 }
 .arrival-cloud {
   position: absolute; top: -16%; height: 133%; width: 77%;

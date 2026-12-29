@@ -28,7 +28,7 @@
     }
     addMesh(site.faces,-1);
     site.sites.forEach((plot,i)=>{
-      const model=window.PlanetBuildings.make(slug,i,i===count-1);
+      const model=window.PlanetBuildings.make(slug,i);
       plot.height=model.height;plot.radius=model.radius;
       addMesh(model.faces,i,[plot.x,.083,plot.z]);
     });
@@ -156,13 +156,42 @@
     }};
   }
 
+  // The matte paintings are single landscape views. Mirrored neighbors join
+  // edge-to-edge through a full camera turn without a cut or a texture seam.
+  function horizon(canvas,slug,theme) {
+    const frame=document.createElement('div'),track=document.createElement('div');
+    frame.setAttribute('aria-hidden','true');
+    frame.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;background:'+theme.sky+';';
+    track.style.cssText='position:absolute;inset:0 auto 0 0;display:flex;will-change:transform;';
+    const picture='url("./surface-'+slug+'.webp")';
+    for(let i=0;i<3;i++){
+      const panel=document.createElement('div');
+      panel.style.cssText='flex:0 0 var(--horizon-width);height:100%;background:'+picture+' center / cover no-repeat;';
+      if(i===1)panel.style.transform='scaleX(-1)';
+      track.append(panel);
+    }
+    const air=document.createElement('div');
+    air.style.cssText='position:absolute;inset:0;background:linear-gradient(180deg,#08172533,transparent 29%,'+theme.sky+'30 65%,#0b182c8f),radial-gradient(ellipse at 50% 62%,'+theme.sky+'55,transparent 68%);';
+    frame.append(track,air);canvas.before(frame);
+    let panelWidth=1,screenWidth=1;
+    return {
+      size(w,h){
+        screenWidth=w;panelWidth=Math.ceil(Math.max(w,h*2));
+        track.style.setProperty('--horizon-width',panelWidth+'px');
+      },
+      turn(yaw){
+        const period=2*panelWidth;
+        const travelled=(panelWidth-screenWidth)/2-(yaw+.18)/turn*period;
+        const offset=((travelled%period)+period)%period;
+        track.style.transform='translate3d('+(-offset).toFixed(2)+'px,0,0)';
+      },
+      remove(){frame.remove();}
+    };
+  }
+
   function mount(canvas,slug,count,onLayout,options={}) {
     const {triangles,sites,theme}=assemble(slug,count);
-    const surface=canvas.parentElement,sky=document.createElement('div'),haze=document.createElement('div');
-    sky.setAttribute('aria-hidden','true');haze.setAttribute('aria-hidden','true');
-    sky.style.cssText='position:absolute;inset:0;pointer-events:none;background-color:#111932;background-image:url("./island-sky.webp");background-repeat:repeat-x;background-position-y:center;';
-    haze.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,'+theme.sky+'28,transparent 44%,'+theme.sky+'46 82%,#0b142e85);';
-    canvas.before(sky,haze);
+    const surface=canvas.parentElement,sky=horizon(canvas,slug,theme);
     let renderer;
     try{renderer=hardware(canvas,triangles);}catch{}
     let overlayCanvas;
@@ -177,7 +206,7 @@
     }
     const rendered=overlayCanvas||canvas;
     canvas.dataset.renderer=renderer?.fast?'webgl':'canvas';
-    let frame=0,last=0,yaw=-.18,period=1,dirty=true,dead=false;
+    let frame=0,last=0,yaw=-.18,dirty=true,dead=false;
     let paused=options.paused??matchMedia('(prefers-reduced-motion: reduce)').matches;
     let view={w:1,h:1,scale:1,cx:0,cy:0,right:[1,0,0],up:[0,1,0],eye:[0,0,1]};
     const head=surface.closest('main')?.querySelector('.planet-head');
@@ -195,14 +224,13 @@
       if(rendered.width!==targetW||rendered.height!==targetH){rendered.width=targetW;rendered.height=targetH;}
       const tilt=w<650?.62:.51;
       view={...view,w,h,scale,cx:w*.5,cy:safeTop+safeH*.5,tilt};
-      period=Math.round(Math.max(h,w*.43)*16/3);
-      sky.style.backgroundSize=period+'px 100%';
+      sky.size(w,h);
       return true;
     }
     function draw(){
       const {w,h,tilt,scale}=view,cs=Math.cos(yaw),sn=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
       view.right=[cs,0,-sn];view.up=[-sn*st,ct,-cs*st];view.eye=[sn*ct,st,cs*ct];
-      sky.style.backgroundPositionX=(Math.round((.5+yaw/turn)*period+w*.5))+'px';
+      sky.turn(yaw);
       const positions=sites.map(s=>{
         const anchor=project([s.x,.064,s.z],view);
         const center=project([s.x,s.height*.46,s.z],view);
@@ -253,7 +281,7 @@
     if(measure()){draw();dirty=false;}
     if(!paused&&renderer)schedule();
     return {setPaused,pick,destroy(){
-      dead=true;stop();observer.disconnect();renderer?.dispose();sky.remove();haze.remove();overlayCanvas?.remove();
+      dead=true;stop();observer.disconnect();renderer?.dispose();sky.remove();overlayCanvas?.remove();
       document.removeEventListener('visibilitychange',visibility);
     }};
   }

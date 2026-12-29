@@ -3,10 +3,10 @@
   'use strict';
   const turn = Math.PI * 2;
   const themes = {
-    'integrated-1': {meadow:['#499f86','#58ab85','#6ab486','#53a78e'], rim:'#385e51', stone:['#506791','#637a9b','#596c92','#404e70','#72869f'], seam:'#88dcd6', path:'#ddd1ac', pools:'#59d1d5', accent:'#80ffe7', sky:'#285c8b', woods:'#468765'},
+    'integrated-1': {meadow:['#417d76','#528477','#638f7c','#487c80'], rim:'#385e61', stone:['#465680','#576e94','#4c5c84','#374265','#667d91'], seam:'#93cbe7', path:'#bfc8bf', pools:'#6cb9de', accent:'#98e4ff', sky:'#385584', woods:'#325967'},
     'integrated-2': {meadow:['#d7be8f','#e8cf9d','#efdbb3','#d9caa4'], rim:'#6b9b96', stone:['#55808b','#698c99','#4a7381','#3c6479','#84999a'], seam:'#7aebe1', path:'#f9e5be', pools:'#4ed2ce', accent:'#ffada6', sky:'#077885', woods:'#448d89'},
-    physics: {meadow:['#927761','#a18a65','#9d816b','#90826a'], rim:'#74544d', stone:['#55465a','#76616b','#493e54','#78605b','#595069'], seam:'#ff913f', path:'#e6b98a', pools:'#ff922c', accent:'#ffd66c', sky:'#8a4c42', woods:'#967b4e'},
-    mechanics: {meadow:['#aac2ba','#c1d0c7','#cbd8cf','#afc6c1'], rim:'#647d7f', stone:['#73829c','#8390a8','#5b6981','#637691','#a3acba'], seam:'#b9edfa', path:'#d4c4a5', pools:'#70c9dc', accent:'#daefff', sky:'#6868a0', woods:'#406d67'},
+    physics: {meadow:['#754d49','#896652','#93634d','#795b50'], rim:'#653c38', stone:['#453744','#634748','#392e3b','#675049','#53414b'], seam:'#ffab43', path:'#d9a36a', pools:'#ff6e21', accent:'#ffd66c', sky:'#904e46', woods:'#967b4e'},
+    mechanics: {meadow:['#deebf3','#e9f3fa','#d2e1ed','#f0f5fc'], rim:'#b3c9d7', stone:['#75849b','#8b9bb5','#5b6981','#677c98','#a6b4c9'], seam:'#c4f3ff', path:'#aeb6bd', pools:'#88cfed', accent:'#edfbff', sky:'#7287ac', woods:'#35635f'},
     'em-quantum': {meadow:['#9f8daf','#ae99bd','#a08aa8','#ab9dc1'], rim:'#776583', stone:['#665a80','#877599','#5a5077','#665b85','#9687a4'], seam:'#d499ff', path:'#d8cced', pools:'#8f8fe2', accent:'#e7b2ff', sky:'#79448a', woods:'#666c91'},
     experiments: {meadow:['#79a36b','#86ae73','#93b878','#76a778'], rim:'#527451', stone:['#5c7566','#708779','#4d655f','#687b78','#899b85'], seam:'#9ee8a3', path:'#dfce99', pools:'#69bba2', accent:'#c1ed91', sky:'#356e65', woods:'#54874e'}
   };
@@ -77,8 +77,8 @@
       shard(x+.2,-.78,z-.12,.13,-between(.61,.95),theme.seam);
     }
     // The main pedestrian loop sits on the topsoil, just outside the lamp-lined plaza.
-    // The archive occupies the final plot. Start it on the near side at first arrival.
-    const start=count===5?2.42:2.86;
+    // Offset the four plots so their doorways are visible on the first approach.
+    const start=2.86;
     const sites=Array.from({length:count},(_,i)=>{
       const a=start+i*turn/count;
       return {x:3.77*Math.cos(a),z:3.55*Math.sin(a)};
@@ -110,12 +110,13 @@
     function safe(x,z,pad=1.4){return sites.every(s=>Math.hypot(s.x-x,s.z-z)>pad);}
     function rock(x,z,w,h,color) {
       cyl(x,0,z,w*.88,w,h*.48,color,6);shard(x,h*.48,z,w,h*.52,color,-w*.15);
+      if(slug==='mechanics')shard(x-w*.06,h*.67,z,w*.70,h*.37,'#e6eef9',-w*.09);
     }
     function pine(x,z,height) {
       cyl(x,0,z,.055,.044,height*.40,'#785f4b',7);
       for(let j=0;j<3;j++){
         const y=height*(.16+j*.19),r=height*(.24-j*.048);
-        cyl(x,y,z,r,0,height*(.46-.042*j),j===1?'#568e7e':theme.woods,7);
+        cyl(x,y,z,r,0,height*(.46-.042*j),j===1&&slug==='mechanics'?'#527e76':theme.woods,7);
         if(slug==='mechanics')cyl(x,y+height*.105,z,r*.72,0,height*(.357-.042*j),'#f0f5ec',7);
       }
     }
@@ -127,18 +128,38 @@
         cyl(dx,h*.64,dz,h*.28,.03,h*(.22+rand()*.18),j%2?theme.woods:'#8bb674',8);
       }
     }
+    function coralBranch(x,y,z,dx,dy,dz,width,color) {
+      const a=[],b=[];
+      for(let i=0;i<5;i++){
+        const angle=i*turn/5,rx=Math.cos(angle)*width,rz=Math.sin(angle)*width;
+        a.push([x+rx,y,z+rz]);b.push([x+dx+rx*.60,y+dy,z+dz+rz*.60]);
+      }
+      for(let i=0;i<5;i++)face([a[i],b[i],b[(i+1)%5],a[(i+1)%5]],color);
+      cap(b,color);
+    }
     for(let i=0;i<65;i++){
       const a=between(0,turn),r=between(4.36,5.85),x=r*Math.cos(a),z=r*Math.sin(a)*.93;
       if(!safe(x,z))continue;
       if(i%4===0){rock(x,z,between(.16,.34),between(.15,.38),choose(theme.stone));continue;}
       if(slug==='integrated-1'||slug==='mechanics')pine(x,z,between(.55,1.42));
-      else if(slug==='experiments')grove(x,z,between(.52,1.2));
+      else if(slug==='experiments'){
+        grove(x,z,between(.52,1.2));
+        if(i%3===0){
+          const flowers=choose(['#ed99b6','#f5bb86','#ead6f4']);
+          for(let j=0;j<5;j++){
+            const a=j*turn/5;
+            cyl(x+Math.cos(a)*.28,.035,z+Math.sin(a)*.28,.065,.07,.055,flowers,5);
+          }
+        }
+      }
       else if(slug==='integrated-2'){
-        const hue=choose(['#f09a94','#eead79','#c792bd','#efc9a2']);
-        cyl(x,0,z,.075,.055,.45,hue,6);
+        const hue=choose(['#eb758c','#f19961','#c57db9','#f2ba94']);
+        const h=between(.54,.91);
+        coralBranch(x,0,z,0,h,0,.076,hue);
         for(let j=0;j<4;j++){
-          const dx=Math.cos(j*1.57)*.13,dz=Math.sin(j*1.57)*.13;
-          cyl(x+dx,.08,z+dz,.06,.035,between(.23,.59),hue,6);
+          const dx=Math.cos(j*1.57)*.18,dz=Math.sin(j*1.57)*.18,base=h*(.18+j*.1);
+          coralBranch(x,base,z,dx,.12,dz,.049,hue);
+          coralBranch(x+dx,base+.12,z+dz,dx*.24,h*.31,dz*.24,.036,hue);
         }
       }else{
         const hue=slug==='em-quantum'?choose(['#b18ce5','#a6c5e8','#f1b9e9']):choose(theme.stone);

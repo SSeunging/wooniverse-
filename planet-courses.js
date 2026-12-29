@@ -23,7 +23,7 @@
 
   window.PLANET_COURSES = {
     'integrated-1': {
-      name: '통합과학1', world: '별빛 관측섬',
+      name: '통합과학1', world: '별빛 관측섬', globe: 'planet-labs.webp', tone: '#9dd5ff',
       units: [
         unit('foundations', '과학의 기초'),
         unit('matter', '물질과 규칙성'),
@@ -31,7 +31,7 @@
       ]
     },
     'integrated-2': {
-      name: '통합과학2', world: '산호빛 라군',
+      name: '통합과학2', world: '산호빛 라군', globe: 'planet-career.webp', tone: '#83efde',
       units: [
         unit('change', '변화와 다양성'),
         unit('environment', '환경과 에너지'),
@@ -39,7 +39,7 @@
       ]
     },
     physics: {
-      name: '물리학', world: '용암의 황금 도시',
+      name: '물리학', world: '용암의 황금 도시', globe: 'planet-library.webp', tone: '#ffc180',
       units: [
         unit('forces', '힘과 에너지', { labs: [collision, projectile, satellite] }),
         unit('electricity', '전기와 자기'),
@@ -47,7 +47,7 @@
       ]
     },
     mechanics: {
-      name: '역학과 에너지', world: '설산 연구 마을',
+      name: '역학과 에너지', world: '설산 연구 마을', globe: 'planet-practice.webp', tone: '#bbe5ff',
       units: [
         unit('motion', '시공간과 운동', { lessons: forceLessons, labs: [projectile, satellite, collision] }),
         unit('heat', '열과 에너지'),
@@ -55,7 +55,7 @@
       ]
     },
     'em-quantum': {
-      name: '전자기와 양자', world: '오로라 결정 지대',
+      name: '전자기와 양자', world: '오로라 결정 지대', globe: 'globe-em-quantum.webp', tone: '#dec0ff',
       units: [
         unit('fields', '전자기적 상호작용'),
         unit('optics', '빛과 정보 통신', { labs: [interference, refraction] }),
@@ -63,7 +63,7 @@
       ]
     },
     experiments: {
-      name: '과학실험', world: '초록빛 온실 정원',
+      name: '과학실험', world: '초록빛 온실 정원', globe: 'globe-experiments.webp', tone: '#c1eaa2',
       units: [
         unit('history', '과학의 본성과 역사 속의 과학 탐구', { labs: [satellite] }),
         unit('methods', '과학 탐구의 과정과 절차', { labs: [projectile, interference] }),

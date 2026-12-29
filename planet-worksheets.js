@@ -172,7 +172,7 @@
   // Print outside the modal's scroll container so long student responses can paginate.
   window.addEventListener('beforeprint', () => {
     clearPrintSheet();
-    const paper = document.querySelector('dialog[open] .worksheet-paper');
+    const paper = document.querySelector('#room-content .worksheet-paper, dialog[open] .worksheet-paper');
     if (!paper) return;
     const copy = paper.cloneNode(true);
     const answers = paper.querySelectorAll('textarea');

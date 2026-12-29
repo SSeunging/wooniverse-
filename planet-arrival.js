@@ -3,6 +3,14 @@
 
   const duration = 2800;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const atmosphere = {
+    'integrated-1': {light:'#c1d5f7', shade:'#778dbc'},
+    'integrated-2': {light:'#88e9e3', shade:'#319fb3'},
+    physics: {light:'#ffc092', shade:'#bc705d'},
+    mechanics: {light:'#f4faff', shade:'#b9d6f4'},
+    'em-quantum': {light:'#ddcaff', shade:'#83b6d8'},
+    experiments: {light:'#def1bc', shade:'#81c7a0'}
+  };
   let activeFlight;
 
   function layer(tag, className) {
@@ -41,7 +49,7 @@
 
   // Each bank is painted once, then translated away from the landing site.
   // Layered translucent puffs give the atmospheric passage a feathered edge.
-  function cloudBank(side, tone) {
+  function cloudBank(side, weather, slug) {
     const canvas = layer('canvas', 'cloud ' + 'arrival-' + side);
     canvas.width = 300;
     canvas.height = 220;
@@ -56,11 +64,27 @@
       const y = (i * 47 % 245) - 12;
       const radius = 42 + (i * 17 % 62);
       const haze = ctx.createRadialGradient(x - radius * .13, y - radius * .20, 0, x, y, radius);
-      haze.addColorStop(0, i % 3 ? '#eaf3ffb3' : tone + 'bb');
-      haze.addColorStop(.45, i % 3 ? '#dde7f287' : tone + '70');
-      haze.addColorStop(1, tone + '00');
+      const color = i % 3 ? weather.light : weather.shade;
+      haze.addColorStop(0, color + 'bb');
+      haze.addColorStop(.45, color + '87');
+      haze.addColorStop(1, color + '00');
       ctx.fillStyle = haze;
       ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    for (let i = 0; i < 23; i++) {
+      const x = (i * 97 + 17) % 245, y = (i * 69 + 13) % 220;
+      const size = 1.1 + (i % 4) * .55;
+      ctx.beginPath();
+      if (slug === 'integrated-2') {
+        ctx.arc(x, y, size * 1.55, 0, Math.PI * 2);
+        ctx.lineWidth = .65;
+        ctx.strokeStyle = '#d9ffffac';
+        ctx.stroke();
+      } else if (slug === 'mechanics' || slug === 'physics') {
+        ctx.ellipse(x, y, size * .75, size * (slug === 'physics' ? 1.8 : .75), .35, 0, Math.PI * 2);
+        ctx.fillStyle = slug === 'physics' ? '#ffd991d0' : '#fffdf9dd';
+        ctx.fill();
+      }
     }
     return canvas;
   }
@@ -87,7 +111,7 @@
     ], {duration, fill: 'both'});
   }
 
-  function start({planet, course, origin, onFinish}, callback) {
+  function start({planet, slug, course, origin, onFinish}, callback) {
     activeFlight?.cancel();
     let settled = false;
     let modal, timer;
@@ -120,6 +144,7 @@
     const styles = getComputedStyle(planet);
     const tint = styles.getPropertyValue('--tone').trim();
     const tone = /^#[\da-f]{6}$/i.test(tint) ? tint : '#aacfff';
+    const weather = atmosphere[slug] || atmosphere['integrated-1'];
     modal = layer('dialog', 'flight');
     modal.setAttribute('aria-label', course.name + ' 행성으로 착륙 중');
     modal.style.setProperty('--flight-tone', tone);
@@ -130,11 +155,10 @@
     const globe = layer('img', 'globe');
     globe.src = image.currentSrc || image.src;
     globe.alt = '';
-    globe.style.setProperty('--globe-hue', styles.getPropertyValue('--hue').trim() || '0deg');
     const width = document.documentElement.clientWidth;
     const height = window.innerHeight;
     visual.append(space, starTrails(width,height), globe,
-      cloudBank('left', tone), cloudBank('right', tone));
+      cloudBank('left', weather, slug), cloudBank('right', weather, slug));
 
     const caption = layer('div', 'caption');
     const subject = layer('small', 'subject');

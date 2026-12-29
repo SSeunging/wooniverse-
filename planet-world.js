@@ -9,22 +9,31 @@
   const buildings = byId('planet-buildings');
   const dock = byId('island-dock');
   const dialog = byId('unit-dialog');
-  const content = byId('unit-content');
   const motionButton = byId('surface-motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const modeNames = {problems: '문제풀이', lessons: '수업자료', labs: '시뮬레이션'};
+  const stations = [
+    {id:'worksheets', title:'학습지', directory:'./', icon:'M3 4.5c3-.7 6-.5 9 1.6 3-2.1 6-2.3 9-1.6V18c-3-.8-6-.6-9 1.5-3-2.1-6-2.3-9-1.5ZM12 6v13'},
+    {id:'lessons', title:'수업자료', directory:'../wooniverse-core/', icon:'M3 20.5h18M4 5h4v12H4zM9 5h4v12H9zM15 5.7l3.7-1 3 11.6-3.7 1z'},
+    {id:'labs', title:'시뮬레이션', directory:'../wooniverse-base/', icon:'M9 3h6M10 3v6.5L4 18.3c-.8 1.1 0 2.7 1.5 2.7h13c1.5 0 2.3-1.6 1.5-2.7l-6-8.8V3M7.7 15h8.6'},
+    {id:'problems', title:'문제풀이', directory:'../wooniverse-alps/', icon:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 12l2.5 2.5 5-5M8 17h7'}
+  ];
+  const stationById = new Map(stations.map(station => [station.id, station]));
+  function roomUrl(slug, kind, unit) {
+    const page = new URL(stationById.get(kind).directory + 'classroom.html', location.href);
+    page.searchParams.set('course',slug);
+    if (unit) page.hash = 'unit/' + unit;
+    return page.href;
+  }
   const modeLinks = Array.from(dialog.querySelectorAll('[data-mode]'));
   const planetLinks = new Map(Array.from(galaxy.querySelectorAll('a.planet'), link => [
     link.hash.split('/')[1], link
   ]));
   let currentCourse = '';
-  let currentUnit = '';
   let scene;
   let flight;
   let pressedPointer = null;
   let modelPress = null;
   let hoveredStation = -1;
-  let returnLink = null;
   let motionPaused = reducedMotion.matches;
 
   function syncRotation() {
@@ -66,12 +75,10 @@
     clearFlight();
     pressedPointer = null;
     modelPress = null;
-    returnLink = null;
     if (dialog.open) dialog.close();
     scene?.destroy();
     scene = null;
     currentCourse = '';
-    currentUnit = '';
     world.hidden = true;
     galaxy.hidden = false;
     document.title = 'WOONIVERSE · 물리우주';
@@ -92,30 +99,22 @@
     buildings.classList.add('on-map');
   }
 
-  function bookMark() {
-    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    icon.setAttribute('viewBox','0 0 24 24');
-    icon.setAttribute('aria-hidden','true');
-    const pages = document.createElementNS(icon.namespaceURI, 'path');
-    pages.setAttribute('d','M12 6c-3-2.3-6.6-2.6-10-1.6V18c3.4-1 7-.6 10 1.5 3-2.1 6.6-2.5 10-1.5V4.4C18.6 3.4 15 3.7 12 6Zm0 0v13');
-    icon.append(pages);
-    return icon;
-  }
-
   function makeStation(slug, station, index, isDock) {
-    const archive = station.id === 'worksheets';
     const link = document.createElement('a');
     link.className = isDock ? 'dock-building' : 'unit-building';
     link.dataset.station = String(index);
     link.dataset.id = station.id;
-    link.href = coursePath(slug, station.id);
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-label', archive ? '학습지 건물' : (index + 1) + '단원 ' + station.title);
+    link.href = roomUrl(slug, station.id);
+    link.setAttribute('aria-label', station.title + ' 건물');
     const badge = document.createElement('span');
     badge.className = 'station-badge';
-    badge.setAttribute('aria-hidden','true');
-    if (archive) badge.append(bookMark());
-    else badge.textContent = String(index + 1).padStart(2,'0');
+    badge.setAttribute('aria-hidden', 'true');
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    const mark = document.createElementNS(icon.namespaceURI, 'path');
+    mark.setAttribute('d', station.icon);
+    icon.append(mark);
+    badge.append(icon);
     const title = document.createElement('span');
     title.className = 'station-name';
     title.textContent = station.title;
@@ -127,13 +126,11 @@
     clearFlight();
     pressedPointer = null;
     modelPress = null;
-    returnLink = null;
     setHovered(-1);
     if (dialog.open) dialog.close();
     scene?.destroy();
     scene = null;
     currentCourse = slug;
-    currentUnit = '';
     const planet = planetLinks.get(slug);
     const tone = planet.style.getPropertyValue('--tone');
     for (const container of [world, dialog]) {
@@ -142,11 +139,9 @@
     }
     const symbol = byId('planet-symbol');
     symbol.src = planet.querySelector('img').src;
-    symbol.style.setProperty('--hue', planet.style.getPropertyValue('--hue') || '0deg');
     byId('planet-title').textContent = course.name;
     byId('planet-place').textContent = course.world;
     buildings.classList.remove('on-map');
-    const stations = [...course.units, {id:'worksheets', title:'학습지'}];
     buildings.replaceChildren(...stations.map((station, i) => makeStation(slug, station, i, false)));
     dock.replaceChildren(...stations.map((station, i) => makeStation(slug, station, i, true)));
     galaxy.hidden = true;
@@ -155,7 +150,7 @@
     world.inert = arriving;
     window.dispatchEvent(new Event('galaxyvisibility'));
     window.scrollTo(0, 0);
-    // The unit links also work as a list when the canvas is unavailable.
+    // The building links also work as a list when the canvas is unavailable.
     if (window.PlanetScene) scene = window.PlanetScene.mount(
       byId('planet-landscape'), slug, stations.length, placeBuildings, {paused:true}
     );
@@ -171,82 +166,14 @@
     } else byId('planet-title').focus({preventScroll:true});
   }
 
-  function renderLinks(resources, mode) {
-    const list = document.createElement('ul');
-    list.className = 'unit-files';
-    for (const {label, href} of resources) {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = href;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.setAttribute('aria-label', label + ' (새 탭)');
-      const tag = document.createElement('small');
-      tag.textContent = mode === 'labs' ? '실험' : /\.pdf(?:$|[?#])/i.test(href) ? 'PDF' : 'HTML';
-      const name = document.createElement('strong');
-      name.textContent = label;
-      const arrow = document.createElement('span');
-      arrow.className = 'file-open';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-      link.append(tag, name, arrow);
-      row.append(link);
-      list.append(row);
-    }
-    content.append(list);
-  }
-
-  function renderMode(slug, unit, mode) {
-    content.replaceChildren();
-    content.hidden = !mode;
-    if (!mode) return;
-    content.setAttribute('aria-label', unit.title + ' ' + modeNames[mode]);
-    const quiz = mode === 'problems' && window.PlanetPractice?.render(content, slug, unit.id);
-    if (unit[mode]?.length) renderLinks(unit[mode], mode);
-    else if (!quiz) {
-      const message = document.createElement('p');
-      message.className = 'unit-empty';
-      message.textContent = mode === 'lessons' ? '이 단원의 수업자료를 준비하고 있어요.' :
-        mode === 'labs' ? '이 단원의 시뮬레이션을 준비하고 있어요.' : '이 단원의 문제를 준비하고 있어요.';
-      content.append(message);
-    }
-  }
-
-  function showUnit(slug, course, unit, mode) {
+  // Previously shared unit-only links still let students choose how to study.
+  function showUnit(slug, course, unit) {
     const index = course.units.indexOf(unit);
-    currentUnit = unit.id;
     byId('unit-place').textContent = course.name + ' · ' + (index + 1) + '단원';
     byId('unit-title').textContent = unit.title;
-    dialog.dataset.kind = 'unit';
-    dialog.querySelector('.unit-modes').hidden = false;
-    for (const link of modeLinks) {
-      const key = link.dataset.mode;
-      link.href = coursePath(slug, unit.id, key);
-      if (key === mode) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    renderMode(slug, unit, mode);
-    openRoom();
-  }
-
-  function openRoom() {
-    if (!dialog.open) {
-      dialog.showModal();
-      byId('unit-title').focus({preventScroll: true});
-    }
-  }
-
-  function showWorksheets(slug, course) {
-    currentUnit = 'worksheets';
-    dialog.dataset.kind = 'worksheets';
-    byId('unit-place').textContent = course.name;
-    byId('unit-title').textContent = '학습지';
-    dialog.querySelector('.unit-modes').hidden = true;
-    content.hidden = false;
-    content.setAttribute('aria-label', course.name + ' 학습지');
-    content.replaceChildren();
-    window.PlanetWorksheets.render(content, slug, course);
-    openRoom();
+    for (const link of modeLinks) link.href = roomUrl(slug, link.dataset.mode, unit.id);
+    if (!dialog.open) dialog.showModal();
+    byId('unit-title').focus({preventScroll:true});
   }
 
   function route(origin) {
@@ -256,24 +183,25 @@
       showGalaxy();
       return;
     }
+    const unit = course.units.find(item => item.id === unitId);
+    if (stationById.has(unitId)) {
+      location.replace(roomUrl(slug, unitId));
+      return;
+    }
+    if (unit && modeLinks.some(link => link.dataset.mode === view)) {
+      location.replace(roomUrl(slug, view, unit.id));
+      return;
+    }
+    const canonical = coursePath(slug, unit?.id);
+    if (location.hash !== canonical) history.replaceState(null, '', canonical);
     if (slug !== currentCourse) enterCourse(slug, course, origin);
     else if (flight) clearFlight();
-    const unit = course.units.find(item => item.id === unitId);
-    const archive = unitId === 'worksheets';
-    const mode = unit && Object.hasOwn(modeNames, view) ? view : '';
-    const canonical = coursePath(slug, archive ? 'worksheets' : unit?.id, mode);
-    if (location.hash !== canonical) history.replaceState(null, '', canonical);
-    if (archive) showWorksheets(slug, course);
-    else if (unit) showUnit(slug, course, unit, mode);
+    if (unit) showUnit(slug, course, unit);
     else if (dialog.open) {
       dialog.close();
-      const fallback = Array.from(dock.children).find(link => link.dataset.id === currentUnit);
-      (returnLink?.isConnected ? returnLink : fallback)?.focus({preventScroll:true});
-      currentUnit = '';
-      returnLink = null;
-      content.replaceChildren();
+      byId('planet-title').focus({preventScroll:true});
     }
-    document.title = [modeNames[mode], archive ? '학습지' : unit?.title, course.name, 'WOONIVERSE'].filter(Boolean).join(' · ');
+    document.title = [unit?.title, course.name, 'WOONIVERSE'].filter(Boolean).join(' · ');
     syncRotation();
   }
 
@@ -316,12 +244,6 @@
     if (link) setHovered(Number(link.dataset.station));
   });
   dock.addEventListener('pointerleave', () => setHovered(-1));
-  for (const nav of [buildings, dock]) {
-    nav.addEventListener('click', event => {
-      const link = event.target.closest('[data-station]');
-      if (link) returnLink = link;
-    });
-  }
   surface.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     const index = stationAt(event);
@@ -339,8 +261,7 @@
         Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12 &&
         stationAt(event) === press.index) {
       const entry = buildings.children[press.index];
-      returnLink = entry;
-      location.hash = entry.hash;
+      entry.click();
     }
     syncRotation();
   }
