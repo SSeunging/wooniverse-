@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07091d">
-<meta name="description" content="WOONIVERSE 물리우주에서 과목을 선택하고 수업자료와 문제풀이를 열어 보세요.">
+<meta name="description" content="WOONIVERSE 물리우주에서 과목을 선택하고 수업자료, 시뮬레이션, 문제풀이를 열어 보세요.">
 <title>WOONIVERSE · 물리우주</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffce87' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./cosmos.css?v=courses-1">
-<script defer src="./portal.js?v=cosmos"></script>
-<script defer src="./cosmos.js?v=courses-1"></script>
+<link rel="stylesheet" href="./cosmos.css?v=courses-2">
+<script defer src="./portal.js?v=courses-2"></script>
+<script defer src="./cosmos.js?v=courses-2"></script>
 <script defer src="./calendar.js?v=1"></script>
 </head>
 <body>
@@ -19,13 +19,7 @@
 <header>
 <div><div class="brand"><i class="insignia"><i class="insignia-star"></i></i>WOONIVERSE</div>
 <h1>물리우주</h1><p class="course-prompt">배울 과목을 선택하세요</p></div>
-<div class="header-actions">
-<nav class="resources glass" aria-label="다른 탐구 공간">
-<a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base">시뮬레이션</a>
-<a data-go="career" href="https://sseunging.github.io/wooniverse-reef/">진로탐구</a>
-</nav>
 <button class="glass date" id="today" aria-label="오늘의 공지 달력 열기"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18M8 15h2"/></svg><span>오늘</span></button>
-</div>
 </header>
 <nav id="map" aria-label="과목 선택과 공지사항">
 <svg class="orbits" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
@@ -63,6 +57,7 @@
 <div class="course-banner"><img id="course-image" alt=""><h2 id="course-title">과목</h2></div>
 <nav class="learning-options" aria-label="학습 방식 선택">
 <a id="course-library"><strong>수업자료</strong><span>개념·학습지</span></a>
+<a id="course-labs"><strong>시뮬레이션</strong><span>조건을 바꿔 관찰하기</span></a>
 <a id="course-problems"><strong>문제풀이</strong><span>문제지·연습문제</span></a>
 </nav>
 </dialog>

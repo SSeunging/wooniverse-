@@ -1,10 +1,10 @@
 # WOONIVERSE 물리우주
 
-네 행성에서 각 학습 사이트로 이동합니다. 가운데 별이나 오른쪽 위 날짜를 누르면 시험·수행평가 달력이 열립니다. 첫 화면에서 가장 가까운 일정도 확인할 수 있습니다.
+첫 화면에서 통합과학1, 통합과학2, 물리학, 역학과 에너지, 전자기와 양자, 과학실험 중 한 과목의 행성을 고릅니다. 과목 안에서 **수업자료 · 시뮬레이션 · 문제풀이** 중 원하는 활동을 선택하세요. 가운데 별이나 오른쪽 위 날짜를 누르면 시험·수행평가 달력이 열립니다.
 
 ## 홈페이지 업데이트
 
-이미 운영 중인 [거점 저장소](https://github.com/SSeunging/wooniverse-/upload/main/)에 WOONIVERSE-우주지도-업데이트.zip의 압축을 풀고 파일 10개를 올립니다. 저장소 맨 위의 index.html과 같은 위치에 두고 Commit changes를 누르세요. 기존 notices.txt, portal.js, three.module.js, three.core.js는 그대로 사용합니다. 다른 사이트에는 올릴 필요가 없습니다.
+[거점 저장소](https://github.com/SSeunging/wooniverse-/upload/main/)의 `main` 브랜치에서 수정한 파일을 같은 경로에 올리고 Commit changes를 누르세요. GitHub Pages가 변경 사항을 배포합니다.
 
 ## 시험과 수행평가 게시
 
@@ -23,10 +23,9 @@
 
 ## 학습 사이트
 
-- [시뮬레이션](https://sseunging.github.io/wooniverse-base/#base)
 - [수업자료](https://sseunging.github.io/wooniverse-core/)
+- [시뮬레이션](https://sseunging.github.io/wooniverse-base/#base)
 - [문제풀이](https://sseunging.github.io/wooniverse-alps/)
-- [진로탐구](https://sseunging.github.io/wooniverse-reef/)
 
 새 자료는 해당 사이트에서 관리하세요. 주소를 바꾸려면 portal.js 맨 위와 index.html의 같은 링크를 함께 수정하세요.
 

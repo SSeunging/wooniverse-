@@ -25,6 +25,7 @@
    coursePicker.style.setProperty('--tone', planet.style.getPropertyValue('--tone'));
    coursePicker.style.setProperty('--hue', planet.style.getPropertyValue('--hue') || '0deg');
    document.getElementById('course-library').href = courseLink(learningSites.library, slug, 'library');
+   document.getElementById('course-labs').href = courseLink(learningSites.labs, slug, 'base');
    document.getElementById('course-problems').href = courseLink(learningSites.practice, slug, 'problems');
    if (!coursePicker.open) coursePicker.showModal();
  }
