@@ -136,6 +136,9 @@
   }
 
   const resourcesByUnit = new Map(course.units.map(unit => [unit.id, resourcesFor(unit)]));
+  if (catalog && kind === 'problems') {
+    catalog.hidden = !course.units.some(unit => resourcesByUnit.get(unit.id).length);
+  }
   const tabs = course.units.map((unit, index) => {
     const link = element('a', 'room-unit');
     link.href = '#unit/' + unit.id;
@@ -184,10 +187,15 @@
       catalog.textContent = room.catalog;
     }
     content.replaceChildren();
-    const quiz = kind === 'problems' && window.PlanetPractice.render(content, slug, unit.id);
     const files = resourcesByUnit.get(unit.id);
     if (files.length) content.append(fileList(files));
-    else if (!quiz) content.append(element('p','room-empty', unit.title + ' 단원의 ' + room.name + (kind === 'lessons' ? '가' : '이') + ' 아직 등록되지 않았어요.'));
+    else if (kind === 'problems') {
+      const pending = element('p', 'room-empty', '문제풀이 준비 중');
+      pending.setAttribute('role', 'status');
+      content.append(pending);
+    } else {
+      content.append(element('p','room-empty', unit.title + ' 단원의 ' + room.name + (kind === 'lessons' ? '가' : '이') + ' 아직 등록되지 않았어요.'));
+    }
   }
   window.addEventListener('hashchange', renderUnit);
   renderUnit();
