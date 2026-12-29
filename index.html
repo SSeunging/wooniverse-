@@ -8,15 +8,15 @@
 <title>WOONIVERSE · 물리우주</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffce87' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./cosmos.css?v=worlds-1">
-<link rel="stylesheet" href="./planet-world.css?v=doors-1">
+<link rel="stylesheet" href="./planet-world.css?v=rooms-1">
 <link rel="stylesheet" href="./planet-arrival.css?v=campus-1">
 <script defer src="./portal.js?v=courses-2"></script>
-<script defer src="./planet-courses.js?v=campus-1"></script>
+<script defer src="./planet-courses.js?v=rooms-1"></script>
 <script defer src="./island-terrain.js?v=doors-1"></script>
 <script defer src="./planet-buildings.js?v=doors-1"></script>
-<script defer src="./planet-scene.js?v=doors-1"></script>
+<script defer src="./planet-scene.js?v=rooms-1"></script>
 <script defer src="./planet-arrival.js?v=campus-1"></script>
-<script defer src="./planet-world.js?v=doors-1"></script>
+<script defer src="./planet-world.js?v=rooms-1"></script>
 <script defer src="./cosmos.js?v=worlds-2"></script>
 <script defer src="./calendar.js?v=1"></script>
 </head>
@@ -66,6 +66,10 @@
       <a href="#home" class="universe-back"><span aria-hidden="true">←</span> 과목 지도</a>
       <div class="planet-tools">
         <span class="planet-brand" lang="en">WOONIVERSE</span>
+          <div class="island-turn" role="group" aria-label="섬 둘러보기">
+            <button type="button" id="turn-island-left" aria-label="섬을 왼쪽으로 돌리기" title="섬을 왼쪽으로 돌리기" aria-controls="planet-surface">‹</button>
+            <button type="button" id="turn-island-right" aria-label="섬을 오른쪽으로 돌리기" title="섬을 오른쪽으로 돌리기" aria-controls="planet-surface">›</button>
+          </div>
         <button id="surface-motion" type="button" aria-controls="planet-surface">
           <i aria-hidden="true"></i><span>회전 멈춤</span>
         </button>
@@ -74,7 +78,7 @@
     <div class="planet-identity">
       <img id="planet-symbol" width="72" height="72" alt="">
       <div><p id="planet-place"></p><h1 id="planet-title" tabindex="-1"></h1></div>
-      <p class="planet-guide">섬 위의 건물을 눌러 입장하세요.</p>
+      <p class="planet-guide">좌우로 드래그해 둘러보고 건물을 눌러 입장하세요.</p>
     </div>
   </div>
   <div id="planet-surface">

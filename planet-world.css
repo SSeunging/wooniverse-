@@ -11,7 +11,22 @@
 #planet-world {
   height: max(100svh, 540px);
   background: var(--base);
+  --plaque:#fff7e6;
+  --plaque-trim:#ac8c5c;
+  --plaque-ink:#283942;
 }
+#planet-world[data-course="integrated-2"] { --plaque:#edf9f1; --plaque-trim:#85aa9c; --plaque-ink:#224740; }
+#planet-world[data-course="physics"] { --plaque:#fff1d6; --plaque-trim:#b88038; --plaque-ink:#4d3323; }
+#planet-world[data-course="mechanics"] { --plaque:#fff9ed; --plaque-trim:#a6967e; --plaque-ink:#33414c; }
+#planet-world[data-course="em-quantum"] { --plaque:#f8f3ff; --plaque-trim:#a094b8; --plaque-ink:#423650; }
+#planet-world[data-course="experiments"] { --plaque:#f4f7e4; --plaque-trim:#9ca176; --plaque-ink:#374331; }
+#planet-world [data-station] {
+  --tile:#e5a955;
+  --tile-ink:#5a3616;
+}
+#planet-world [data-id="lessons"] { --tile:#71bba6; --tile-ink:#174b41; }
+#planet-world [data-id="labs"] { --tile:#80b8d7; --tile-ink:#224764; }
+#planet-world [data-id="problems"] { --tile:#bd9bcd; --tile-ink:#55355f; }
 .planet-head {
   position: absolute; top:0; left:0; right:0; z-index:3; pointer-events:none;
   padding: 8px clamp(18px, 3.5vw, 70px) 16px;
@@ -21,6 +36,9 @@
 .planet-bar, .planet-identity, .universe-back { display: flex; align-items: center }
 .planet-bar { justify-content: space-between; gap: 1em }
 .planet-tools { display:flex; align-items:center; justify-content:flex-end; gap:clamp(.65rem,2vw,1.6rem) }
+.island-turn { display:flex; gap:1px; padding:2px; border-radius:100px; background:#142132bb; border:1px solid var(--rim); }
+.island-turn button { color:white; border-radius:100px; width:34px; height:38px; font:500 1.55rem/1 system-ui,sans-serif; }
+.island-turn button:is(:hover,:focus-visible) { background:#fff3; }
 #surface-motion {
   display:inline-flex; align-items:center; gap:.5rem; min-height:44px;
   padding:.35rem .85rem; color:#f2f7fc; border:1px solid var(--rim);
@@ -50,9 +68,11 @@
 #planet-title:focus, #unit-title:focus { outline: none }
 .planet-guide { margin-left: auto; align-self: flex-end; padding-bottom: .3em; font-size: .92rem; color: #e3e8ef }
 #planet-surface {
-  position: absolute; inset:0; container-type:size;
+  position:absolute; inset:0; container-type:size; touch-action:pan-y pinch-zoom;
+  cursor:grab; -webkit-user-select:none; user-select:none;
 }
 #planet-surface.over-building { cursor:pointer }
+#planet-surface.is-dragging, #planet-surface.is-dragging a { cursor:grabbing; }
 #planet-world.entering-building { min-height:100svh; }
 .planet-head, #island-dock, #planet-buildings { transition:opacity .16s ease-out; }
 .entering-building :is(.planet-head,#island-dock,#planet-buildings) { opacity:0; pointer-events:none; }
@@ -89,51 +109,55 @@
 #planet-buildings.on-map { display: block; padding: 0 }
 .unit-building {
   display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
-  color:#fff; border-radius:.55rem; text-align:center; pointer-events:auto;
+  color:var(--plaque-ink); border-radius:999px; text-align:center; pointer-events:auto;
+  background:linear-gradient(145deg,#fffdf7,var(--plaque)); border:1px solid #fffef5;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--plaque-trim) 85%,transparent),0 4px 10px #10202961;
   -webkit-tap-highlight-color:transparent;
 }
-.on-map .unit-building { position:absolute; transform:translateX(-50%); min-width:32px; min-height:34px; }
 .station-badge {
   display:inline-flex; align-items:center; justify-content:center; flex:none;
-  min-width:29px; height:26px; padding:0 5px; border-radius:7px;
-  background:#142239; color:var(--tone); border:1px solid var(--rim);
-  font:700 .73rem/1 ui-monospace,Consolas,monospace; letter-spacing:.025em;
+  width:34px; height:34px; border-radius:10px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--tile) 55%,white),var(--tile));
+  color:var(--tile-ink); box-shadow:inset 0 0 0 1px #ffffff70,inset 0 -2px 0 #00000012;
 }
-.station-badge svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
+.station-badge svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
 .on-map .unit-building {
-  --sign:color-mix(in srgb,var(--tone) 83%,white);
-  gap:.22rem; padding:3px 7px 3px 5px; min-height:26px; border-radius:7px;
-  color:var(--sign); border:1px solid var(--sign);
-  background:color-mix(in srgb,var(--panel) 94%,#070e17); box-shadow:0 2px 8px #06121ccc;
-  white-space:nowrap;
+  position:absolute; transform:translateX(-50%); min-width:32px; min-height:26px;
+  gap:4px; padding:2px 8px 2px 3px; white-space:nowrap;
 }
 .on-map .unit-building .station-badge {
-  min-width:16px; height:18px; padding:0; background:transparent; color:inherit; border:0;
+  width:19px; height:19px; border-radius:50%;
 }
-.on-map .station-badge svg { width:16px; height:16px; }
-.on-map .station-name { font-size:.72rem; line-height:1.2; font-weight:700; }
-.on-map .unit-building:is(:hover,:focus-visible,.is-highlighted) { background:var(--sign); color:#142038; outline:1px solid white; }
+.on-map .station-badge svg { width:13px; height:13px; stroke-width:2; }
+.on-map .station-name { font-size:.74rem; line-height:1.2; font-weight:750; }
+.on-map .unit-building:is(:hover,:focus-visible,.is-highlighted) { background:#fffef7; outline:2px solid var(--tile-ink); outline-offset:1px; }
 #island-dock {
   position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
-  z-index:3; display:flex; gap:.3rem; width:max-content; max-width:95%; padding:.38rem;
-  background:color-mix(in srgb,var(--panel) 95%,transparent); border:1px solid var(--rim);
-  border-radius:17px; box-shadow:0 6px 25px #03081380;
+  z-index:3; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px;
+  width:min(94%,40rem); padding:5px;
+  color:var(--plaque-ink); background:linear-gradient(145deg,#fffdf6,var(--plaque));
+  border:1px solid #fffdf2; border-radius:18px;
+  box-shadow:0 3px 0 var(--plaque-trim),0 9px 20px #081d2b55;
 }
 .dock-building {
-  display:flex; gap:.55rem; align-items:center; min-width:0; min-height:46px; padding:.35rem .7rem;
-  font-weight:650; line-height:1.25; font-size:clamp(.78rem,1.08vw,.98rem);
-  max-width:17rem; border:1px solid transparent; border-radius:10px;
+  position:relative; display:flex; justify-content:center; gap:.55rem; align-items:center;
+  min-width:0; min-height:48px; padding:.25rem .4rem; border-radius:12px;
+  font-weight:750; line-height:1.25; font-size:.95rem; white-space:nowrap;
 }
-.dock-building:is(:hover,:focus-visible,.is-highlighted) { background:#f0f5ff15; border-color:var(--rim); }
+.dock-building + .dock-building::before {
+  content:""; position:absolute; top:23%; bottom:23%; left:-2px;
+  width:1px; background:color-mix(in srgb,var(--plaque-trim) 37%,transparent);
+}
+.dock-building:is(:hover,:focus-visible,.is-highlighted) { background:color-mix(in srgb,var(--tile) 28%,var(--plaque)); }
+.dock-building:focus-visible { outline:2px solid var(--tile-ink); outline-offset:-1px; }
 @media (max-width:850px) {
-  #island-dock { width:min(96%,48rem); gap:.12rem; }
-  .dock-building { flex:1; flex-direction:column; justify-content:center; gap:.25rem; text-align:center; padding:.25rem .2rem; font-size:.77rem; }
-  .dock-building .station-badge { min-width:23px; height:22px; font-size:.67rem; }
+  .dock-building { gap:.4rem; font-size:.85rem; }
 }
 @media (max-width:500px) {
-  #island-dock { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); bottom:max(6px,env(safe-area-inset-bottom)); }
-  .dock-building { flex-direction:column; justify-content:center; min-height:43px; text-align:center; font-size:.73rem; gap:.3rem; }
-  .dock-building .station-badge { padding:0 3px; }
+  #island-dock { width:96%; bottom:max(9px,env(safe-area-inset-bottom)); padding:3px; }
+  .dock-building { flex-direction:column; min-height:48px; padding:3px 0; font-size:.75rem; gap:3px; }
+  .dock-building .station-badge { width:25px; height:24px; border-radius:8px; }
+  .dock-building .station-badge svg { width:17px; height:17px; }
 }
 #unit-dialog {
   --tone: #bddcff;
@@ -181,9 +205,10 @@
   #planet-title { font-size: 1.6rem }
 }
 @media(max-width:420px) {
-  .on-map .unit-building { padding:2px 4px; min-height:24px; gap:2px; }
+  .on-map .unit-building { padding:2px 5px 2px 2px; min-height:22px; gap:3px; }
   .on-map .station-name { font-size:.67rem; }
-  .on-map .station-badge svg { width:13px; height:13px; }
+  .on-map .unit-building .station-badge { width:15px; height:15px; }
+  .on-map .station-badge svg { width:11px; height:11px; }
   .unit-modes a { flex-direction: column; gap: .25rem; min-height: 62px }
   .planet-brand { display:none }
 }
@@ -198,4 +223,6 @@
   #planet-place, .planet-guide { font-size: .74rem }
   #island-dock { bottom:4px; padding:.18rem; }
   .dock-building { flex-direction:row; min-height:33px; font-size:.71rem; }
+  .dock-building .station-badge { width:25px; height:24px; border-radius:8px; }
+  .dock-building .station-badge svg { width:16px; height:16px; }
 }

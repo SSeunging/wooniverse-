@@ -71,12 +71,40 @@
 
   document.body.dataset.course = slug;
   document.body.style.setProperty('--tone', course.tone);
+  const interior = course.rooms?.[kind];
+  const artwork = interior?.image || new URL('interior-' + slug + '.webp', main).href;
+  document.body.style.setProperty('--scene', 'url("' + artwork + '")');
   byId('room-course').textContent = course.name;
-  byId('room-world').textContent = course.world;
+  byId('room-world').textContent = interior?.title || course.world;
   byId('room-globe').src = new URL(course.globe, main);
   byId('room-back').href = new URL('./#course/' + slug, main);
   byId('room-back').setAttribute('aria-label', course.name + ' 공중섬으로 돌아가기');
   document.title = course.name + ' ' + room.name + ' · WOONIVERSE';
+
+  const viewLink = element('a', 'room-view-link', '실내 크게 보기');
+  viewLink.href = artwork;
+  document.querySelector('.room-bar .room-brand').before(viewLink);
+  if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.id = 'room-view';
+    const placeName = interior?.title || course.world;
+    viewer.setAttribute('aria-label', placeName + ' 실내 전경');
+    const picture = document.createElement('img');
+    picture.alt = placeName + ' 전체 모습';
+    const close = element('button', '', '닫기');
+    close.type = 'button';
+    close.autofocus = true;
+    close.addEventListener('click', () => viewer.close());
+    viewer.append(picture, close);
+    document.body.append(viewer);
+    viewLink.setAttribute('aria-haspopup', 'dialog');
+    viewLink.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (!picture.getAttribute('src')) picture.src = artwork;
+      viewer.showModal();
+    });
+  }
 
   if (kind === 'worksheets') {
     nav.hidden = true;
@@ -194,7 +222,7 @@
       pending.setAttribute('role', 'status');
       content.append(pending);
     } else {
-      content.append(element('p','room-empty', unit.title + ' 단원의 ' + room.name + (kind === 'lessons' ? '가' : '이') + ' 아직 등록되지 않았어요.'));
+      content.append(element('p','room-empty', unit.title + ' 단원에 등록된 ' + room.name + (kind === 'labs' ? '이' : '가') + ' 아직 없어요.'));
     }
   }
   window.addEventListener('hashchange', renderUnit);

@@ -72,4 +72,22 @@
       ]
     }
   };
+
+  // The doorway and the four hosted classroom pages share the same room artwork.
+  const roomTitles = {
+    'integrated-1': {worksheets:'관측 기록 서가', lessons:'별자리 강의실', labs:'천문 광학 실험실', problems:'항성 지도 서재'},
+    'integrated-2': {worksheets:'산호초 기록 서가', lessons:'라군 수중 교실', labs:'해수 관측 실험실', problems:'바닷속 공부방'},
+    physics: {worksheets:'황금도시 문서고', lessons:'석조 강의실', labs:'태양 신전 실험실', problems:'피라미드 서재'},
+    mechanics: {worksheets:'산장 서가', lessons:'설산 교실', labs:'산장 역학 실험실', problems:'눈 내리는 산장 공부방'},
+    'em-quantum': {worksheets:'수정 기록 보관실', lessons:'오로라 강의실', labs:'결정 광학 실험실', problems:'오로라 서재'},
+    experiments: {worksheets:'식물 기록 서가', lessons:'온실 교실', labs:'식물 관찰 실험실', problems:'정원 공부방'}
+  };
+  const assetRoot = new URL('.', document.currentScript.src);
+  for (const [slug, titles] of Object.entries(roomTitles)) {
+    const rooms = {};
+    for (const [kind, title] of Object.entries(titles)) {
+      rooms[kind] = {title, image:new URL('room-' + slug + '-' + kind + '.webp', assetRoot).href};
+    }
+    window.PLANET_COURSES[slug].rooms = rooms;
+  }
 })();

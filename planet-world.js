@@ -35,6 +35,7 @@
   let passage;
   let pressedPointer = null;
   let modelPress = null;
+  let suppressDragClick = false;
   let hoveredStation = -1;
   let motionPaused = reducedMotion.matches;
   let skipEntryMotion = false;
@@ -97,14 +98,17 @@
         event.metaKey || event.shiftKey || event.altKey) return;
     // Normal anchors also handle new tabs, reduced motion, and non-3D browsers.
     if (skipEntryMotion || reducedMotion.matches || !scene?.enter || !entryDialog.showModal) return;
+    const index = Number(link.dataset.station);
+    const station = stations[index];
+    const roomImage = courses[currentCourse].rooms?.[station.id]?.image;
+    if (!roomImage) return;
     event.preventDefault();
     if (passage) return;
     const trip = {href:link.href, link};
     passage = trip;
     setHovered(-1);
-    const station = stations[Number(link.dataset.station)];
     byId('entry-name').textContent = courses[currentCourse].name + ' · ' + station.title + ' 입장 중';
-    entryDialog.style.setProperty('--room-art', 'url("./interior-' + currentCourse + '.webp")');
+    entryDialog.style.setProperty('--room-art', 'url("' + roomImage + '")');
     world.classList.add('entering-building');
     try {
       // Fetch the selected page while the camera travels to its entrance.
@@ -113,8 +117,8 @@
       trip.prefetch.href = trip.href;
       document.head.append(trip.prefetch);
       entryDialog.showModal();
-      const index = Number(link.dataset.station);
       trip.animation = scene.enter(index, {
+        roomImageUrl:roomImage,
         onThreshold:() => {
           if (trip === passage) entryDialog.classList.add('at-threshold');
         },
@@ -135,8 +139,7 @@
     if (!currentCourse) return;
     const planet = planetLinks.get(currentCourse);
     clearFlight();
-    pressedPointer = null;
-    modelPress = null;
+    resetGesture();
     if (dialog.open) dialog.close();
     scene?.destroy();
     scene = null;
@@ -186,8 +189,7 @@
 
   function enterCourse(slug, course, origin) {
     clearFlight();
-    pressedPointer = null;
-    modelPress = null;
+    resetGesture();
     setHovered(-1);
     if (dialog.open) dialog.close();
     scene?.destroy();
@@ -314,8 +316,34 @@
     if (link) return Number(link.dataset.station);
     return scene?.pick?.(event.clientX, event.clientY) ?? -1;
   }
+  function resetGesture() {
+    modelPress = null;
+    pressedPointer = null;
+    surface.classList.remove('is-dragging');
+  }
+  byId('turn-island-left').addEventListener('click', () => scene?.turnBy(Math.PI / 8));
+  byId('turn-island-right').addEventListener('click', () => scene?.turnBy(-Math.PI / 8));
   surface.addEventListener('pointermove', event => {
     if (event.pointerType !== 'touch' && pressedPointer === null) setHovered(stationAt(event));
+  });
+  window.addEventListener('pointermove', event => {
+    if (event.pointerId !== pressedPointer || !modelPress) return;
+    const press = modelPress;
+    const dx = event.clientX - press.x, dy = event.clientY - press.y;
+    if (!press.axis && Math.max(Math.abs(dx),Math.abs(dy)) > 9) {
+      press.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      suppressDragClick = true;
+      if (press.axis === 'x') {
+        setHovered(-1);
+        surface.classList.add('is-dragging');
+        surface.setPointerCapture(event.pointerId);
+      }
+    }
+    if (press.axis === 'x') {
+      const delta = event.clientX - press.previousX;
+      scene?.turnBy(-delta * Math.PI / Math.max(260,surface.clientWidth * .76));
+      press.previousX = event.clientX;
+    }
   });
   surface.addEventListener('pointerleave', () => setHovered(-1));
   dock.addEventListener('pointerover', event => {
@@ -324,19 +352,27 @@
   });
   dock.addEventListener('pointerleave', () => setHovered(-1));
   surface.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    const index = stationAt(event);
-    if (index < 0) return;
+    if (!event.isPrimary || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || !scene || passage || flight) return;
+    suppressDragClick = false;
     pressedPointer = event.pointerId;
-    modelPress = event.target.closest('.unit-building') ? null : {index,x:event.clientX,y:event.clientY};
+    modelPress = {index:stationAt(event),anchor:event.target.closest('.unit-building'),
+      x:event.clientX,y:event.clientY,previousX:event.clientX,axis:null};
     syncRotation();
   });
+  surface.addEventListener('dragstart', event => event.preventDefault());
+  surface.addEventListener('click', event => {
+    if (!suppressDragClick || !event.detail) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressDragClick = false;
+  },true);
   function releasePointer(event) {
     if (pressedPointer !== event.pointerId) return;
     const press = modelPress;
-    modelPress = null;
-    pressedPointer = null;
-    if (press && event.type === 'pointerup' && surface.contains(event.target) &&
+    resetGesture();
+    if (press && !press.anchor && !press.axis && press.index >= 0 &&
+        event.type === 'pointerup' && surface.contains(event.target) &&
         Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12 &&
         stationAt(event) === press.index) {
       const entry = buildings.children[press.index];
@@ -346,12 +382,12 @@
   }
   window.addEventListener('pointerup', releasePointer);
   window.addEventListener('pointercancel', releasePointer);
+  window.addEventListener('blur', () => { resetGesture(); syncRotation(); });
   buildings.addEventListener('focusin', syncRotation);
   buildings.addEventListener('focusout', () => queueMicrotask(syncRotation));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      pressedPointer = null;
-      modelPress = null;
+      resetGesture();
       if (flight) finishFlight(flight);
       if (passage && !passage.leaving) resetEntry(false);
     }

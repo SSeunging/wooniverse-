@@ -191,6 +191,7 @@
       gl.clearColor(0,0,0,0);
       let imageReady=false;
       return {fast:true,dispose,setRoom(img){
+        if(!img){imageReady=false;return;}
         gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,roomTexture);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
         imageReady=true;
@@ -330,7 +331,7 @@
     }
     const rendered=overlayCanvas||canvas;
     canvas.dataset.renderer=renderer?.fast?'webgl':'canvas';
-    let frame=0,last=0,yaw=-.18,dirty=true,dead=false,passage=null,roomImage=null;
+    let frame=0,last=0,yaw=-.18,dirty=true,turned=false,dead=false,passage=null,roomImage=null;
     let paused=options.paused??matchMedia('(prefers-reduced-motion: reduce)').matches;
     let view={w:1,h:1,scale:1,cx:0,cy:0,orbitCy:0,orbitScale:1,orbitTilt:.5,
       right:[1,0,0],up:[0,1,0],eye:[0,0,1],aim:[0,0,0],invDistance:0,depthMap:[1/16,0],
@@ -414,8 +415,9 @@
       if(dead||document.hidden)return;
       if(passage?.done)return;
       const gap=renderer?.fast?32:passage?42:65;
-      if(dirty||((passage||!paused)&&now-last>=gap)){
+      if(dirty||turned||((passage||!paused)&&now-last>=gap)){
         if(dirty&&!measure())return;
+        turned=false;
         if(passage){
           const current=passage,p=clamp((now-current.started)/2500,0,1);
           draw(p);last=now;dirty=false;
@@ -434,7 +436,12 @@
     function setPaused(value){
       if(paused===Boolean(value))return;
       paused=Boolean(value);if(passage)return;
-      stop();if(!paused||dirty)schedule();
+      stop();if(!paused||dirty||turned)schedule();
+    }
+    function turnBy(radians){
+      if(dead||passage||!renderer)return;
+      yaw=(yaw+radians)%turn;
+      turned=true;schedule();
     }
     function visibility(){
       stop();
@@ -448,12 +455,17 @@
       if(!passage||dead)return;
       passage=null;stop();refresh();
     }
-    function enter(index,{onFinish,onThreshold}={}){
+    function enter(index,{onFinish,onThreshold,roomImageUrl}={}){
       if(dead||passage||!sites[index]||!renderer)return null;
-      if(!roomImage){
-        roomImage=new Image();
-        roomImage.onload=()=>{if(!dead)renderer.setRoom(roomImage);};
-        roomImage.src='./interior-'+slug+'.webp';
+      const source=roomImageUrl || new URL('./interior-'+slug+'.webp',document.baseURI).href;
+      if(!roomImage || roomImage.src!==source){
+        if(roomImage)roomImage.onload=null;
+        renderer.setRoom(null);
+        const next=new Image();
+        roomImage=next;
+        next.onload=()=>{if(!dead&&roomImage===next)renderer.setRoom(next);};
+        next.onerror=()=>{if(roomImage===next)roomImage=null;};
+        next.src=source;
       }
       stop();
       const current={index,started:performance.now(),crossed:false,done:false,onThreshold,finish(){
@@ -484,7 +496,7 @@
     document.addEventListener('visibilitychange',visibility);
     if(measure()){draw();dirty=false;}
     if(!paused&&renderer)schedule();
-    return {setPaused,pick,enter,resetView,destroy(){
+    return {setPaused,turnBy,pick,enter,resetView,destroy(){
       dead=true;stop();observer.disconnect();renderer?.dispose();sky.remove();overlayCanvas?.remove();
       if(roomImage)roomImage.onload=null;
       document.removeEventListener('visibilitychange',visibility);
