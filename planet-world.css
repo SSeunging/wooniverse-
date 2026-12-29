@@ -23,6 +23,18 @@
 }
 .planet-bar, .planet-identity, .universe-back { display: flex; align-items: center }
 .planet-bar { justify-content: space-between; gap: 1em }
+.planet-tools { display:flex; align-items:center; justify-content:flex-end; gap:clamp(.65rem,2vw,1.6rem) }
+#surface-motion {
+  display:inline-flex; align-items:center; gap:.5rem; min-height:44px;
+  padding:.35rem .85rem; color:#f2f7fc; border:1px solid var(--rim);
+  border-radius:100px; background:#ffffff0b; font-size:.83rem; font-weight:650; white-space:nowrap;
+}
+#surface-motion:hover { background:#ffffff1b; border-color:var(--tone) }
+#surface-motion i {
+  display:inline-block; width:8px; height:10px; color:var(--tone);
+  background:linear-gradient(to right,currentColor 35%,transparent 35% 65%,currentColor 65%);
+}
+#surface-motion[data-paused="true"] i { background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%) }
 .universe-back {
   gap: .55rem; min-height: 44px;
   color: #e6eaf0; font-size: .91rem; font-weight: 650;
@@ -121,7 +133,7 @@
 }
 @media(max-width:420px) {
   .unit-modes a { flex-direction: column; gap: .25rem; min-height: 62px }
-  .planet-brand { font-size: .68rem }
+  .planet-brand { display:none }
 }
 @media(max-height:540px) and (min-aspect-ratio:1.4/1) {
   #planet-world { height: max(100svh,400px) }

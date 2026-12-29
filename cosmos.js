@@ -8,8 +8,8 @@
    motion.setAttribute('aria-pressed',String(paused));
    motion.textContent=paused?'움직임 재생':'움직임 멈춤';
  }
- motion.onclick=()=>{paused=!paused;sync()};
- reduced.onchange=()=>{paused=reduced.matches;sync()};sync();
+ window.addEventListener('planetmotionchange',event=>{paused=event.detail.paused;sync()});
+ sync();
  document.getElementById('turn').onclick=()=>{target+=2*Math.PI/planets.length};
  main.onpointermove=e=>{
    if(paused||e.pointerType!=='mouse')return;

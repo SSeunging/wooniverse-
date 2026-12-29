@@ -18,19 +18,25 @@
     return () => ((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   }
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-  const project=([x,y,z])=>[.87*x-.77*z,.40*x+.46*z-y];
-  const depth=([x,y,z])=>x*.66+y*.75+z*.76;
+  function camera(yaw) {
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    return {
+      project:([x,y,z])=>[(.87*c-.77*s)*x+(-.87*s-.77*c)*z,
+        (.40*c+.46*s)*x+(-.40*s+.46*c)*z-y],
+      depth:([x,y,z])=>(.66*c+.76*s)*x+.75*y+(-.66*s+.76*c)*z
+    };
+  }
   const circle=(x,y,z,rx,rz,n,angle=0)=>Array.from({length:n},(_,i)=>[x+rx*Math.cos(angle+i*tau/n),y,z+rz*Math.sin(angle+i*tau/n)]);
   function polygon(ctx,points,fill) {
     ctx.beginPath(); ctx.moveTo(...points[0]);
     for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
     ctx.closePath();ctx.fillStyle=fill;ctx.fill();
   }
-  function mesh() {
+  function mesh({project,depth}) {
     const parts=[];
     function face(vertices,color,n,detail,bias=0) {
       const length=Math.hypot(...n)||1;
-      if((n[0]*.66+n[1]*.75+n[2]*.76)/length<-.001)return;
+      if(depth(n)/length<-.001)return;
       const light=.79+.31*(-n[0]*.60+n[1]*.75+n[2]*.28)/length+.06*n[1]/length;
       parts.push({d:vertices.reduce((sum,p)=>sum+depth(p),0)/vertices.length+bias,points:vertices.map(project),fill:tint(color,light),detail});
     }
@@ -42,6 +48,8 @@
       face([[a,e,c],[b,e,c],[b,e,d],[a,e,d]],color,[0,1,0]);
       face([[a,y,d],[b,y,d],[b,e,d],[a,e,d]],color,[0,0,1],detail);
       face([[b,y,d],[b,y,c],[b,e,c],[b,e,d]],color,[1,0,0],detail);
+      face([[b,y,c],[a,y,c],[a,e,c],[b,e,c]],color,[0,0,-1],detail);
+      face([[a,y,c],[a,y,d],[a,e,d],[a,e,c]],color,[-1,0,0],detail);
     }
     function round(x,y,z,r,top,h,color,n=14,zscale=1,detail) {
       const lo=circle(x,y,z,r,r*zscale,n),hi=circle(x,y+h,z,top,top*zscale,n);
@@ -207,6 +215,7 @@
     m.box(x,y,z,w,h,l,p.wall,facade('wood',p,Math.max(2,Math.round(w/6))));
     const base=y+h,top=base+roofRise,a=x-w/2-1.6,b=x+w/2+1.6,c=z-l/2-1.5,d=z+l/2+1.5;
     m.face([[a,base,d],[b,base,d],[x,top,d]],p.wall,[0,0,1]);
+    m.face([[b,base,c],[a,base,c],[x,top,c]],p.wall,[0,0,-1]);
     m.face([[a,base,c],[a,base,d],[x,top,d],[x,top,c]],p.land,[-roofRise,w/2,0]);
     m.face([[x,top,c],[x,top,d],[b,base,d],[b,base,c]],p.land,[roofRise,w/2,0],(ctx,q)=>{
       ctx.strokeStyle='#bfcdda';ctx.lineWidth=.55;for(let i=1;i<6;i++){const t=i/6;ctx.beginPath();ctx.moveTo(...mix(q[0],q[1],t));ctx.lineTo(...mix(q[3],q[2],t));ctx.stroke();}
@@ -275,14 +284,14 @@
     });
     m.box(1,6.2,z-1.4,w+1.3,.8,5,p.trim);
   }
-  function island(ctx,slug,index,p) {
+  function island(ctx,slug,index,p,view) {
     const rng=random(70+index*255),n=15,top=[],middle=[],bottom=[];
     for(let i=0;i<n;i++){
       const a=tau*i/n,r=(.90+.16*rng()),x=31*Math.cos(a)*r,z=26*Math.sin(a)*r;
       top.push([x,0,z]);middle.push([x*(.88+rng()*.10),-4.5-rng()*2.5,z*.96]);
       bottom.push([x*.76,-9-rng()*4,z*.76]);
     }
-    const ground=mesh();
+    const ground=mesh(view);
     for(let i=0;i<n;i++){
       const j=(i+1)%n,a=tau*(i+.5)/n,normal=[Math.cos(a),0,Math.sin(a)];
       ground.face([bottom[i],bottom[j],middle[j]],p.rock,normal);
@@ -290,8 +299,8 @@
       ground.face([middle[i],middle[j],top[j],top[i]],p.rock,[normal[0],.30,normal[2]]);
       ground.face([mix(middle[i],top[i],.73),mix(middle[j],top[j],.73),top[j],top[i]],slug==='physics'&&i%3===0?'#ff985a':p.edge,normal);
     }
-    ground.draw(ctx);polygon(ctx,top.map(project),p.land);
-    const accents=mesh();
+    ground.draw(ctx);polygon(ctx,top.map(view.project),p.land);
+    const accents=mesh(view);
     for(let k=0;k<30;k++){
       const a=tau*rng(),r=.65+rng()*.26,x=28*r*Math.cos(a),z=24*r*Math.sin(a),s=.35+rng()*1.45;
       accents.face([[x-s,.14,z],[x,.15,z-.7*s],[x+s,.16,z],[x,.14,z+s]],rng()>.45?p.edge:p.rock,[0,1,0]);
@@ -299,16 +308,7 @@
     accents.draw(ctx);
     const shadow=ctx.createRadialGradient(2,3,0,2,3,24);shadow.addColorStop(0,'#17263d65');shadow.addColorStop(1,'#17263d00');
     ctx.save();ctx.scale(1,.44);ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(2,3,24,0,tau);ctx.fill();ctx.restore();
-    const town=mesh();builders[slug](town,p,index);entrance(town,p,slug);town.draw(ctx);
-  }
-  function sitesFor(w,h,n) {
-    const tall=w/h<1.06,narrow=w<540;
-    if(n===1)return [[.50,.66]];
-    if(n===2)return [[.27,.60],[.73,.62]];
-    if(n===3)return tall||narrow?[[.26,.45],[.74,.46],[.50,.79]]:[[.20,.70],[.50,.51],[.80,.72]];
-    if(n===4)return tall||narrow?[[.26,.42],[.74,.43],[.26,.78],[.74,.79]]:[[.18,.70],[.39,.49],[.63,.73],[.83,.51]];
-    const columns=narrow?2:3,rows=Math.ceil(n/columns);
-    return Array.from({length:n},(_,i)=>[((i%columns)+.5)/columns,.29+.52*(Math.floor(i/columns)+.5)/rows]);
+    const town=mesh(view);builders[slug](town,p,index);entrance(town,p,slug);town.draw(ctx);
   }
   function terrain(ctx,w,h,p,slug) {
     const gradient=ctx.createLinearGradient(0,0,0,h);p.sky.forEach((color,i)=>gradient.addColorStop(i*.50,color));
@@ -335,47 +335,173 @@
       ctx.fillStyle=p.lamp;ctx.beginPath();ctx.arc(x,y,Math.max(.8,.83*scale),0,tau);ctx.fill();
     }
   }
-  function mount(canvas,slug,count,onLayout) {
-    const p=palettes[slug],ctx=canvas.getContext('2d');
-    if(!p)throw new Error('Unknown planet '+slug);
-    let dead=false,frame=0;
-    const backdrop=new Image();
-    function render(){
-      frame=0;if(dead)return;
-      const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
-      if(!w||!h)return;
-      const dpr=Math.min(window.devicePixelRatio||1,1.8);
-      const pts=sitesFor(w,h,count);
-      const small=w/h<1.06||w<540;
-      const scale=Math.min(3.5, w*(small?.0052:count===4?.0031:.00365),h*(small?.0064:.0057));
-      const sizes=pts.map(([,y])=>scale*(.61+.53*y));
-      const bases=pts.map(([x,y],i)=>[w*x,h*y-sizes[i]*13]);
-      onLayout(pts.map(([x,y],i)=>({x,y,width:(57*sizes[i])/w,height:(65*sizes[i])/h})));
-      if(!ctx)return;
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      if(backdrop.complete&&backdrop.naturalWidth){
-        const fit=Math.max(w/backdrop.naturalWidth,h/backdrop.naturalHeight),bw=backdrop.naturalWidth*fit,bh=backdrop.naturalHeight*fit;
-        ctx.drawImage(backdrop,(w-bw)*.5,(h-bh)*.46,bw,bh);
-      }else terrain(ctx,w,h,p,slug);
-      const veil=ctx.createLinearGradient(0,0,0,h);veil.addColorStop(0,'#14254205');veil.addColorStop(.54,'#15263c0d');veil.addColorStop(1,'#1a25402f');
-      ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
-      for(const [i,[x,y]] of bases.entries()){
-        ctx.save();ctx.translate(x+sizes[i]*2,y+sizes[i]*12.5);ctx.scale(sizes[i]*1.15,sizes[i]*.34);
-        const shade=ctx.createRadialGradient(0,0,4,0,0,36);
-        shade.addColorStop(0,'#172532aa');shade.addColorStop(.52,'#17253266');shade.addColorStop(1,'#17253200');
-        ctx.fillStyle=shade;ctx.fillRect(-36,-36,72,72);ctx.restore();
-      }
-      const sequence=count===4&&small?[0,1,3,2]:pts.map((_,i)=>i);
-      for(let i=1;i<sequence.length;i++)pathBetween(ctx,bases[sequence[i-1]],bases[sequence[i]],scale,p);
-      const order=bases.map((xy,i)=>({xy,i})).sort((a,b)=>a.xy[1]-b.xy[1]);
-      for(const {xy,i} of order){
-        ctx.save();ctx.translate(...xy);ctx.scale(sizes[i],sizes[i]);island(ctx,slug,i,p);ctx.restore();
+  const revolution=154000, viewCount=72;
+  // A station has a small, bounded cache of adjacent camera views. Its masonry,
+  // glass and windows are painted once per view, not on every animation frame.
+  function stationSprite(slug,index,p,view,density) {
+    const sprite=document.createElement('canvas');
+    sprite.width=Math.ceil(92*density);sprite.height=Math.ceil(90*density);
+    const ink=sprite.getContext('2d');
+    ink.setTransform(density,0,0,density,46*density,57*density);
+    ink.save();ink.translate(2,12.5);ink.scale(1.15,.34);
+    const shade=ink.createRadialGradient(0,0,4,0,0,36);
+    shade.addColorStop(0,'#172532aa');shade.addColorStop(.52,'#17253266');shade.addColorStop(1,'#17253200');
+    ink.fillStyle=shade;ink.fillRect(-36,-36,72,72);ink.restore();
+    island(ink,slug,index,p,view);
+    return sprite;
+  }
+  function drawHorizon(ctx,picture,w,h,yaw) {
+    const iw=picture.naturalWidth||picture.width,ih=picture.naturalHeight||picture.height;
+    const fit=Math.max(w/iw,h/ih),bw=iw*fit,bh=ih*fit,top=(h-bh)*.46;
+    const origin=(w-bw)*.5 + yaw/tau * 2*bw;
+    const first=Math.floor(-origin/bw),last=Math.floor((w-origin)/bw);
+    // Adjacent panels share the exact same edge pixels, including at 360°.
+    for(let tile=first;tile<=last;tile++){
+      const x=origin+tile*bw;
+      if(tile%2===0)ctx.drawImage(picture,x,top,bw+.5,bh);
+      else {
+        ctx.save();ctx.translate(x+bw,top);ctx.scale(-1,1);
+        ctx.drawImage(picture,0,0,bw+.5,bh);ctx.restore();
       }
     }
-    const resize=()=>{if(!frame&&!dead)frame=requestAnimationFrame(render);};
-    backdrop.onload=resize;backdrop.src=new URL('surface-'+slug+'.webp',document.baseURI).href;
-    const observer=new ResizeObserver(resize);observer.observe(canvas);render();
-    return {destroy(){dead=true;observer.disconnect();backdrop.onload=null;if(frame)cancelAnimationFrame(frame);}};
+  }
+  function mount(canvas,slug,count,onLayout,options={}) {
+    const p=palettes[slug],ctx=canvas.getContext('2d');
+    if(!p)throw new Error('Unknown planet '+slug);
+    const backdrop=new Image(),fallback=document.createElement('canvas');
+    fallback.width=768;fallback.height=400;
+    const fallbackContext=ctx&&fallback.getContext('2d');
+    if(fallbackContext)terrain(fallbackContext,fallback.width,fallback.height,p,slug);
+    let w=0,h=0,dpr=1,density=1,scale=1,slender=false,veil;
+    let dead=false,frame=0,lastPaint=0,yaw=0,dirty=true;
+    let paused=options.paused ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snapshots=new Map();
+    const idle=window.requestIdleCallback?.bind(window);
+    let preparation=0;
+
+    function cancelPreparation(){
+      if(!preparation)return;
+      if(idle)window.cancelIdleCallback(preparation);else clearTimeout(preparation);
+      preparation=0;
+    }
+    function nextView(slot){
+      return (slot+1)%viewCount;
+    }
+    function viewsAt(slot){
+      if(!snapshots.has(slot))snapshots.set(slot,[]);
+      return snapshots.get(slot);
+    }
+    function prepare(slot){
+      if(!ctx||paused||document.hidden||dead||preparation||viewsAt(slot).length===count)return;
+      function work(){
+        preparation=0;
+        if(paused||document.hidden||dead||!snapshots.has(slot))return;
+        const sprites=viewsAt(slot);
+        if(sprites.length<count){
+          sprites.push(stationSprite(slug,sprites.length,p,camera(slot*tau/viewCount),density));
+        }
+        prepare(slot);
+      }
+      preparation=idle?idle(work,{timeout:400}):setTimeout(work,24);
+    }
+    function measure(){
+      const width=canvas.clientWidth,height=canvas.clientHeight;
+      if(!width||!height)return false;
+      const ratio=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(2300000/(width*height)));
+      if(width===w&&height===h&&ratio===dpr)return true;
+      w=width;h=height;dpr=ratio;slender=w/h<1.06||w<540;
+      scale=Math.min(3.45,w*(slender?.0050:count===4?.00295:.00355),h*(count===4?.0039:.0048));
+      density=Math.min(4.5,Math.max(1.25,scale*dpr*1.09));
+      cancelPreparation();snapshots.clear();
+      if(ctx){
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+        ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+        veil=ctx.createLinearGradient(0,0,0,h);
+        veil.addColorStop(0,'#14254205');veil.addColorStop(.54,'#15263c0d');veil.addColorStop(1,'#1a25402f');
+      }
+      return true;
+    }
+    function draw(){
+      const slotPosition=yaw/tau*viewCount;
+      const slot=Math.floor(slotPosition)%viewCount,following=nextView(slot);
+      const fraction=slotPosition-Math.floor(slotPosition);
+      // Project a fixed ring of sites viewed by one camera. The same yaw also
+      // rotates each building about its own world axes and samples the horizon.
+      const start=slender?(count===4?1.25:7/6)*Math.PI:(count===4?.79:5/6)*Math.PI;
+      const radiusX=slender?.30:.32,radiusY=count===4?.275:.245;
+      const labelRoom=count===4?(slender?84:68):52;
+      const centerY=Math.min(.55,1-labelRoom/h-radiusY);
+      const points=Array.from({length:count},(_,i)=>{
+        const theta=start+yaw+tau*i/count,depth=Math.sin(theta);
+        const x=count===1?.5:.5+radiusX*Math.cos(theta);
+        const y=count===1?.63:centerY+radiusY*depth;
+        const size=scale*(.90+.13*depth);
+        return {x,y,size,base:[w*x,h*y-size*13],width:57*size/w,height:58*size/h};
+      });
+      const order=points.map((point,i)=>({point,i})).sort((a,b)=>a.point.y-b.point.y);
+      order.forEach(({point},i)=>{point.zIndex=i+1;});
+      onLayout(points);
+      if(!ctx)return;
+      const picture=backdrop.complete&&backdrop.naturalWidth?backdrop:fallback;
+      drawHorizon(ctx,picture,w,h,yaw);
+      ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+      for(let i=1;i<count;i++)pathBetween(ctx,points[i-1].base,points[i].base,scale,p);
+      if(count>2)pathBetween(ctx,points[count-1].base,points[0].base,scale,p);
+      const current=viewsAt(slot),next=viewsAt(following);
+      for(const key of snapshots.keys())if(key!==slot&&key!==following)snapshots.delete(key);
+      for(const {point,i} of order){
+        if(!current[i])current[i]=stationSprite(slug,i,p,camera(slot*tau/viewCount),density);
+        const left=point.base[0]-46*point.size,top=point.base[1]-57*point.size;
+        const width=92*point.size,height=90*point.size;
+        ctx.drawImage(current[i],left,top,width,height);
+        if(next[i]&&fraction>.015){
+          ctx.globalAlpha=fraction;ctx.drawImage(next[i],left,top,width,height);ctx.globalAlpha=1;
+        }
+      }
+      prepare(following);
+    }
+    function requestFrame(){
+      if(!dead&&!frame&&!document.hidden)frame=requestAnimationFrame(tick);
+    }
+    function tick(stamp){
+      frame=0;
+      if(dead||document.hidden)return;
+      if(dirty||(!paused&&stamp-lastPaint>=32)){
+        if(dirty&&!measure())return;
+        if(!paused&&lastPaint)yaw=(yaw+tau*Math.min(100,stamp-lastPaint)/revolution)%tau;
+        draw();dirty=false;lastPaint=stamp;
+      }
+      if(!paused&&ctx)requestFrame();
+    }
+    function refresh(){
+      dirty=true;
+      requestFrame();
+    }
+    function visibility(){
+      if(frame)cancelAnimationFrame(frame);
+      frame=0;lastPaint=0;cancelPreparation();
+      if(!document.hidden)refresh();
+    }
+    function setPaused(value){
+      if(paused===Boolean(value))return;
+      paused=Boolean(value);lastPaint=0;
+      if(paused){
+        cancelPreparation();
+        if(frame)cancelAnimationFrame(frame);
+        frame=0;
+        if(dirty)requestFrame();
+      }else requestFrame();
+    }
+    backdrop.onload=refresh;backdrop.src=new URL('surface-'+slug+'.webp',document.baseURI).href;
+    const observer=new ResizeObserver(refresh);observer.observe(canvas);
+    document.addEventListener('visibilitychange',visibility);
+    // Lay out hit regions immediately, including while an arrival overlay is up.
+    if(measure()){draw();dirty=false;}
+    if(!paused&&ctx)requestFrame();
+    return {setPaused,destroy(){
+      dead=true;observer.disconnect();document.removeEventListener('visibilitychange',visibility);
+      backdrop.onload=null;cancelPreparation();snapshots.clear();if(frame)cancelAnimationFrame(frame);
+    }};
   }
   window.PlanetScene={mount};
 })();

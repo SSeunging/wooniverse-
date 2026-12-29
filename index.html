@@ -8,14 +8,16 @@
 <title>WOONIVERSE · 물리우주</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffce87' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./cosmos.css?v=worlds-1">
-<link rel="stylesheet" href="./planet-world.css?v=1">
+<link rel="stylesheet" href="./planet-world.css?v=2">
+<link rel="stylesheet" href="./planet-arrival.css?v=1">
 <link rel="stylesheet" href="./planet-practice.css?v=1">
 <script defer src="./portal.js?v=courses-2"></script>
 <script defer src="./planet-courses.js?v=1"></script>
-<script defer src="./planet-scene.js?v=1"></script>
+<script defer src="./planet-scene.js?v=2"></script>
+<script defer src="./planet-arrival.js?v=1"></script>
 <script defer src="./planet-practice.js?v=1"></script>
-<script defer src="./planet-world.js?v=1"></script>
-<script defer src="./cosmos.js?v=worlds-1"></script>
+<script defer src="./planet-world.js?v=2"></script>
+<script defer src="./cosmos.js?v=worlds-2"></script>
 <script defer src="./calendar.js?v=1"></script>
 </head>
 <body>
@@ -62,7 +64,12 @@
   <div class="planet-head">
     <div class="planet-bar">
       <a href="#home" class="universe-back"><span aria-hidden="true">←</span> 과목 지도</a>
-      <span class="planet-brand" lang="en">WOONIVERSE</span>
+      <div class="planet-tools">
+        <span class="planet-brand" lang="en">WOONIVERSE</span>
+        <button id="surface-motion" type="button" aria-controls="planet-surface">
+          <i aria-hidden="true"></i><span>회전 멈춤</span>
+        </button>
+      </div>
     </div>
     <div class="planet-identity">
       <img id="planet-symbol" width="72" height="72" alt="">
