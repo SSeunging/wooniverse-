@@ -17,7 +17,7 @@
   };
 
   // The panels, their inlay and the handles pivot as one piece on each jamb.
-  function doorway(door,colors,id) {
+  function doorway(door,colors,id,slug) {
     const {x,z,width:w,height:h,bottom:y}=door,faces=[];
     const [wood,panels,metal,glass]=colors;
     function rect(left,bottom,right,top,depth,color,leaf,extra={}) {
@@ -27,30 +27,115 @@
     for(const side of [-1,1]) {
       const edge=x+side*w*.5,mid=x+side*w*.25,left=mid-w*.245,right=mid+w*.245;
       const leaf={x:edge,z,group:-side*(id+1)};
-      rect(left,y,right,y+h,z,wood,leaf);
+      const timber=slug==='mechanics'||slug==='experiments';
+      rect(left,y,right,y+h,z,wood,leaf,{pattern:timber?2:0});
       rect(left,y,right,y+h,z-.018,wood,leaf);
       for(const xx of [left,right]) {
         faces.push({points:[[xx,y,z-.018],[xx,y,z],[xx,y+h,z],[xx,y+h,z-.018]],color:panels,leaf});
       }
-      for(const [low,high] of [[.09,.39],[.45,.92]]) {
-        rect(left+w*.032,y+h*low,right-w*.032,y+h*high,z+.003,metal,leaf);
-        rect(left+w*.046,y+h*low+.012,right-w*.046,y+h*high-.012,z+.005,panels,leaf);
+      // Local U runs from the hinged edge to the centre seam on either leaf.
+      // Keep all inlays on their own moving panel, including the split solar disc.
+      function inlay(coords,depth,color,finish=0,pattern=0) {
+        const points=coords.map(([u,v])=>[edge-side*w*(.006+.487*u),y+h*v,z+depth]);
+        const winding=points.reduce((sum,a,i)=>{
+          const b=points[(i+1)%points.length];
+          return sum+a[0]*b[1]-a[1]*b[0];
+        },0);
+        faces.push({points:winding<0?points.reverse():points,color,leaf,finish,pattern});
       }
-      const line=y+h*.72,spread=w*.10;
-      faces.push({points:[[mid-spread,line,z+.008],[mid,line-h*.13,z+.008],
-        [mid+spread,line,z+.008],[mid,line+h*.13,z+.008]],color:glass,leaf,emissive:true});
-      const handle=x+side*w*.066;
-      rect(handle-w*.017,y+h*.36,handle+w*.017,y+h*.54,z+.018,metal,leaf);
-      rect(left,y+h*.031,right,y+h*.068,z+.009,metal,leaf);
+      function bar(u,v,uu,vv,depth,color,finish=0,pattern=0) {
+        inlay([[u,v],[uu,v],[uu,vv],[u,vv]],depth,color,finish,pattern);
+      }
+      function circle(u,v,r,depth,color,finish) {
+        const vertical=r*w*.487/h;
+        const points=Array.from({length:12},(_,i)=>{
+          const angle=i*turn/12;
+          return [u+r*Math.cos(angle),v+vertical*Math.sin(angle)];
+        });
+        inlay(points,depth,color,finish);
+      }
+      function diamond(u,v,ru,rv,depth,color,finish) {
+        inlay([[u-ru,v],[u,v-rv],[u+ru,v],[u,v+rv]],depth,color,finish);
+      }
+      if(slug==='mechanics') {
+        for(let i=0;i<4;i++)bar(.02+i*.245,.065,.245+i*.245,.965,.003,
+          ['#976345','#ae7752','#805339','#a56c49'][i],0,2);
+        for(const v of [.22,.82]) {
+          inlay([[.025,v-.035],[.50,v-.022],[.68,v],[.50,v+.022],[.025,v+.035]],.008,'#433c3a',2);
+          for(const u of [.13,.40])circle(u,v,.025,.010,metal,2);
+        }
+        diamond(.53,.64,.265,.105,.006,'#513b35',0);
+        diamond(.53,.64,.190,.076,.010,'#ffcd83',1);
+      } else if(slug==='physics') {
+        bar(.04,.06,.97,.95,.003,'#a9743e',2,4);
+        for(const v of [.13,.25,.82]) {
+          bar(.04,v,.97,v+.05,.006,'#297e84',0);
+          bar(.04,v+.05,.97,v+.062,.008,metal,2);
+        }
+        for(const [radius,color,depth] of [[.67,'#3c8889',.008],[.54,metal,.010],[.36,'#de8650',.012]]) {
+          const arc=Array.from({length:11},(_,i)=>{
+            const a=Math.PI*.5+Math.PI*i/10;
+            return [.985+radius*Math.cos(a),.59+radius*w*.487/h*Math.sin(a)];
+          });
+          inlay(arc,depth,color,2);
+        }
+      } else if(slug==='integrated-2') {
+        bar(.07,.09,.93,.93,.003,metal,2);
+        bar(.11,.115,.89,.90,.005,'#667777');
+        circle(.49,.66,.375,.008,'#f0c686',2);
+        circle(.49,.66,.292,.010,'#276e7d',1);
+        circle(.49,.66,.225,.012,'#80ddcf',1);
+        for(let i=0;i<6;i++){
+          const a=i*turn/6;
+          circle(.49+.336*Math.cos(a),.66+.336*w*.487/h*Math.sin(a),.024,.015,'#946d4f',2);
+        }
+        for(const v of [.185,.24,.295])bar(.22,v,.76,v+.018,.009,'#e0b187',2);
+      } else if(slug==='em-quantum') {
+        const pane=(low,shoulder,peak,half,depth,color,finish)=>
+          inlay([[.50-half,low],[.50+half,low],[.50+half,shoulder],[.50,peak],[.50-half,shoulder]],depth,color,finish);
+        pane(.27,.74,.95,.40,.004,metal,2);
+        pane(.31,.72,.90,.33,.007,'#53799e',1);
+        diamond(.50,.61,.32,.25,.009,'#b4a0e8',1);
+        diamond(.50,.62,.20,.19,.012,'#78dacd',1);
+        diamond(.50,.62,.07,.09,.014,'#dbf7e8',1);
+        inlay([[.12,.12],[.50,.23],[.88,.12],[.50,.175]],.007,metal,2);
+      } else if(slug==='experiments') {
+        const arch=[[.12,.30],[.88,.30],[.88,.74],[.80,.83],[.62,.89],[.38,.89],[.20,.83],[.12,.74]];
+        inlay(arch,.005,'#80bdb0',1);
+        bar(.475,.30,.525,.89,.009,metal,2);
+        for(const v of [.46,.64])bar(.12,v,.88,v+.023,.009,'#467568',2);
+        for(const sign of [-1,1])inlay([[.50,.68],[.50+sign*.24,.80],[.50+sign*.27,.80],[.50,.71]],.011,'#467568',2);
+        bar(.12,.12,.88,.24,.007,panels,0,2);
+        diamond(.50,.18,.22,.039,.010,'#bbcd8b',0);
+      } else {
+        bar(.075,.09,.925,.93,.003,metal,2);
+        bar(.12,.116,.88,.901,.005,'#344a66');
+        circle(.5,.65,.382,.007,metal,2);
+        circle(.5,.65,.316,.010,'#346281',1);
+        for(let i=0;i<4;i++){
+          const a=i*turn/4, axis=[Math.cos(a),Math.sin(a)], ratio=w*.487/h;
+          const tip=[.5+axis[0]*.29,.65+axis[1]*.29*ratio];
+          inlay([[.5-axis[1]*.062,.65+axis[0]*.062*ratio],tip,[.5+axis[1]*.062,.65-axis[0]*.062*ratio]],
+            .012,i%2?'#bbdfdb':'#ffe193',2);
+        }
+        for(const v of [.22,.31])bar(.23,v,.77,v+.016,.008,metal,2);
+      }
+      bar(.025,.035,.97,.060,.009,metal,2);
+      bar(.814,.355,.891,.475,.013,metal,2);
+      circle(.85,.415,.058,.018,timber?'#674837':'#f4cb89',2);
     }
     return faces;
   }
 
   function assemble(slug,count) {
     const site=window.IslandTerrain.make(slug,count),triangles=[];
-    function addMesh(faces,id,offset=[0,0,0]) {
+    function addMesh(faces,id,offset=[0,0,0],yaw=0) {
+      const cs=Math.cos(yaw),sn=Math.sin(yaw);
+      const place=([x,y,z])=>[cs*x+sn*z+offset[0],y+offset[1],cs*z-sn*x+offset[2]];
       for(const face of faces){
-        const points=face.points.map(p=>p.map((v,j)=>v+offset[j]));
+        const points=face.points.map(place);
+        const pin=face.leaf&&place([face.leaf.x,0,face.leaf.z]);
+        const leaf=pin&&{x:pin[0],z:pin[2],group:face.leaf.group};
         const base=parseInt(face.color.slice(1),16);
         const rgb=[base>>16,(base>>8)&255,base&255];
         for(let i=1;i<points.length-1;i++){
@@ -60,8 +145,10 @@
           const lambert=dot(n,light)/length,up=n[1]/length;
           const direct=face.emissive?1:.65+.41*Math.max(0,lambert)+.065*Math.max(0,up);
           const color=rgb.map(channel=>Math.min(255,Math.round(channel*direct)));
-          const leaf=face.leaf&&{x:face.leaf.x+offset[0],z:face.leaf.z+offset[2],group:face.leaf.group};
-          triangles.push({a,b,c,id,color,leaf,room:face.room,lit:!!face.emissive,css:'rgb('+color.join(',')+')'});
+          const finish=face.finish||0,pattern=face.pattern||0;
+          triangles.push({a,b,c,id,color,leaf,room:face.room,lit:!!face.emissive,finish,
+            layer:leaf?(face.points[0][2]+face.points[i][2]+face.points[i+1][2])/3-face.leaf.z:0,
+            normal:finish||pattern?n.map(v=>v/length):null,pattern,css:'rgb('+color.join(',')+')'});
         }
       }
     }
@@ -70,10 +157,13 @@
       const model=window.PlanetBuildings.make(slug,i);
       plot.height=model.height;plot.radius=model.radius;
       const offset=[plot.x,.083,plot.z];
-      addMesh(model.faces,i,offset);
+      // Turn the fronts toward the square, leaving a clear view of the side wings.
+      plot.yaw=[.36,.22,-.40,-.25][i];
+      addMesh(model.faces,i,offset,plot.yaw);
       const d=model.door || {x:0,z:.99,bottom:.16,width:.66,height:.75};
-      addMesh(doorway(d,thresholds[slug],i),i,offset);
-      plot.door={...d,x:d.x+plot.x,bottom:d.bottom+offset[1],z:d.z+plot.z};
+      addMesh(doorway(d,thresholds[slug],i,slug),i,offset,plot.yaw);
+      const cs=Math.cos(plot.yaw),sn=Math.sin(plot.yaw);
+      plot.door={...d,x:plot.x+cs*d.x+sn*d.z,bottom:d.bottom+offset[1],z:plot.z+cs*d.z-sn*d.x};
     });
     return {triangles,sites:site.sites,theme:site.theme};
   }
@@ -106,11 +196,22 @@
     return texture;
   }
 
-  function hardware(canvas,triangles) {
+  let craftImage;
+  function hardware(canvas,triangles,repaint) {
     const gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:true});
     if(!gl)return null;
     const program=gl.createProgram(),buffer=gl.createBuffer(),map=gl.createTexture(),roomTexture=gl.createTexture();
-    function dispose(){gl.deleteTexture(roomTexture);gl.deleteTexture(map);gl.deleteBuffer(buffer);gl.deleteProgram(program);}
+    const craftTexture=gl.createTexture();
+    function dispose(){
+      craftImage?.removeEventListener('load',uploadCraft);
+      gl.deleteTexture(craftTexture);gl.deleteTexture(roomTexture);gl.deleteTexture(map);gl.deleteBuffer(buffer);gl.deleteProgram(program);
+    }
+    function uploadCraft(event){
+      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,craftTexture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,craftImage);
+      gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      if(event)repaint();
+    }
     try {
       function shader(type,text) {
         const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
@@ -118,11 +219,11 @@
         gl.attachShader(program,s);gl.deleteShader(s);
       }
       shader(gl.VERTEX_SHADER,`
-        attribute vec3 pos,col,hinge; attribute float glow,portal;
+        attribute vec3 pos,col,hinge,normal; attribute float surface,portal,pattern;
         uniform vec3 right,up,eye,aim; uniform vec2 zoom,center,depthMap;
         uniform float invDistance,selected,angle;
         varying mediump vec3 paint; varying highp vec3 solar;
-        varying mediump float emissive,room;
+        varying mediump float emissive,room; varying mediump vec3 craft;
         void main(){
           vec3 world=pos;
           if(hinge.z!=0. && abs(hinge.z)==selected){
@@ -134,17 +235,36 @@
           float d=dot(delta,eye),w=1.-d*invDistance;
           gl_Position=vec4(center*w+uv*zoom,depthMap.y-depthMap.x*d,w);
           room=portal==selected && selected>0. ? 1. : 0.;
-          paint=col;emissive=glow;
+          paint=col;emissive=surface<0. ? 1. : 0.;
+          craft=vec3(0.,0.,pattern);
+          if(pattern>.5){
+            vec3 tangent=abs(normal.y)>.995 ? vec3(1.,0.,0.) : normalize(vec3(normal.z,0.,-normal.x));
+            craft.xy=vec2(dot(pos,tangent),-dot(pos,cross(normal,tangent)))/1.36;
+          }
+          // Only glazed and polished faces catch the sky and the warm key light.
+          if(surface>.5){
+            vec3 incident=normalize(eye-invDistance*delta);
+            vec3 n=normal*sign(dot(normal,incident)+.0001);
+            float rim=pow(1.-clamp(dot(n,incident),0.,1.),3.);
+            vec3 reflected=reflect(-incident,n);
+            float shine=pow(max(dot(reflected,normalize(vec3(-.46,.84,.29))),0.),20.);
+            if(surface<1.5){
+              float sky=smoothstep(-.18,.80,reflected.y);
+              paint=mix(col,vec3(.77,.90,1.),.055+.14*sky+.13*rim)+.24*shine;
+            }else{
+              paint=col*(.96+.10*rim)+vec3(1.,.84,.55)*(.045*rim+.43*shine);
+            }
+          }
           solar=vec3(.5+(pos.x+pos.y*${lightX.toFixed(6)})/${shadowSpan}.,
                      .5+(pos.z+pos.y*(${lightZ.toFixed(6)}))/${shadowSpan}.,pos.y+.085);
         }`);
       shader(gl.FRAGMENT_SHADER,`
         precision highp float;
-        uniform sampler2D heights,interior;
+        uniform sampler2D heights,interior,painterly;
         uniform vec2 pixels,cover;
         uniform float hasRoom;
         varying mediump vec3 paint; varying highp vec3 solar;
-        varying mediump float emissive,room;
+        varying mediump float emissive,room; varying mediump vec3 craft;
         float shade(vec2 uv){
           vec2 t=texture2D(heights,uv).rg;
           float terrain=(t.x*65280.+t.y*255.)*16./65535.-8.;
@@ -159,22 +279,31 @@
           }
           vec2 d=vec2(.57/${shadowSize}.,0.);
           float s=.25*(shade(solar.xy+d)+shade(solar.xy-d)+shade(solar.xy+d.yx)+shade(solar.xy-d.yx));
-          gl_FragColor=vec4(paint*mix(vec3(1.),vec3(.68,.73,.80),s*(1.-emissive)),1.);
+          float relief=1.;
+          if(craft.z>.5){
+            vec4 tile=texture2D(painterly,craft.xy);
+            float tone=craft.z<1.5?tile.r:craft.z<2.5?tile.g:craft.z<3.5?tile.b:tile.a;
+            relief=.61+.78*tone;
+          }
+          gl_FragColor=vec4(paint*relief*mix(vec3(1.),vec3(.68,.73,.80),s*(1.-emissive)),1.);
         }`);
       gl.linkProgram(program);
       if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
       gl.useProgram(program);
-      const stride=11, values=new Float32Array(triangles.length*3*stride);
+      const stride=15, values=new Float32Array(triangles.length*3*stride);
       let cursor=0;
       for(const t of triangles)for(const p of [t.a,t.b,t.c]){
         values.set(p,cursor);cursor+=3;
         for(const c of t.color)values[cursor++]=c/255;
-        values[cursor++]=t.lit?1:0;
+        values[cursor++]=t.lit?-1:t.finish;
         values[cursor++]=t.leaf?.x??0;values[cursor++]=t.leaf?.z??0;
         values[cursor++]=t.leaf?.group??0;values[cursor++]=t.room===undefined?0:t.room+1;
+        if(t.normal)values.set(t.normal,cursor);
+        cursor+=3;
+        values[cursor++]=t.pattern;
       }
       gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
-      const attributes=[['pos',3,0],['col',3,12],['glow',1,24],['hinge',3,28],['portal',1,40]].map(([name,size,offset])=>[gl.getAttribLocation(program,name),size,offset]);
+      const attributes=[['pos',3,0],['col',3,12],['surface',1,24],['hinge',3,28],['portal',1,40],['normal',3,44],['pattern',1,56]].map(([name,size,offset])=>[gl.getAttribLocation(program,name),size,offset]);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,map);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,shadowSize,shadowSize,0,gl.RGBA,gl.UNSIGNED_BYTE,bakeShadows(triangles));
       for(const p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);
@@ -184,6 +313,16 @@
       const pixels=u('pixels'),cover=u('cover'),hasRoom=u('hasRoom');
       gl.uniform1i(u('heights'),0);
       gl.uniform1i(u('interior'),1);
+      gl.uniform1i(u('painterly'),2);
+      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,craftTexture);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,128]));
+      if(!craftImage){
+        craftImage=new Image();
+        craftImage.src=new URL('facade-craft.png',document.baseURI).href;
+      }
+      if(craftImage.complete&&craftImage.naturalWidth)uploadCraft();
+      else craftImage.addEventListener('load',uploadCraft,{once:true});
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,roomTexture);
       for(const p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);
       for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
@@ -219,6 +358,27 @@
     const delta=view.selected?sub(p,view.aim):p,depth=dot(delta,view.eye);
     const scale=view.scale/(1-depth*view.invDistance);
     return [view.cx+scale*dot(delta,view.right),view.cy-scale*dot(delta,view.up),depth];
+  }
+  // Mouse picking shares the rendered triangles. Partition the fixed village once
+  // so moving across a roof doesn't project every tree and every other building.
+  function pickCells(triangles){
+    const cells=new Map();
+    for(const t of triangles){
+      const key=Math.floor((t.a[0]+t.b[0]+t.c[0])/4.5)+','+Math.floor((t.a[2]+t.b[2]+t.c[2])/4.5);
+      let cell=cells.get(key);
+      if(!cell){
+        cell={min:t.a.slice(),max:t.a.slice(),faces:[]};
+        cells.set(key,cell);
+      }
+      cell.faces.push(t);
+      for(const p of [t.a,t.b,t.c])for(let i=0;i<3;i++){
+        cell.min[i]=Math.min(cell.min[i],p[i]);
+        cell.max[i]=Math.max(cell.max[i],p[i]);
+      }
+    }
+    return Array.from(cells.values(),({min,max,faces})=>({
+      center:min.map((v,i)=>(max[i]+v)/2),radius:min.map((v,i)=>(max[i]-v)/2),faces
+    }));
   }
   function moveLeaf(p,leaf,view) {
     if(!leaf||Math.abs(leaf.group)!==view.selected||!view.swing)return p;
@@ -260,7 +420,7 @@
         if(view.frontal){
           if(face.t.room===view.selected-1)face.depth=90;
           if(leaf&&Math.abs(leaf.group)===view.selected)
-            face.depth=100+(a[2]+b[2]+c[2])/3-leaf.z;
+            face.depth=100+face.t.layer;
         }
       }
       drawn.sort((a,b)=>a.depth-b.depth);
@@ -316,9 +476,10 @@
 
   function mount(canvas,slug,count,onLayout,options={}) {
     const {triangles,sites,theme}=assemble(slug,count);
+    const cells=pickCells(triangles);
     const surface=canvas.parentElement,sky=horizon(canvas,slug,theme);
     let renderer;
-    try{renderer=hardware(canvas,triangles);}catch{}
+    try{renderer=hardware(canvas,triangles,()=>{dirty=true;schedule();});}catch{}
     let overlayCanvas;
     if(!renderer){
       try{renderer=software(canvas,triangles);}catch{}
@@ -345,7 +506,7 @@
       const safeTop=headBox?clamp(headBox.bottom-host.top,0,h*.35):0;
       const safeBottom=dockBox?clamp(host.bottom-dockBox.top,0,h*.36):0;
       const safeH=Math.max(h*.45,h-safeTop-safeBottom);
-      const scale=Math.min(w/(w<650?14.05:14.65),safeH/(w<650?10.8:10.9));
+      const scale=Math.min(w/(w<650?13.35:13.75),safeH/(w<650?10.1:9.4));
       const ratio=Math.min(window.devicePixelRatio||1,renderer?.fast?1.8:1.15,Math.sqrt(2400000/(w*h)));
       const targetW=Math.max(1,Math.round(w*ratio)),targetH=Math.max(1,Math.round(h*ratio));
       if(rendered.width!==targetW||rendered.height!==targetH){rendered.width=targetW;rendered.height=targetH;}
@@ -367,8 +528,8 @@
         };
         // Bank around the roofs first, then descend to the visitor's eye line.
         // Moving the target as well as the camera keeps an off-centre hall in sight.
-        const heading=Math.atan2(Math.sin(yaw),Math.cos(yaw));
-        angle=heading*(1-ease(0,.51));
+        const heading=Math.atan2(Math.sin(yaw-plot.yaw),Math.cos(yaw-plot.yaw));
+        angle=plot.yaw+heading*(1-ease(0,.51));
         tilt=orbitTilt*(1-ease(.21,.63))+.025*ease(.21,.63);
         tilt+=.19*Math.sin(Math.PI*ease(0,.46));
         const focus=ease(0,.56),floor=d.bottom+d.height*.51;
@@ -479,16 +640,22 @@
       if(passage)return -1;
       const rect=canvas.getBoundingClientRect(),px=clientX-rect.left,py=clientY-rect.top;
       if(px<0||px>rect.width||py<0||py>rect.height)return -1;
+      const uPos=(px-view.cx)/view.scale,vPos=(view.cy-py)/view.scale;
+      const absRight=view.right.map(Math.abs),absUp=view.up.map(Math.abs);
       let foremost=-Infinity,index=-1;
-      for(const t of triangles){
-        const a=project(t.a,view),b=project(t.b,view),c=project(t.c,view);
-        if(px<Math.min(a[0],b[0],c[0])||px>Math.max(a[0],b[0],c[0])||py<Math.min(a[1],b[1],c[1])||py>Math.max(a[1],b[1],c[1]))continue;
-        const dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
-        if(Math.abs(det)<.00001)continue;
-        const u=((px-a[0])*ey-(py-a[1])*ex)/det,v=(dx*(py-a[1])-dy*(px-a[0]))/det;
-        if(u<0||v<0||u+v>1)continue;
-        const depth=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v;
-        if(depth>foremost){foremost=depth;index=t.id;}
+      for(const cell of cells){
+        if(Math.abs(uPos-dot(cell.center,view.right))>dot(cell.radius,absRight)||
+           Math.abs(vPos-dot(cell.center,view.up))>dot(cell.radius,absUp))continue;
+        for(const t of cell.faces){
+          const a=project(t.a,view),b=project(t.b,view),c=project(t.c,view);
+          if(px<Math.min(a[0],b[0],c[0])||px>Math.max(a[0],b[0],c[0])||py<Math.min(a[1],b[1],c[1])||py>Math.max(a[1],b[1],c[1]))continue;
+          const dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+          if(Math.abs(det)<.00001)continue;
+          const u=((px-a[0])*ey-(py-a[1])*ex)/det,v=(dx*(py-a[1])-dy*(px-a[0]))/det;
+          if(u<0||v<0||u+v>1)continue;
+          const depth=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v;
+          if(depth>foremost){foremost=depth;index=t.id;}
+        }
       }
       return index;
     }

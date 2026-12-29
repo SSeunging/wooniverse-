@@ -419,10 +419,11 @@
     }
   }
 
-  function doorway(m,p,slug,index) {
+  function doorway(m,p,slug,index,portal) {
     const laboratoryDepth={'integrated-1':.71,'integrated-2':.935,physics:.685,mechanics:.715,'em-quantum':.705,experiments:.755};
-    const z=[.71,.955,laboratoryDepth[slug],slug==='physics'?1.12:.72][index];
-    const width=slug==='physics'&&index===3?.75:.64,bottom=.17,height=.72;
+    const legacyDepth=[.71,.955,laboratoryDepth[slug],slug==='physics'?1.12:.72][index];
+    const {x=0,z=legacyDepth,width=slug==='physics'&&index===3?.75:.64,bottom=.17,height=.72}=portal || {};
+    const start=m.faces.length;
     const half=width/2,top=bottom+height;
     // A short projecting vestibule prevents the open door illuminating solid
     // stone and lets the hinge pins sit proud of every existing front wall.
@@ -459,7 +460,14 @@
     }else{
       m.rod([0,top+.17,front],[0,top+.17,front+.024],.077,p.brass,8);
     }
-    return {x:0,z,bottom,width,height};
+    if(portal){
+      // The cut stone treads end exactly at the sill, below the swinging leaves.
+      for(let i=0;i<3;i++){
+        m.box(0,0,z+.22-i*.10,width+.27-i*.055,bottom*(i+1)/3,.13,i===2?p.edge:p.stone);
+      }
+    }
+    if(x) for (const face of m.faces.slice(start)) face.points=face.points.map(([px,py,pz])=>[px+x,py,pz]);
+    return {x,z,bottom,width,height};
   }
 
   function craft(m,p,slug,index) {
@@ -570,8 +578,26 @@
     const p=palettes[slug];
     const design=[archive,gallery,laboratories[slug],challengeTower][index];
     if(!p||!design)return null;
-    const m=model();design(m,p,slug);entrance(m,p,slug,index);craft(m,p,slug,index);
-    const door=doorway(m,p,slug,index);
+    const m=model();
+    const architect=window.PlanetArchitecture?.[slug];
+    const portal=architect?.(m,p,index);
+    if(!portal) {
+      // Cached entry pages can still visit every building while the new assets arrive.
+      design(m,p,slug);entrance(m,p,slug,index);craft(m,p,slug,index);
+    }
+    const door=doorway(m,p,slug,index,portal);
+    if(portal){
+      const glass=new Set(portal.glass),metal=new Set(portal.metal);
+      const patterns=new Map();
+      ['masonry','timber','shingles','sheet'].forEach((name,i)=>{
+        for(const paint of portal[name]||[])patterns.set(paint,i+1);
+      });
+      for(const face of m.faces){
+        face.pattern=patterns.get(face.color)||0;
+        if(glass.has(face.color))face.finish=1;
+        else if(metal.has(face.color))face.finish=2;
+      }
+    }
     let radius=0,height=0;
     for(const {points} of m.faces)for(const [x,y,z] of points){
       radius=Math.max(radius,Math.hypot(x,z));height=Math.max(height,y);
