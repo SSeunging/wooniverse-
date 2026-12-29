@@ -1,34 +1,40 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141a35">
-  <title>문제 풀이 | WOONIVERSE 물리우주</title>
-  <link rel="stylesheet" href="./observatory.css?v=portal-1">
-  <script defer src="./portal.js?v=courses-2"></script>
-  <script defer src="./content.js"></script>
-  <script defer src="./site.js?v=portal-1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e29">
+<title>문제풀이 · WOONIVERSE</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./classroom.css?v=rooms-1">
+<script defer src="./planet-courses.js?v=rooms-1-mainbooks1"></script>
+<script defer src="./classroom.js?v=rooms-1-books-2-mainbooks1"></script>
+<style>
+  #room-units a[aria-current="page"] { background:var(--tone); color:#132434; }
+  .room-empty { display:flex; align-items:center; gap:.7rem; padding:1rem; margin:0; border-radius:10px;
+    border:1px solid #cce5ee30; background:#ffffff08; color:var(--tone); font-weight:700; }
+  .room-empty::before { content:""; width:1.15rem; height:1.15rem; flex:none; border:2px solid; border-radius:50%;
+    background:linear-gradient(currentColor 0 0) 50% 25% / 2px 38% no-repeat,
+               linear-gradient(currentColor 0 0) 70% 50% / 30% 2px no-repeat; }
+</style>
 </head>
-<body class="study-page">
-  <a class="skip" href="#main">본문 바로가기</a>
-  <header class="header">
-    <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="WOONIVERSE 물리우주 홈"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a>
-      <nav aria-label="주 메뉴">
-        <a data-go="labs" href="https://sseunging.github.io/wooniverse-base/#base">시뮬레이션</a>
-        <a data-go="library" href="./library.html">수업 자료</a>
-        <a data-go="practice" href="./practice.html">문제 풀이</a>
-      </nav>
-      <a class="lab-door" href="./#notices">공지사항 <span aria-hidden="true">↗</span></a>
+<body data-kind="problems">
+<main class="room-shell">
+  <header class="room-hero">
+    <div class="room-bar"><a id="room-back" href="./#home">← 공중섬으로</a><a class="room-brand" lang="en" href="./#home" title="WOONIVERSE 메인으로">WOONIVERSE</a></div>
+    <div class="room-identity"><img id="room-globe" alt="" width="88" height="88">
+      <div><p class="room-location"><span id="room-world"></span><span id="room-course"></span></p>
+      <h1 id="room-title">문제풀이</h1></div>
     </div>
   </header>
-  <main id="main">
-    <section id="practice" class="section shell">
-      <div class="section-head"><div><p class="kicker" lang="en">Problem Sets</p><h1>문제와 해설</h1></div><p class="section-note">스스로 답을 고른 뒤 <br>힌트와 풀이를 비교해 보세요.</p></div>
-      <div class="practice-grid"><div class="question-nav" id="question-nav" role="group" aria-label="문제 선택"></div><section class="quiz" id="quiz" aria-label="선택한 문제"></section></div>
-    </section>
-  </main>
-  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="./"><i class="insignia" aria-hidden="true"><span class="insignia-star"></span></i>WOONIVERSE</a><p>물리우주 · Physics Observatory</p><a href="#main">맨 위로</a></div></footer>
-  <noscript><p class="shell">학습 자료를 보려면 JavaScript를 켜 주세요.</p></noscript>
+  <div class="room-layout">
+    <nav id="room-units" aria-label="단원 선택"></nav>
+    <div class="room-panel">
+      <h2 id="room-unit-title"></h2>
+      <section id="room-content"></section>
+      <a id="room-catalog" class="room-all"></a>
+    </div>
+  </div>
+  <noscript>건물에서 학습하려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+</main>
 </body></html>

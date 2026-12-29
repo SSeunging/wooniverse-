@@ -2,7 +2,7 @@
 const learningSites = {
   labs: 'https://sseunging.github.io/wooniverse-base/#base',
   library: 'https://sseunging.github.io/wooniverse-core/',
-  practice: 'https://sseunging.github.io/wooniverse-alps/'
+  practice: './practice.html'
 };
 
 for (const link of document.querySelectorAll('[data-go]')) {
@@ -75,6 +75,7 @@ async function showNotices(list) {
 }
 
 const noticeList = document.getElementById('notice-list');
+if (!noticeList && location.hash === '#practice') location.replace(learningSites.practice);
 if (noticeList) {
   followBookmark();
   window.addEventListener('hashchange',followBookmark);

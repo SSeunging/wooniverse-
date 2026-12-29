@@ -16,11 +16,12 @@
     {id:'worksheets', title:'학습지', directory:'./', icon:'M3 4.5c3-.7 6-.5 9 1.6 3-2.1 6-2.3 9-1.6V18c-3-.8-6-.6-9 1.5-3-2.1-6-2.3-9-1.5ZM12 6v13'},
     {id:'lessons', title:'수업자료', directory:'../wooniverse-core/', icon:'M3 20.5h18M4 5h4v12H4zM9 5h4v12H9zM15 5.7l3.7-1 3 11.6-3.7 1z'},
     {id:'labs', title:'시뮬레이션', directory:'../wooniverse-base/', icon:'M9 3h6M10 3v6.5L4 18.3c-.8 1.1 0 2.7 1.5 2.7h13c1.5 0 2.3-1.6 1.5-2.7l-6-8.8V3M7.7 15h8.6'},
-    {id:'problems', title:'문제풀이', directory:'../wooniverse-alps/', icon:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 12l2.5 2.5 5-5M8 17h7'}
+    {id:'problems', title:'문제풀이', page:'./practice.html', icon:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 12l2.5 2.5 5-5M8 17h7'}
   ];
   const stationById = new Map(stations.map(station => [station.id, station]));
   function roomUrl(slug, kind, unit) {
-    const page = new URL(stationById.get(kind).directory + 'classroom.html', location.href);
+    const station = stationById.get(kind);
+    const page = new URL(station.page || station.directory + 'classroom.html', location.href);
     page.searchParams.set('course',slug);
     if (unit) page.hash = 'unit/' + unit;
     return page.href;

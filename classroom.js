@@ -7,7 +7,7 @@
     worksheets: {name: '학습지'},
     lessons: {name: '수업자료', site: 'wooniverse-core', hash: 'library', catalog: '수업자료 전체 목록'},
     labs: {name: '시뮬레이션', site: 'wooniverse-base', hash: 'base', catalog: '시뮬레이션 탐험 기지'},
-    problems: {name: '문제풀이', site: 'wooniverse-alps', hash: 'problems', catalog: '문제풀이 전체 목록'}
+    problems: {name: '문제풀이', catalog: '문제풀이 전체 목록'}
   };
   const room = rooms[kind];
   const courses = window.PLANET_COURSES;
@@ -21,7 +21,7 @@
   if (!room || !courses) return;
 
   // These topic IDs are the public routes in Base's 전자기와 양자 실험실.
-  // The topic labels also identify the existing untagged lessons in Core and Alps.
+  // The topic labels also identify the existing untagged lessons in Core.
   const emTopics = {
     fields: {
       field:'전기장과 전위', polar:'정전기 유도와 유전 분극', wire:'전류에 의한 자기장',
@@ -115,8 +115,8 @@
     return;
   }
 
-  const site = new URL('../' + room.site + '/', main);
-  const currentIndex = kind === 'lessons' ? window.CORE_FILES : window.ALPS_FILES;
+  const site = kind === 'problems' ? main : new URL('../' + room.site + '/', main);
+  const currentIndex = kind === 'lessons' ? window.CORE_FILES : null;
   const indexed = Array.isArray(currentIndex) ? new Set(
     currentIndex.filter(path => typeof path === 'string').map(path => path.replace(/^\//, '').normalize('NFC'))
   ) : null;
@@ -157,7 +157,7 @@
       for (const [id, label] of Object.entries(emTopics[unit.id] || {})) {
         resources.push({label, type:'실험', href:new URL('em-lab.html#' + id, site).href});
       }
-    } else if (kind === 'lessons' || kind === 'problems') {
+    } else if (kind === 'lessons') {
       resources.push(...catalogFiles(unit));
     }
     return [...new Map(resources.map(resource => [resource.href, resource])).values()];
@@ -165,7 +165,11 @@
 
   const resourcesByUnit = new Map(course.units.map(unit => [unit.id, resourcesFor(unit)]));
   if (catalog && kind === 'problems') {
-    catalog.hidden = !course.units.some(unit => resourcesByUnit.get(unit.id).length);
+    catalog.hidden = !course.problemIndex || !course.units.some(unit => resourcesByUnit.get(unit.id).length);
+    if (!catalog.hidden) {
+      catalog.href = new URL(course.problemIndex, main);
+      catalog.textContent = room.catalog;
+    }
   }
   const tabs = course.units.map((unit, index) => {
     const link = element('a', 'room-unit');
@@ -206,7 +210,7 @@
     heading.textContent = unit.title;
     document.title = [unit.title, course.name + ' ' + room.name, 'WOONIVERSE'].join(' · ');
     content.setAttribute('aria-label', unit.title + ' ' + room.name);
-    if (catalog) {
+    if (catalog && kind !== 'problems') {
       const destination = new URL(site);
       destination.searchParams.set('course',slug);
       // The external catalogs display all currently tagged topics in the subject.

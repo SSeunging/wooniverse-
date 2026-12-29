@@ -21,6 +21,34 @@
     href: lessonDirectory + encodeURIComponent('01_힘의_합성_학생용.' + format)
   }));
 
+  const problemSets = {
+    fields: [
+      {label:'전기장과 전위', href:'./02_전기장과 전위.html'},
+      {label:'정전기 유도와 유전 분극', href:'./02_정전기 유도와 유전 분극.html'},
+      {label:'전류에 의한 자기장', href:'./02_전류에 의한 자기장.html'},
+      {label:'로런츠 힘', href:'./02_로런츠 힘.html'},
+      {label:'전자기 유도', href:'./02_전자기 유도.html'},
+      {label:'회로 소자와 반도체 소자', href:'./02_회로 소자와 반도체 소자.html'},
+      {label:'전자기적 상호작용 종합', href:'./02_전자기적 상호작용 종합.html'}
+    ],
+    optics: [
+      {label:'파동의 간섭과 회절', href:'./03_파동의 간섭과 회절.html'},
+      {label:'렌즈와 상', href:'./03_렌즈와 상.html'},
+      {label:'편광의 원리와 활용', href:'./03_편광의 원리와 활용.html'},
+      {label:'레이저의 원리와 활용', href:'./03_레이저의 원리와 활용.html'},
+      {label:'빛과 정보 통신 종합', href:'./03_빛과 정보 통신 종합.html'}
+    ],
+    quantum: [
+      {label:'광전 효과', href:'./04_광전 효과.html'},
+      {label:'물질파', href:'./04_물질파.html'},
+      {label:'양자 기술', href:'./04_양자 기술.html'},
+      {label:'양자 터널 효과', href:'./04_양자 터널 효과.html'},
+      {label:'현대 원자 모형', href:'./04_현대 원자 모형.html'},
+      {label:'별의 에너지와 스펙트럼', href:'./04_별의 에너지와 스펙트럼.html'},
+      {label:'양자와 미시 세계 종합', href:'./04_양자와 미시 세계 종합.html'}
+    ]
+  };
+
   window.PLANET_COURSES = {
     'integrated-1': {
       name: '통합과학1', world: '별빛 관측섬', globe: 'planet-labs.webp', tone: '#9dd5ff',
@@ -55,11 +83,12 @@
       ]
     },
     'em-quantum': {
+      problemIndex: './전자기와 양자 - 문제풀이.html',
       name: '전자기와 양자', world: '오로라 결정 지대', globe: 'globe-em-quantum.webp', tone: '#dec0ff',
       units: [
-        unit('fields', '전자기적 상호작용'),
-        unit('optics', '빛과 정보 통신', { labs: [interference, refraction] }),
-        unit('quantum', '양자와 미시 세계')
+        unit('fields', '전자기적 상호작용', {problems: problemSets.fields}),
+        unit('optics', '빛과 정보 통신', { problems: problemSets.optics, labs: [interference, refraction] }),
+        unit('quantum', '양자와 미시 세계', {problems: problemSets.quantum})
       ]
     },
     experiments: {
