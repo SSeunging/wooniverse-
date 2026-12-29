@@ -2,53 +2,6 @@
  const main=document.querySelector('main'),sky=main.querySelector('.sky'),dust=document.querySelector('#dust');
  const motion=document.querySelector('#motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const planets=[...document.querySelectorAll('.planet')];
- const coursePicker = document.getElementById('course-picker');
- const courses = new Map(planets.map(planet => [planet.hash, planet]));
- let chosenPlanet;
-
- function courseLink(destination, slug, section) {
-   const address = new URL(destination, document.baseURI);
-   address.searchParams.set('course', slug);
-   address.hash = section;
-   return address.href;
- }
- function syncCourse() {
-   const planet = courses.get(location.hash);
-   if (!planet) {
-     if (coursePicker.open) coursePicker.close();
-     return;
-   }
-   chosenPlanet = planet;
-   const slug = planet.hash.substring('#course/'.length);
-   document.getElementById('course-title').textContent = planet.textContent.trim();
-   document.getElementById('course-image').src = planet.querySelector('img').src;
-   coursePicker.style.setProperty('--tone', planet.style.getPropertyValue('--tone'));
-   coursePicker.style.setProperty('--hue', planet.style.getPropertyValue('--hue') || '0deg');
-   document.getElementById('course-library').href = courseLink(learningSites.library, slug, 'library');
-   document.getElementById('course-labs').href = courseLink(learningSites.labs, slug, 'base');
-   document.getElementById('course-problems').href = courseLink(learningSites.practice, slug, 'problems');
-   if (!coursePicker.open) coursePicker.showModal();
- }
- function closeCourse() {
-   if (history.state?.fromPlanetMap) {
-     history.back();
-   } else {
-     history.replaceState(history.state, '', location.pathname + location.search);
-     syncCourse();
-   }
- }
- planets.forEach(planet => planet.addEventListener('click', event => {
-   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-   event.preventDefault();
-   history.pushState({fromPlanetMap:true}, '', planet.hash);
-   syncCourse();
- }));
- coursePicker.querySelector('.close').onclick = closeCourse;
- coursePicker.addEventListener('cancel', event => {event.preventDefault();closeCourse();});
- coursePicker.addEventListener('close', () => chosenPlanet?.focus({preventScroll:true}));
- window.addEventListener('popstate', syncCourse);
- window.addEventListener('hashchange', syncCourse);
- syncCourse();
  let paused=reduced.matches, t=0, angle=0,target=0,last=0,drawSun;
  function sync(){
    main.classList.toggle('paused',paused);
@@ -89,7 +42,8 @@
    }
  }
  function frame(time){
-   requestAnimationFrame(frame);
+   if (main.hidden || document.hidden) return;
+   animation = requestAnimationFrame(frame);
    if(!w||!h||time-last<31||document.hidden||document.querySelector('dialog[open]'))return;
    const dt=Math.min(.05,(time-last)/1000);last=time;
    if(angle!==target){
@@ -104,7 +58,21 @@
    if(!paused)t+=dt;
    paint();if(drawSun)drawSun(t,dirty);dirty=false;
  }
- requestAnimationFrame(frame);
+ let animation, sunStarted=false;
+ function syncVisibility() {
+   cancelAnimationFrame(animation);
+   if (main.hidden || document.hidden) return;
+   last=0;
+   dirty=true;
+   animation=requestAnimationFrame(frame);
+   if (!sunStarted) {
+     sunStarted=true;
+     orrery().catch(()=>{}); // The CSS sun remains clickable without WebGL.
+   }
+ }
+ window.addEventListener('galaxyvisibility',syncVisibility);
+ document.addEventListener('visibilitychange',syncVisibility);
+ syncVisibility();
  async function orrery(){
    const T=await import('./three.module.js');
    const canvas=document.querySelector('#orrery');
@@ -157,5 +125,4 @@
    };
    dirty=true;
  }
- orrery().catch(()=>{}); // The CSS sun remains clickable without WebGL.
 })();

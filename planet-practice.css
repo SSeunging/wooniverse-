@@ -1,0 +1,16 @@
+.concept-check { margin:0; color:inherit; }
+.concept-check fieldset { display:grid; gap:.42rem; min-width:0; border:0; margin:0; padding:0; }
+.concept-check legend { width:100%; margin:0 0 .85rem; padding:0; font-size:clamp(1rem,2.3vw,1.13rem); font-weight:700; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+.concept-check label { display:flex; align-items:baseline; gap:.7rem; padding:.64rem .85rem; min-height:44px; box-sizing:border-box; border:1px solid #becfeb48; border-radius:.6rem; background:#172037; color:#f3f6fd; cursor:pointer; line-height:1.45; }
+.concept-check label:has(:checked) { border-color:var(--tone,#a9d9ff); background:#29364d; }
+.concept-check label:focus-within { outline:2px solid #d5eaff; outline-offset:2px; }
+.concept-check input[type=radio] { width:1.05rem; height:1.05rem; padding:0; margin:0; flex:none; align-self:flex-start; margin-top:.16em; accent-color:var(--tone,#a9d9ff); }
+.concept-check label span { min-width:0; overflow-wrap:anywhere; }
+.concept-check fieldset:disabled label { cursor:default; }
+.concept-check button { min-height:44px; margin-top:.7rem; padding:.5rem 1.15rem; border:0; border-radius:.65rem; background:var(--tone,#cfdeff); color:#11182b; font:inherit; font-weight:750; cursor:pointer; }
+.concept-check button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.concept-check button:hover { background:color-mix(in srgb,var(--tone,#cfdeff) 80%,white); }
+.check-feedback { margin:.65rem 0 0; line-height:1.55; font-size:.94rem; }
+.check-feedback:empty { margin:0; }
+.concept-check[data-verdict=right] .check-feedback { color:#b6f3d7; }
+.concept-check[data-verdict=wrong] .check-feedback { color:#ffe3ac; }
