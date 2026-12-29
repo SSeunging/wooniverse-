@@ -22,6 +22,31 @@
   }));
 
   const problemSets = {
+    foundations: [
+      {label:'기본량과 측정', href:'./통합과학1_1_기본량과 측정.html'},
+      {label:'신호와 디지털 정보', href:'./통합과학1_1_신호와 디지털 정보.html'},
+      {label:'과학의 기초 종합', href:'./통합과학1_1_과학의 기초 종합.html'}
+    ],
+    matter: [
+      {label:'우주 초기의 원소', href:'./통합과학1_2_우주 초기의 원소.html'},
+      {label:'지구와 생명체를 이루는 원소의 생성', href:'./통합과학1_2_지구와 생명체를 이루는 원소의 생성.html'},
+      {label:'원소의 주기성', href:'./통합과학1_2_원소의 주기성.html'},
+      {label:'화학 결합과 물질의 성질', href:'./통합과학1_2_화학 결합과 물질의 성질.html'},
+      {label:'자연의 구성 물질', href:'./통합과학1_2_자연의 구성 물질.html'},
+      {label:'물질의 전기적 성질과 활용', href:'./통합과학1_2_물질의 전기적 성질과 활용.html'},
+      {label:'물질과 규칙성 종합', href:'./통합과학1_2_물질과 규칙성 종합.html'}
+    ],
+    systems: [
+      {label:'지구시스템의 구성 요소', href:'./통합과학1_3_지구시스템의 구성 요소.html'},
+      {label:'지구시스템의 상호작용', href:'./통합과학1_3_지구시스템의 상호작용.html'},
+      {label:'지권의 변화', href:'./통합과학1_3_지권의 변화.html'},
+      {label:'중력장 내의 운동', href:'./통합과학1_3_중력장 내의 운동.html'},
+      {label:'운동량과 충격량', href:'./통합과학1_3_운동량과 충격량.html'},
+      {label:'생명 시스템의 기본 단위', href:'./통합과학1_3_생명 시스템의 기본 단위.html'},
+      {label:'물질대사와 효소', href:'./통합과학1_3_물질대사와 효소.html'},
+      {label:'세포 내 정보의 흐름', href:'./통합과학1_3_세포 내 정보의 흐름.html'},
+      {label:'시스템과 상호작용 종합', href:'./통합과학1_3_시스템과 상호작용 종합.html'}
+    ],
     forces: [
       {label:'평형과 안정성', href:'./물리학1_평형과 안정성.html'},
       {label:'등가속도 운동', href:'./물리학1_등가속도 운동.html'},
@@ -103,11 +128,12 @@
 
   window.PLANET_COURSES = {
     'integrated-1': {
+      problemIndex: './통합과학1 - 문제풀이.html',
       name: '통합과학1', world: '별빛 관측섬', globe: 'planet-labs.webp', tone: '#9dd5ff',
       units: [
-        unit('foundations', '과학의 기초'),
-        unit('matter', '물질과 규칙성'),
-        unit('systems', '시스템과 상호작용', { labs: [projectile, satellite, collision] })
+        unit('foundations', '과학의 기초', { problems: problemSets.foundations }),
+        unit('matter', '물질과 규칙성', { problems: problemSets.matter }),
+        unit('systems', '시스템과 상호작용', { problems: problemSets.systems, labs: [projectile, satellite, collision] })
       ]
     },
     'integrated-2': {

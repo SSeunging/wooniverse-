@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#124737">
+<link rel="preload" href="./PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<title>물질의 전기적 성질과 활용 · 통합과학1 | WOONIVERSE</title><style>:root{--ink:#122f38;--teal:#006b5e;--accent:#007767;--muted:#536a74;--line:#dae4e6;--soft:#e8f5f1;--shadow:0 4px 14px rgba(20,59,71,.045);font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#f2f6f7;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}body,h1,h2,p,ol{margin:0}button,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;font-weight:700;padding:0;transition:background .15s,color .15s}button:disabled{opacity:.37;cursor:default}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #078ad1;outline-offset:3px}h2{font-size:18px;letter-spacing:-.035em}[hidden],.symbols,.home .all,.dock{display:none!important}.ico{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.wrap{width:min(1160px,92%);margin:auto}.mast{height:94px;position:relative;background:#10363f;overflow:hidden;color:#fff}.range{position:absolute;height:100%;left:57%;transform:translateX(-50%);pointer-events:none}.bar,.brand,.intro,.nav,.paperTop,.paperTop>div,.toolHead,.toolHead h2,.dhead,.controls,.dhead h2,.group,.numbers{display:flex;align-items:center}.bar,.intro,.paperTop,.toolHead,.dhead{justify-content:space-between}.bar{height:100%;position:relative}.brand{gap:12px;font:bold 19px/1.3 Arial,sans-serif;letter-spacing:1.7px}.brand small{display:block;font:650 12px/1.45 "Malgun Gothic",sans-serif;letter-spacing:1.25px;color:#abe2d8;margin-top:3px}.all{height:41px;border:1px solid #ffffff63;background:#12383f99;padding:0 16px;font-size:14px;border-radius:10px}.all:hover{background:#31575b}.all .ico{width:17px}
+.intro{margin:30px 0 22px;gap:12px}.kicker{color:var(--teal);font-weight:700;font-size:14px}.intro h1{font-size:clamp(26px,2.6vw,35px);letter-spacing:-.055em;line-height:1.32;margin-top:5px}.nav{gap:15px;font-variant-numeric:tabular-nums}.nav button,.dock>button:not(.action),.dhead button{width:40px;height:40px;background:white;border:1px solid var(--line);border-radius:11px}.nav button:hover:not(:disabled),.dhead button:hover{background:var(--soft)}.nav strong{min-width:62px;text-align:center;font-size:17px}.nav span{font-weight:500;color:var(--muted)}
+.numbers{flex-wrap:wrap;gap:10px 26px;padding-bottom:20px}.group{gap:6px;flex-wrap:wrap}.group>b{font-size:14px;margin-right:6px}.num{min-height:36px;min-width:37px;font:600 15px/1.2 Arial,sans-serif;border:1px solid #d5e1e3;background:#fff;border-radius:9px;color:#445f68;position:relative}.num:hover{background:#deefeb}.num[aria-current]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 6px #006b5e20}.num.done:after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#27b89b}.num[aria-current]:after{background:#ffdda0}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(365px,1fr);gap:22px;align-items:start}.paper,.tools,.contents section{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}.paper{padding:0 26px 30px}.paperTop{min-height:66px;border-bottom:1px solid #e6edef;margin-bottom:21px}.paperTop>div{gap:14px}.paperTop h2{font-size:18px}.paperTop span{border-left:1px solid var(--line);padding-left:14px;font-size:14px;color:var(--muted);font-weight:600}.paperTop button,#reset{color:var(--muted);font-size:14px;min-height:40px}.paperTop button:hover,#reset:hover{color:var(--teal)}.paperTop .ico,#reset .ico{width:17px}.art{display:block;width:100%;cursor:zoom-in}.art img{display:block;width:100%;height:auto;margin:auto;max-width:463px}.art .wide{max-width:730px}
+aside{min-width:0;position:sticky;top:12px}.tools{padding:21px 24px 24px}.toolHead{margin-bottom:12px}.toolHead h2{gap:9px}.toolHead h2 .ico{color:var(--accent)}#note{display:block;width:100%;font-size:17px;line-height:1.6;background:#f8fafb;border:1px solid #cfddde;border-radius:11px;padding:13px;resize:vertical;min-height:90px}textarea::placeholder{color:#647a83;font-size:15px}#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}#choices button{height:50px;border-radius:12px;background:white;border:1px solid #c4d4d7;font-size:19px}#choices button:hover,#choices [aria-pressed="true"]{background:#e4f7f0;color:#006557;border-color:var(--teal)}#choices [aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--teal)}#notice{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 20px}.action,.advance{border-radius:12px;width:100%;min-height:53px;background:var(--accent);color:white;font-size:17px;gap:10px}.action:hover,.advance:hover{background:#005e54}.action[aria-expanded="true"]{background:#eef4f5;color:#234952}.tools.revealed #work{display:none}.tools.revealed{padding:23px;display:flex;flex-direction:column}.tools.revealed #show{margin-top:18px;order:2;min-height:42px;font-size:15px}
+.result{border-radius:13px;background:var(--soft);color:#065e53;padding:16px 20px;border:1px solid #cceae0}.result.wrong{background:#fff4e8;color:#894918;border-color:#f8dec3}#status{font-weight:700;font-size:14px;margin-bottom:6px}#key{font-size:19px;font-weight:750;white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}#key.option{font-size:32px;line-height:1.35}#reason{font-size:20px;line-height:1.5;margin:21px 0 12px}#steps{counter-reset:step;list-style:none;padding:0;color:#1b3540;font-size:17px;line-height:1.8}#steps li{position:relative;counter-increment:step;padding:0 0 16px 34px}#steps li:before{content:counter(step);position:absolute;top:4px;left:0;color:var(--teal);background:var(--soft);font:bold 14px/24px Arial;text-align:center;width:24px;height:24px;border-radius:50%}.end .advance{min-height:46px;font-size:16px}#steps svg{display:block;width:92%;max-width:265px;margin:0 auto 16px}
+footer.wrap{padding:25px 0 40px;font-size:13px;line-height:1.8;color:#536a74}footer span{margin-left:18px}body:has(dialog[open]){overflow:hidden}dialog{border:0;border-radius:20px;padding:0;width:min(1120px,95vw);max-width:none;max-height:93dvh;color:inherit;background:#f3f7f7;box-shadow:0 24px 90px #0017214d}dialog::backdrop{background:#081c24a8;backdrop-filter:blur(3px)}.dhead{position:sticky;top:0;background:#fff;z-index:3;padding:14px 24px;border-bottom:1px solid var(--line)}.dhead small{font-size:14px;font-weight:500;color:var(--muted);margin-left:12px}.contents{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.contents section{padding:0 19px 10px}dialog .contents{padding:20px}.contents h2{font-size:18px;color:var(--teal);padding:20px 4px 15px}.chapter{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:12px 4px;border-top:1px solid #e3ebed;font-size:16px;font-weight:bold}.chapter[aria-current],.chapter:hover{color:var(--teal);background:#edfaf5}.chapter small,.ord,.chapter em{font-size:13px;color:var(--muted);font-weight:550;font-style:normal}.chapter small{display:block;margin-top:2px}.ord{color:var(--teal)}.home .intro{margin:42px 0 12px}.home .intro h1{font-size:38px}.home .intro b{color:var(--teal);font-size:15px}.home p{margin:0 0 26px;color:var(--muted)}.home strong{color:var(--teal)}
+#viewer{background:#fff;width:min(1250px,97vw)}.controls{gap:10px;font-size:15px}.controls button{font-size:20px}.controls button:last-child{margin-left:8px}.controls span{min-width:44px;text-align:center}#scroll{overflow:auto;max-height:calc(93dvh - 76px);padding:18px}#large{display:block;margin:auto;height:auto}#sheet{width:100%;max-height:91dvh;margin:auto 0 0;background:#fff;border-radius:18px 18px 0 0}#sheet #solution{padding:18px 20px max(22px,env(safe-area-inset-bottom))}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1.5fr) minmax(326px,1fr);gap:15px}.tools,.tools.revealed{padding:18px}.paper{padding:0 16px 20px}.contents{grid-template-columns:1fr 1fr}.group{gap:4px}.num{min-width:34px}.range{left:59%}.numbers{gap:8px 18px}}
+@media(max-width:800px){
+.wrap{width:93%}.mast{height:70px}.brand{font-size:15px;gap:7px;letter-spacing:1.2px}.brand small{font-size:10px}.brand>svg{width:34px}.range{height:76%;bottom:0;left:58%}.all{font-size:13px;height:37px;padding:0 11px}.all .ico{width:15px}
+.intro{margin:21px 0 16px}.kicker{font-size:12px}.intro h1{font-size:24px}.nav{gap:4px}.nav button{display:none}.nav strong{min-width:50px;font-size:14px}.numbers{flex-wrap:nowrap;overflow:auto;padding:2px 0 13px;gap:16px;scrollbar-width:thin;scrollbar-color:#bdcfd0 transparent}.group{flex:none;flex-wrap:nowrap;gap:5px}.num{min-width:37px;min-height:38px}
+.layout{display:block}.paper,.tools,.contents section{border-radius:14px}.paper{padding:0 12px 18px}.paperTop{min-height:51px;margin-bottom:13px}.paperTop h2{font-size:16px}.paperTop span,.paperTop button{font-size:13px}.paperTop>div{gap:9px}.paperTop span{padding-left:9px}.paperTop button{gap:4px}.tools{margin-top:14px;padding:12px 17px 16px}aside{position:static}.toolHead{margin-bottom:6px}.toolHead h2{font-size:16px}#notice{margin:11px 0 0;font-size:13px}#show{display:none}.dock{display:grid!important;grid-template-columns:48px 1fr 48px;gap:12px;background:#fffffffa;position:fixed;bottom:0;left:0;right:0;z-index:4;padding:11px 3.5% calc(11px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px #1239440a;border-top:1px solid var(--line)}.dock>button:not(.action){width:48px;height:48px}.action{min-height:48px;font-size:16px}footer.wrap{font-size:12px;padding:20px 0 calc(100px + env(safe-area-inset-bottom))}.home footer.wrap{padding-bottom:30px}footer span{display:block;margin:0}.home .intro{display:block;margin:24px 0 10px}.home .intro h1{font-size:30px;margin-bottom:8px}.home p{font-size:15px}.dhead{padding:10px 14px}.dhead h2{font-size:16px}.dhead button{width:36px;height:36px}.controls{gap:6px}.controls button:last-child{margin:0}#scroll{padding:10px}.contents{gap:12px}dialog .contents{padding:12px}}
+@media(max-width:670px){.contents{grid-template-columns:1fr}.range{left:62%;height:64%;opacity:.86}.brand{text-shadow:0 2px 8px #10363f}.all{background:#10363fd9}.home .range{left:81%;height:97%}.home .brand{background:#10363f66;border-radius:9px}.dhead h2{font-size:15px}}
+@media(max-width:410px){.range{left:67%;height:54%}.all{padding:0 9px}.intro h1{font-size:22px}.kicker{font-size:11.5px}.paper{padding-inline:9px}.group>b{font-size:13px}.wrap{width:94%}.mast{height:64px}#steps{font-size:16px}#steps li{padding-left:31px}}
+.num{transition:none}.range{mask-image:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent),linear-gradient(to bottom,#000 88%,transparent);mask-composite:intersect}
+#steps .formula{display:block;margin:6px 0 1px;color:#095b54;letter-spacing:0;font-family:Cambria,"Cambria Math","Times New Roman",serif;font-size:1.14em;line-height:1.55;font-variant-numeric:lining-nums}
+#steps .expr{font-family:Cambria,"Cambria Math","Times New Roman",serif;font-size:1.11em;letter-spacing:0;color:#132e3c}
+.expr sub{font-size:.72em;line-height:0}.formula .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.91em;line-height:1.23;margin-inline:2px}.frac>span:first-child{border-bottom:1px solid;padding-inline:3px}.frac>span:last-child{padding-top:1px}
+#mine{margin:14px 0;padding:12px;background:#f5f7f8;border-radius:10px;white-space:pre-wrap;color:#354c57;max-height:150px;overflow:auto}
+@media(max-width:670px){.range{mask-image:radial-gradient(ellipse at center bottom,black 35%,transparent 72%)}.art:has(.wide):after{display:block;content:"눌러서 확대";color:#315f60;font-size:13px;margin-top:13px;background:#f1f6f6;padding:7px;border-radius:8px}.paper:has(.wide){padding-inline:7px;padding-bottom:9px}.paper:has(.wide) .paperTop{padding-inline:5px}}
+@media print{.mast,.nav,.numbers,.dock,.action,.paperTop button,.end,#work,dialog:not([open]){display:none!important}.layout{display:block}.paper,.tools{border:0;box-shadow:none}.art img{max-height:55vh;object-fit:contain}aside{position:static}.wrap{width:100%}}
+
+@font-face{font-family:Alps;src:url('./PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--adjust:0px;--copy:calc(20px + var(--adjust));--body:calc(18px + var(--adjust));font-family:Alps,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-feature-settings:"ss05";letter-spacing:-.018em;background:#f0f5f5}
+.brand small,.num,.nav strong{font-family:inherit}.brand small{font-family:Alps,sans-serif;font-weight:600}.nav strong,.numbers,.tableWrap,.badge{font-variant-numeric:tabular-nums}.mast{height:86px}.kicker{display:flex;align-items:center;gap:12px;letter-spacing:-.01em}.kicker span{color:#91aeb1;font-weight:400}.intro{margin:26px 0 19px}.intro h1{font-size:34px;margin-top:4px;font-weight:780;letter-spacing:-.045em}.nav button,.num,.tools,.paper{border-color:#d7e4e4}.nav button,.num{box-shadow:0 1px 2px #14363906}.group>b{color:#36545c}.num{font-family:Alps,sans-serif;font-weight:620;font-size:15px;border-radius:11px}.numbers{gap:10px 30px}.layout{grid-template-columns:minmax(0,1.53fr) minmax(375px,1fr);align-items:start}.paper{padding:0 33px 28px;border-radius:21px;box-shadow:0 6px 24px #24464806}.paperTop{margin-bottom:20px;min-height:69px}.paperTop>div{gap:10px}.paperTop span{border:0;padding:0;color:#52707a;font-size:14px;font-weight:570}.paperTop .badge{display:inline-flex;background:#def4ee;color:#006755;border-radius:8px;font-weight:730;padding:4px 10px;gap:4px;font-size:14px}.paperTop div.size{gap:0;border:1px solid #dce6e7;border-radius:10px;overflow:hidden}.size button{font:600 15px Alps,sans-serif;gap:0;min-height:34px;width:45px;color:#36515a}.size button+button{border-left:1px solid var(--line);font-size:17px}.size button:hover{background:#f2f8f7}.size span{font-size:14px;color:inherit}
+#exercise{font-size:var(--copy);line-height:1.76;letter-spacing:-.02em;font-weight:470;color:#223b44;line-break:strict}
+#exercise h2{font-size:calc(26px + var(--adjust));font-weight:750;line-height:1.32;letter-spacing:-.032em;color:#102e38;margin:0 0 14px}
+#exercise .ask{display:grid;grid-template-columns:31px auto;gap:10px;align-items:baseline;margin-top:23px;padding-top:21px;border-top:1px dashed #cbdcdd;color:#142e36;font-size:1.025em;line-height:1.65;font-weight:670}
+#exercise .ask:before{content:'Q';font:760 21px/31px Alps,sans-serif;text-align:center;letter-spacing:-.04em;color:#077260;background:#e4f5f0;border-radius:10px}
+#exercise figure{display:block;border-radius:15px;background:linear-gradient(145deg,#f2f8fa,#f2f8f6);margin:18px 0 0;overflow:hidden;border:1px solid #e4edef;padding:8px 10px}
+#exercise figure svg{width:100%;height:auto;max-height:235px;display:block;font-size:17px;font-weight:640;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tableWrap{margin:20px 0 8px;overflow:auto;border:1px solid #d8e6e4;border-radius:14px}
+table{border-collapse:collapse;text-align:center;width:100%;font-size:.9em;line-height:1.45}
+th,td{padding:11px 9px}th{font-size:.96em;background:#e9f5f1;color:#14564c;font-weight:650}td{border-top:1px solid #dce8e9}td+td,th+th{border-left:1px solid #dce8e9}tr:nth-child(odd) td{background:#f8fbfc}td:first-child{font-weight:630}
+.tools{padding:21px 24px 23px;border-radius:21px}.tools.revealed{padding:23px 24px}.toolHead{margin-bottom:13px}.toolHead h2{font-size:19px;font-weight:700}.toolHead #reset{font-weight:540}.toolHead #reset:disabled{color:#7e9298;opacity:1}
+#choices{display:flex;flex-direction:column;gap:9px}
+#choices button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:13px;text-align:left;background:#fff;min-height:52px;height:auto;padding:10px 15px;border-radius:13px;font-size:var(--body);font-weight:520;border:1px solid #d8e3e5;line-height:1.48;letter-spacing:-.014em;color:#274048}
+#choices .circle{width:27px;height:27px;border-radius:50%;font-size:15px;display:grid;place-items:center;background:#eff4f6;color:#41606c;font-weight:650}#choices button[aria-pressed="true"]{color:#056355;background:#e6f6f1;border-color:#087864}#choices button[aria-pressed="true"] .circle{background:var(--accent);color:#fff}#choices button:hover{border-color:var(--accent)}
+#notice{font-weight:480;font-size:15px;margin:15px 0;color:#526c75}#note{font-size:var(--body);background:repeating-linear-gradient(transparent,transparent calc(2em - 1px),#dfeaea calc(2em - 1px),#dfeaea 2em) 0 12px/100% 2em content-box,#f9fbfc;line-height:2;min-height:164px;padding:12px 16px;resize:vertical}#note::placeholder{font-size:16px}
+.action,.advance{font-weight:690}.result{border:0}.result #status{font-size:15px}.result #key{font-size:calc(20px + var(--adjust));font-weight:680;line-height:1.46}
+#reason{font-weight:740;font-size:20px;margin-block:20px 14px}#steps{font-size:var(--body);font-weight:470;line-height:1.72}#steps li{padding-left:35px}#steps li:before{font-family:Alps,sans-serif;font-weight:700}#steps li+li{border-top:1px solid #e7eff0;padding-top:14px}#steps li+li:before{top:18px}
+.mathBlock{display:block;overflow-x:auto;margin:9px 0 3px;color:#006956;max-width:100%;line-height:normal;padding:3px 0;font-size:1.04em}.mathBlock math{margin:0}.katex{letter-spacing:normal}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.04em}.qty{font-variant-numeric:lining-nums;white-space:nowrap;letter-spacing:0}.tools.revealed #show{margin-top:10px}.tools.revealed #show:hover{background:#e7efef}
+footer.wrap{font-size:12px;font-weight:640;letter-spacing:.07em;color:#526a74}footer.wrap span{font-weight:500;font-size:14px;letter-spacing:-.015em}
+.contents h2{font-weight:740}.chapter{font-weight:650}.chapter em{font-weight:570;font-size:14px}.chapter small{color:#55717b;font-size:13px;font-weight:480}.home .intro h1{font-weight:780}.home p{font-size:18px}.home .contents{align-items:start}
+@media(max-width:1020px){.wrap{width:94%}.layout{grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:14px}.paper{padding-inline:22px}.tools,.tools.revealed{padding:16px}.numbers{gap:10px 20px}.group{gap:4px}:root{--copy:calc(19px + var(--adjust));--body:calc(17px + var(--adjust))}}
+@media(max-width:800px){.mast{height:67px}.intro{margin:20px 0 13px}.kicker{font-size:13px;gap:8px}.intro h1{font-size:25px}.numbers{padding-bottom:12px;gap:18px}.num{font-size:15px;min-width:36px}.paper{border-radius:17px;padding:0 21px 22px}.paperTop{min-height:58px;margin-bottom:16px}.paperTop .badge{font-size:14px;padding:4px 9px}.size button{min-height:33px;width:42px}.tools{margin-top:13px;padding:9px 17px 16px;border-radius:17px}.toolHead{margin-bottom:7px}.toolHead h2{font-size:17px}#choices button{min-height:48px;font-size:var(--body);padding:10px 12px;gap:8px}#choices{gap:7px}#notice{display:none}#exercise{line-height:1.7}#exercise h2{font-size:calc(23px + var(--adjust));margin-bottom:11px}#exercise .ask{margin-top:17px;padding-top:15px;grid-template-columns:26px auto;gap:8px}#exercise .ask:before{font-size:17px;line-height:27px;border-radius:8px}#exercise figure{margin-top:15px;padding:6px}#exercise figure svg{font-size:18px}#note{min-height:100px;height:118px}#sheet #solution{padding:16px 20px 28px}#steps{font-size:var(--body)}footer.wrap{padding-top:18px}th,td{padding:9px 5px}.home p{font-size:16px}}
+@media(max-width:480px){:root{--copy:calc(18px + var(--adjust));--body:calc(17px + var(--adjust))}.wrap{width:94%}.mast{height:60px}.intro{margin:15px 2px 13px}.intro h1{font-size:23px}.kicker{font-size:12px}.paper{padding-inline:17px}.nav strong{font-size:14px}.tableWrap{margin:14px 0 4px}table{font-size:.87em}.numbers{scrollbar-width:none}.paperTop{min-height:54px}.chapter{font-size:16px}.tools{margin-top:11px}#exercise h2{font-size:calc(22px + var(--adjust))}#exercise figure svg{font-size:19px}.home .intro h1{font-size:30px}}
+@media print{.mast,.nav,.numbers,.dock,.action,.end,#work,.size,dialog:not([open]){display:none!important}.layout{display:block}.paper,.tools{border:0;box-shadow:none}aside{position:static}.wrap{width:100%}#exercise figure{break-inside:avoid}}
+.mathBlock{display:flex;flex-wrap:wrap;align-items:center;justify-content:safe center;gap:.35em .2em}
+.mathBlock .katex{flex-shrink:0;max-width:100%;overflow-x:auto;padding:.15em 0}
+@media (max-width:370px){th,td{padding-inline:3px}#sheet #solution{padding-inline:14px}#steps li{padding-left:30px}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+
+.insignia{
+  position:relative;isolation:isolate;display:inline-block;flex:none;
+  width:43px;height:34px;
+}
+.insignia::before{
+  content:"";position:absolute;inset:6% 5% 7% 3%;
+  background:linear-gradient(114deg,#fff0c9 7%,#edb674 28%,#a66a40 39%,#f6ce92 49%,#ffebc1 67%,#d08c50 75%,#ffdfa5 92%);
+  clip-path:polygon(0 24%,17% 32%,30% 71%,46% 23%,53% 22%,65% 60%,93% 0,100% 0,68% 91%,60% 93%,48% 52%,33% 99%,25% 100%,7% 39%);
+}
+.insignia::after{
+  content:"";position:absolute;z-index:-1;inset:27% 0 16% -2%;
+  transform:rotate(-22deg);border:1.25px solid #d79958;
+  border-top-color:#7b5233;border-right-color:transparent;border-radius:50%;
+}
+.insignia-star{
+  position:absolute;right:-2%;top:1%;width:19%;height:24%;
+  background:#ffe8bb;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+:root{--alps-range:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20402%20110%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22fog%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a4dfc8%22%20stop-opacity%3D%22.38%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239adab2%22%20stop-opacity%3D%22.06%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22fade%22%3E%3Cstop%20stop-color%3D%22black%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.78%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22black%22%2F%3E%3C%2FlinearGradient%3E%20%3Cmask%20id%3D%22v%22%3E%3Crect%20width%3D%22402%22%20height%3D%22110%22%20fill%3D%22url(%23fade)%22%2F%3E%3C%2Fmask%3E%20%3Cpath%20id%3D%22tree%22%20d%3D%22M0%200l-4%2010h2l-5%209h3l-6%2010h20L4%2019h3l-5-9h2z%22%20fill%3D%22%23093e34%22%2F%3E%3C%2Fdefs%3E%20%3Cg%20mask%3D%22url(%23v)%22%3E%20%3Cpath%20d%3D%22M45%2086Q142%20-14%20255%2029T416%2063%22%20fill%3D%22none%22%20stroke%3D%22%23c8edd2%22%20stroke-width%3D%22.9%22%20stroke-opacity%3D%22.25%22%20stroke-dasharray%3D%223%206%22%2F%3E%20%3Cg%20fill%3D%22%23ffdf95%22%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%2233%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%2213%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%22329%22%20cy%3D%2247%22%20r%3D%221.6%22%2F%3E%3Cpath%20d%3D%22m164%2018%201.4%204.6%204.6%201.4-4.6%201.4-1.4%204.6-1.4-4.6-4.6-1.4%204.6-1.4z%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%2255%22%20r%3D%2221%22%20opacity%3D%22.72%22%2F%3E%3C%2Fg%3E%20%3Cpath%20fill%3D%22%23164f43%22%20d%3D%22M0%2086l80-22%2034-16%2031%2024%2018-13%2034%2020%2062-17%2037-19%2067%2039%2050-15v53H0Z%22%2F%3E%20%3Cpath%20fill%3D%22url(%23fog)%22%20d%3D%22M0%2086l80-22%2034-16%2031%2024%2018-13%2034%2020%2062-17%2037-19%2067%2039%2050-15v53H0Z%22%2F%3E%20%3Cpath%20fill%3D%22%23246756%22%20d%3D%22M61%20110l67-37%2023%2011%2044-39%209%202%2028-28%2028%2039%2010-3%2019%2019%2023-10%2083%2046Z%22%2F%3E%20%3Cpath%20fill%3D%22%23a1d6bf%22%20opacity%3D%22.54%22%20d%3D%22M151%2084l44-39%209%202%2028-28-25%2045-9-8-38%2030zm65%206%2016-71%204%2029%2024%2016-23-7z%22%2F%3E%20%3Cpath%20fill%3D%22%23f3f1d6%22%20opacity%3D%22.92%22%20d%3D%22m179%2060%2016-15%209%202%2028-28%2028%2039-17-12-3%203-9-16-14%2022%203-12-17%2012-8-4z%22%2F%3E%20%3Cpath%20d%3D%22m281%2051%2015-8%2019%2011-17-5-5%204-1-4zM97%2056l17-8%2014%2011-14-6-3%203-3-2z%22%20fill%3D%22%23e0f4dd%22%20opacity%3D%22.68%22%2F%3E%20%3Cpath%20fill%3D%22%230c463a%22%20d%3D%22M0%2071l57%2024%2056-16%2028%2011%2027-3%2034%2012%2071-22%2028%209%2041-20%2070%2029v20H0Z%22%2F%3E%20%3Cuse%20href%3D%22%23tree%22%20x%3D%22130%22%20y%3D%2275%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22141%22%20y%3D%2282%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22300%22%20y%3D%2276%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22314%22%20y%3D%2269%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22328%22%20y%3D%2280%22%2F%3E%20%3Cpath%20d%3D%22M0%2096l72-8%2065%208%2023-2%2053%2010%2096-15%2093%209v15H0Z%22%20fill%3D%22%230a3f35%22%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E%20")}
+:root{--forest:#124737;--accent:#105943;--ink:#153a32;--teal:#12634e;--soft:#e1f3e9;--line:#d8e1d6;--muted:#527069;background:#254b54;color:var(--ink);--unit:#c7f0dc;--wash:#f1f8f1;--pad:clamp(24px,3.5vw,48px)}
+.unit-1{--unit:#cde5ff;--wash:#f1f6fb}.unit-2{--unit:#e2d6ff;--wash:#f5f4fb}
+body{min-height:100vh;padding-bottom:55px;isolation:isolate}
+body:before,body:after{position:fixed;z-index:-1;inset:0;content:"";pointer-events:none}
+body:before{background:url('alpine.webp') center center/cover no-repeat;filter:blur(1.8px);transform:scale(1.014)}
+body:after{background:linear-gradient(180deg,#08254485,#15354826 42%,#0b2c2852 100%),radial-gradient(ellipse at center,#09323043,transparent)}
+.wrap{width:min(1050px,91.5%);margin-inline:auto}.mast{background:none;height:84px}.bar{justify-content:space-between}.brand{gap:9px;font:800 16px/1.2 Alps,sans-serif;letter-spacing:.19em;color:#ffdf9c;text-shadow:0 2px 5px #0b243b}.back,.back a,.all{display:flex;align-items:center;gap:9px}
+.back a,.all{font:650 15px Alps,sans-serif;letter-spacing:-.02em;padding:0 17px;height:42px;border:1px solid #ffffff86;border-radius:13px;box-shadow:0 2px 5px #032a3520}
+.back a{background:#fffaf0;color:var(--forest)}.all{background:#0b4b40fa;color:white}.back a:hover{background:#fff}.all:hover{background:#126553}.back .ico{width:18px;height:18px}
+.lesson,.home main{border-radius:25px;overflow:hidden;box-shadow:0 24px 78px #0f2d394d,0 0 0 1px #ffffff67;background:#fffefa}
+.intro,.home .intro{position:relative;isolation:isolate;margin:0;padding:22px var(--pad);color:#fffdf7;gap:14px;background:linear-gradient(110deg,#126552,#114836 76%);overflow:hidden}
+.intro:before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;background:var(--alps-range) 68% bottom / auto 100% no-repeat;opacity:.85}
+.intro h1,.home .intro h1{font-size:32px;letter-spacing:-.039em;font-weight:755;line-height:1.28;margin-top:5px}
+.kicker{color:#ffe2a7;line-height:1.45;font-weight:570;font-size:15px;gap:9px;letter-spacing:-.012em}.kicker span{color:#fbd897aa}
+.nav{gap:10px;white-space:nowrap}.nav strong{font-size:15px;font-weight:570;min-width:64px}.nav strong span{font-weight:500;color:#cfebe1}.nav button{background:#ffffff18;border-color:#ffffff4d;border-radius:50%;width:38px;height:38px}.nav button:hover:not(:disabled){background:#fff3;color:white}.nav button:disabled{opacity:.46}
+.numbers{background:#f3f4e9;border-bottom:1px solid #d8dfd1;flex-wrap:nowrap;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#bdcfc2 transparent;padding:14px var(--pad)}
+.group{flex-wrap:nowrap;gap:5px;flex-shrink:0}.group>b{color:#354f45;font-size:14px;margin-right:5px;font-weight:670}.num{background:#fffefa;color:#35544c;border:1px solid #d7dfd4;box-shadow:none;min-width:36px;min-height:36px;border-radius:11px;font-family:Alps,sans-serif;font-weight:610;font-size:15px}
+.num[aria-current]{background:var(--forest);border-color:var(--forest);color:white;box-shadow:0 2px 5px #12473719}.num:not([aria-current]):hover{background:#dff4e8;border-color:#68947b}.num[aria-current]:after{background:#ffcf78}
+.paper,.tools,.tools.revealed{border:none;box-shadow:none;background:none;margin:0;border-radius:0}
+.paper{padding:0 var(--pad)}.paperTop{min-height:0;padding:23px 0 13px;border:0;margin:0}.paperTop span{color:#5b6f68;font-weight:540}.paperTop .badge{background:var(--unit);color:#1c4436;line-height:1.5;border-radius:8px;font-weight:700}.paperTop .size{background:#fffefa;border-color:#dae2d9}.paperTop .size button{min-height:33px;color:var(--forest);width:44px}
+#exercise{color:#243f36;font-size:var(--copy);line-height:1.73;letter-spacing:-.016em;font-weight:460}
+#exercise h2{color:var(--forest);font-weight:735;letter-spacing:-.033em;font-size:calc(26px + var(--adjust));margin:0 0 11px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:0}.scene .copy{min-width:0}.scene:has(figure),.scene:has(.tableWrap){grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:34px}
+.scene:has(table tr>:nth-child(5)){grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}
+#exercise p{text-wrap:pretty}
+#exercise .ask{grid-template-columns:30px minmax(0,1fr);border:0;border-top:1px dashed #cfd9cd;font-size:1.015em;font-weight:665;color:#152f28;line-height:1.62;margin-top:23px;padding-top:20px;gap:12px;align-items:baseline}
+#exercise .ask:before{background:#f8e7b8;color:#694811;border-radius:10px;line-height:30px;font-size:19px}
+#exercise figure{margin:0;padding:12px 6px;display:grid;place-items:center;border:1px solid #dce6db;background-color:var(--wash);background-image:radial-gradient(#61897321 .85px,transparent .85px);background-size:13px 13px;min-height:148px;border-radius:16px}
+#exercise figure svg{max-height:216px;font-family:Alps,sans-serif;font-size:18px;font-weight:630}
+.tableWrap{margin:0;border-color:#ceded4;background:white}.tableWrap th{background:var(--wash);color:#174d3f}.tableWrap td,.tableWrap th{padding:10px 8px;border-color:#d8e4dc}.tableWrap tr:nth-child(odd) td{background:#fcfdf9}
+.tools,.tools.revealed{padding:0;display:block}.toolHead{margin:15px 0 9px;min-height:27px}.toolHead h2{font-size:16px;font-weight:665;gap:6px;color:#3c5e52}.toolHead h2 .ico,#reset .ico{width:16px}.toolHead #reset{min-height:28px;font-size:14px;gap:5px}
+#note{background:#fcfcf6;padding:12px 15px;line-height:1.65;border:1px solid #d3dfd5;min-height:74px;height:84px;border-radius:13px;color:#203c32}
+#note::placeholder{color:#798d83}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#choices.medium{grid-template-columns:repeat(6,minmax(0,1fr))}#choices.medium button{grid-column:span 2}#choices.medium button:nth-child(n+4){grid-column:span 3}
+#choices.long{grid-template-columns:repeat(2,minmax(0,1fr))}#choices.long button:last-child{grid-column:1/-1}
+#choices button{padding:11px 12px;min-height:54px;color:#243f36;border-color:#d7e0d6;gap:9px;font-size:var(--body);line-height:1.4;background:#fff;box-shadow:0 2px 3px #13392003;transition:background .15s,border-color .15s}
+#choices button .circle{background:#f0f4ee;color:#425f53}.tools #choices button:hover{background:#f2f9f2;border-color:#85a990}.tools #choices button[aria-pressed=true]{background:#e0f4e9;border-color:#14624d;color:#0b4d38;box-shadow:inset 0 0 0 1px #14624d}.tools #choices button[aria-pressed=true] .circle{color:white;background:#14624d}
+.actionrow{display:flex;align-items:center;justify-content:space-between;margin:24px calc(-1 * var(--pad)) 0;padding:17px var(--pad);background:#f4f5ed;border-top:1px solid #e2e6db;gap:12px}
+.actionrow #notice{font-size:15px;margin:0;color:#536a60;font-weight:485}.actionrow #show,.advance{width:auto;min-width:200px;font-size:17px;min-height:49px;padding:8px 26px;border-radius:13px;gap:10px}
+.action:hover,.advance:hover{background:#0d4836}.toolHead #reset:disabled{color:#789185}
+.tools.revealed .actionrow{margin-top:0;justify-content:flex-start;background:transparent;border:none;padding:0}.tools.revealed #show{color:var(--forest);background:#edf3ec;border:1px solid #d7e1d5;min-height:46px;margin:0;position:absolute;left:0;bottom:23px;min-width:162px}
+.tools.revealed{position:relative}.tools.revealed #notice{display:none}
+.result{display:flex;gap:16px;align-items:baseline;background:#e2f4e8;color:#0f553e;border-radius:14px;padding:17px 22px}.result #status{font-size:16px;font-weight:680;line-height:1.5;flex-shrink:0}
+#slot #solution{padding:20px 0 23px}#reason{color:var(--forest);font-weight:710;margin-top:23px}#steps{color:#263e34}#steps li+li{border:0;padding-top:0}#steps li+li:before{top:4px}#steps li{padding-bottom:13px}#steps li:before{background:#dfefe3;color:#12533d}#mine{background:#f9f8ee;margin-top:12px;font-size:var(--body)}
+.end{display:flex;justify-content:flex-end;margin-top:7px}.advance{min-height:46px;min-width:160px}.dhead{color:white;background:linear-gradient(110deg,#126552,#104634)}.dhead small{color:#ffe2a7}.dhead button{background:#fff2}.dhead button:hover{background:#ffffff40}.contents section{border:1px solid var(--line)}#index,#sheet{background:#fffdf6}.home p,.home .contents{padding:0 22px 22px}.home p{margin:18px 0 0;color:#38594d}.home .intro b{color:#ffedbf}.home footer.wrap{display:none}.chapter[aria-current],.chapter:hover{background:#ecf6ea}
+.numbers{flex-wrap:wrap;row-gap:7px}.group{max-width:100%;flex-wrap:wrap}
+@media(max-width:1040px){.scene:has(.tableWrap){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media(max-width:1080px){.wrap{width:94%}.numbers{gap:18px}.group{gap:4px}.num{min-width:34px}.scene:has(figure),.scene:has(.tableWrap){gap:22px}.intro:before{background-position:77% bottom;opacity:.65}}
+@media(max-width:900px){#choices:not(.long){grid-template-columns:repeat(6,minmax(0,1fr))}#choices:not(.long) button{grid-column:span 2}#choices:not(.long) button:nth-child(n+4){grid-column:span 3}}
+@media(max-width:800px){
+:root{--pad:22px}body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.home{padding-bottom:20px}
+.mast{height:67px}.brand{font-size:14px;letter-spacing:.13em;gap:6px}.brand .insignia{width:33px;height:27px}.back a,.all{height:38px;font-size:14px;padding:0 12px}
+.lesson,.home main{border-radius:19px}.intro,.home .intro{padding:17px var(--pad)}.intro h1,.home .intro h1{font-size:26px}.kicker{font-size:13px}.nav strong{font-size:14px;text-align:right}.numbers{padding:11px var(--pad);scrollbar-width:none}.group>b{font-size:14px}.num{min-width:36px;min-height:36px}
+.paper{padding-bottom:19px}.paperTop{padding:16px 0 10px}.paperTop .size button{min-height:31px;width:40px}
+.scene:has(figure),.scene:has(.tableWrap),.scene:has(table tr>:nth-child(5)){grid-template-columns:minmax(0,1fr);gap:13px}
+#exercise h2{font-size:calc(23px + var(--adjust));margin-bottom:9px}#exercise figure{min-height:0;padding:7px 4px}#exercise figure svg{max-height:176px;font-size:19px}
+#exercise .ask{margin-top:16px;padding-top:15px;grid-template-columns:26px minmax(0,1fr);gap:9px}
+#exercise .ask:before{font-size:17px;line-height:27px;border-radius:9px}
+#choices button{min-height:47px;padding:9px 11px;gap:8px}.toolHead{margin:12px 0 7px}.actionrow{display:none}#note{height:86px}
+.dock{background:#fffdf6fa;padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom));border-top-color:#d7dfd6;box-shadow:0 -5px 16px #12372814}.dock .action{background:#105943}.dock>button:not(.action){background:#edf3e9;border:1px solid #d2ded1}
+#sheet #solution{padding-bottom:max(22px,env(safe-area-inset-bottom))}.result{display:block;padding:14px 17px}.result #status{font-size:15px;margin-bottom:5px}.advance{width:100%}#steps li+li:before{top:3px}
+.home .intro b{font-size:14px}.home .contents,.home p{padding:0 14px 14px}
+}
+@media(max-width:590px){
+:root{--pad:17px}.wrap{width:94%}.mast{height:59px}.back{gap:6px}.back a{display:none}.all{height:34px;padding:0 10px;gap:6px;font-size:13px;border-radius:11px}.brand{font-size:13px;font-weight:800}.brand .insignia{width:31px;height:24px}
+.intro,.home .intro{padding:14px var(--pad)}.intro:before{background-position:90% bottom;opacity:.44}.intro h1,.home .intro h1{font-size:23px;margin:4px 0 0}.kicker{font-size:12px;gap:6px}
+.nav strong{min-width:auto;font-size:13px}.numbers{padding:9px var(--pad);gap:18px}.num{min-width:35px;min-height:36px}.group{gap:4px}
+#exercise{line-height:1.65}#exercise h2{font-size:calc(22px + var(--adjust))}.tableWrap td,.tableWrap th{padding:8px 4px}.paperTop{padding:13px 0 10px}
+#choices,.tools #choices.medium,.tools #choices.long{display:flex;flex-direction:column;gap:7px}
+#choices button{font-size:var(--body)}#note::placeholder{font-size:15px}
+}
+@media(max-width:360px){:root{--pad:13px}.mast{height:54px}.intro{gap:4px}.nav strong{font-size:12px}.intro h1{font-size:21px}.group>b{font-size:13px}.tableWrap td,.tableWrap th{padding-inline:2px}.kicker{gap:4px;font-size:11px}}
+@media print{body:before,body:after,.actionrow,.toolHead button,.nav,.mast,.numbers,.dock,.end,.paperTop .size,.back{display:none!important}body{padding:0}.intro,.home .intro{color:#123f36;background:none;padding-bottom:5px}.intro:before{display:none}.kicker{color:inherit}.wrap{width:100%}.lesson,.home main{box-shadow:none}.paper{padding-top:0}#exercise figure,.ask,#choices,.result,li{break-inside:avoid}body:has(dialog[open]){overflow:visible}}
+@media screen and (max-width:800px){
+.numbers{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;overflow:visible}
+.group{display:grid;grid-template-columns:32px repeat(auto-fit,minmax(35px,1fr));align-items:center;gap:5px}
+.group:only-child{grid-template-columns:56px repeat(auto-fit,minmax(35px,1fr))}
+.group>b{grid-row:1/-1;line-height:1.3;text-align:left;margin:0;font-size:13px}
+.group .num{min-width:0;width:100%;min-height:33px;font-size:14px;border-radius:9px}
+}
+@media screen and (max-width:590px){
+.group,.group:only-child{grid-template-columns:29px repeat(8,minmax(0,1fr));gap:4px}
+.group>b{grid-row:1;align-self:start;padding-top:8px;font-size:12.5px}
+.group:only-child>b{grid-row:1/span 2;align-self:center;padding-top:0}
+.group .num:nth-child(10){grid-column:2}
+}
+@media screen and (min-width:591px) and (max-width:800px){
+.group,.group:only-child{grid-template-columns:52px repeat(10,minmax(0,1fr))}
+.group .num:nth-child(12){grid-column:2}
+}
+@media screen and (max-width:360px){
+.group,.group:only-child{grid-template-columns:26px repeat(8,minmax(0,1fr));gap:3px}
+.group .num{font-size:13px}
+}
+@media screen and (max-height:800px) and (min-width:801px){
+.mast{height:66px}.intro,.home .intro{padding-block:14px}.numbers{padding-block:10px}.paperTop{padding-block:13px 9px}
+#exercise figure{padding-block:6px}#exercise .ask{margin-top:16px;padding-top:15px}.toolHead{margin:11px 0 7px}.actionrow{margin-top:17px;padding-block:12px}
+}
+@media screen and (min-width:801px){.numbers:has(.num:nth-child(14)) .num{min-width:34px}}
+
+.paperTop>div.viewTools{gap:12px}
+#zoomFig{height:35px;min-height:34px;padding:0 11px;gap:6px;line-height:1.3;font-size:14px;font-weight:615;color:#285a4a;border:1px solid #d6e1d8;border-radius:10px}
+#zoomFig span{font-size:inherit;color:inherit}
+#zoomFig:hover{background:#eef7ed}
+#exercise figure{cursor:zoom-in;position:relative;margin:0;align-self:stretch;min-width:0}
+#exercise figure svg{max-height:237px;font-weight:620;letter-spacing:-.012em}
+#exercise .copy .tableWrap{margin:15px 0 0}
+#exercise .scene:has(.tableWrap){grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:26px}
+#exercise .scene:has(.tableWrap) figure{align-self:center}
+#exercise .tableWrap table{font-size:.86em}
+#exercise .tableWrap td,#exercise .tableWrap th{padding:7px 8px}
+#claims{display:grid;list-style:none;padding:6px 20px;margin:15px 0 0;gap:0;background:#f7f8f1;border:1px solid #dce5d7;border-radius:16px}
+#claims li,.statement{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:baseline;gap:12px;line-height:1.6;font-weight:505;font-size:calc(18px + var(--adjust));color:#253f35}
+#claims li{padding:9px 0}
+#claims li+li{border-top:1px solid #dfe7d9}
+.letter{display:inline-grid;place-items:center;min-height:27px;width:27px;background:#e3ebdf;border-radius:8px;color:#2b4d3d;font-weight:715;font-size:16px;line-height:1}
+#claims .marked .letter{color:#fff;background:var(--forest)}
+#claims .marked{color:#0f4b38}
+.explained #claims{display:none}
+#choices.sets{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#choices.sets button{grid-column:auto;letter-spacing:-.035em;font-weight:575;line-height:1.35}
+#choices button span:last-child{min-width:0;text-wrap:pretty}
+#choices button[aria-pressed=true]{outline-offset:3px}
+#exercise .ask{margin-top:20px;padding-top:17px}
+#steps.reasonList{display:grid;gap:11px}
+#steps.reasonList li{padding:14px 19px;background:#f6f8f2;border:1px solid #e0e8dc;border-radius:14px}
+#steps.reasonList li:before{display:none}
+#steps.reasonList .statement{grid-template-columns:27px minmax(0,1fr) auto;align-items:baseline;font-weight:650}
+#steps.reasonList p{margin:6px 0 0 39px;color:#3a5349;line-height:1.66}
+.verdict{font-size:14px;font-weight:710;line-height:1.35;border-radius:8px;padding:5px 9px}
+.verdict.yes{color:#05573c;background:#d8efdd}.verdict.no{color:#953b22;background:#fce6d9}
+#reason{margin:19px 0 14px}
+#solution{outline:none}
+#diagram{width:min(930px,96vw);overflow:hidden;max-height:95dvh;background:var(--wash);margin:auto;border-radius:20px}
+#diagram[open]{display:flex;flex-direction:column}
+#diagram .dhead{gap:16px;flex-shrink:0;line-height:1.4}
+#diagram .dhead h2{font-size:19px}
+#diagram .dhead button{flex-shrink:0}
+#canvasArea{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#a8bfb6 transparent;background-image:radial-gradient(#61897324 1px,transparent 1px);background-size:16px 16px}
+#diagramContent{padding:16px 7px;display:grid;place-items:center}
+#diagramContent svg{display:block;width:100%;font-size:18px;letter-spacing:-.012em;font-family:Alps,sans-serif;font-weight:620}
+.magTools{display:flex;justify-content:center;align-items:center;gap:9px;flex-shrink:0;background:#fffef9;padding:12px;border-top:1px solid var(--line);color:var(--forest)}
+.magTools button{width:40px;height:37px;background:#f6f9ef;border-radius:9px;border:1px solid var(--line);font-size:21px}.magTools strong{min-width:65px;text-align:center;font-size:16px}
+@media(max-width:1080px){#exercise .scene:has(.tableWrap){gap:17px}#exercise .tableWrap td,#exercise .tableWrap th{padding-inline:5px}}
+@media(min-width:801px) and (max-height:860px){#exercise .ask{padding-top:13px;margin-top:15px}#claims{padding-block:3px;margin-top:12px}#claims li{padding-block:7px}.paperTop{padding:14px 0 10px}.actionrow{margin-top:16px;padding-block:13px}#exercise figure svg{max-height:209px}}
+@media(max-width:900px){#choices.sets button{padding-inline:8px;gap:7px}}
+@media(max-width:800px){
+#exercise .scene:has(.tableWrap){grid-template-columns:minmax(0,1fr);gap:14px}
+#exercise .copy .tableWrap{margin-top:12px}
+#exercise .ask{padding-top:14px;margin-top:15px}
+#exercise figure{min-height:0;padding:6px}
+#exercise figure svg{max-height:197px;font-size:18px}
+#claims{margin-top:13px;padding:4px 14px;border-radius:13px}
+#claims li,.statement{font-size:var(--body);line-height:1.58;gap:9px;grid-template-columns:25px minmax(0,1fr)}
+.letter{width:25px;min-height:25px;font-size:15px}
+#steps.reasonList li{padding:12px}
+#steps.reasonList .statement{grid-template-columns:25px minmax(0,1fr) auto;font-size:var(--body);gap:8px}
+#steps.reasonList p{margin:8px 0 0;font-size:var(--body)}.verdict{font-size:13px;padding:4px 7px}
+#zoomFig{height:33px;min-height:31px}
+#reason{font-size:19px;margin-bottom:11px}
+#diagramContent{padding:12px 0}
+#diagram .dhead h2{font-size:17px}
+#choices.sets,#choices:not(.long).sets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#choices.sets button,#choices.sets button:nth-child(n+4){grid-column:span 2}
+#choices.sets button:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:590px){
+.paperTop>div.viewTools{gap:7px}
+#zoomFig{width:35px;padding:0}
+#zoomFig span{display:none}
+#exercise .tableWrap td,#exercise .tableWrap th{padding-inline:4px}
+#claims{padding:3px 10px}
+#claims li{padding:10px 0}
+#choices.sets button{min-height:44px;gap:6px;padding:8px;grid-template-columns:22px minmax(0,1fr);font-size:calc(16px + var(--adjust))}
+#choices.sets .circle{height:22px;width:22px;font-size:13px}
+#choices.sets button span:last-child{word-break:keep-all}
+}
+@media(max-width:360px){
+.paperTop>div{gap:6px}.paperTop .badge{font-size:13px;padding-inline:7px}.paperTop #kind{font-size:13px}.paperTop .size button{width:35px}
+#exercise .tableWrap td,#exercise .tableWrap th{padding-inline:2px}
+#choices.sets button{padding-inline:5px;gap:4px;grid-template-columns:19px minmax(0,1fr)}
+#choices.sets .circle{width:19px;height:19px}
+}
+@media print{#zoomFig,.magTools{display:none}#claims,.statement,#steps.reasonList li{break-inside:avoid}}
+</style></head>
+<body class="unit-1"><svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 5"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15L16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"/></symbol>
+</defs></svg>
+<header class="mast"><div class="wrap bar">
+<a class="brand" href="https://sseunging.github.io/wooniverse-/#home" title="WOONIVERSE 메인으로"><i class="insignia" aria-hidden="true"><i class="insignia-star"></i></i>WOONIVERSE</a>
+<nav class="back"><a href="https://sseunging.github.io/wooniverse-/practice.html?course=integrated-1#unit/matter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>문제풀이</a>
+<button class="all" id="openIndex"><svg class="ico"><use href="#grid"/></svg>전체 단원</button></nav>
+</div></header>
+
+<main class="wrap lesson">
+<section class="intro">
+<div class="topic"><div class="kicker">통합과학1 <span>›</span> Ⅱ  물질과 규칙성</div><h1>물질의 전기적 성질과 활용</h1></div>
+<div class="nav"><button data-move="-1" aria-label="이전 문제"><svg class="ico"><use href="#left"/></svg></button><strong id="position"></strong><button data-move="1" aria-label="다음 문제"><svg class="ico"><use href="#right"/></svg></button></div>
+</section>
+<nav class="numbers" aria-label="문제 번호" id="numbers"></nav>
+<article class="paper">
+<div class="paperTop"><div><span class="badge" id="type"></span><span id="kind"></span></div>
+<div class="viewTools"><button id="zoomFig" aria-label="그림 확대" title="그림 확대" aria-haspopup="dialog"><svg class="ico"><use href="#zoom"/></svg><span>그림 확대</span></button><div class="size" role="group" aria-label="글자 크기"><button id="minus" title="글자 작게" aria-label="글자 작게">가<span>−</span></button><button id="plus" title="글자 크게" aria-label="글자 크게">가<span>＋</span></button></div></div>
+</div><div id="exercise"></div>
+<ol id="claims" aria-label="보기" hidden></ol>
+<div class="tools">
+<div id="work">
+<div class="toolHead"><h2><svg class="ico"><use href="#pencil"/></svg><span id="task"></span></h2><button id="reset"><svg class="ico"><use href="#reset"/></svg>지우기</button></div>
+<div id="choices" role="group" aria-label="답 선택"></div>
+
+</div>
+<div id="slot"><section id="solution" tabindex="-1" aria-label="정답과 해설" hidden>
+<div class="result"><div id="status"></div><div id="key"></div></div>
+
+<h2 id="reason">단계별 풀이</h2><ol id="steps"></ol>
+<div class="end"><button data-move="1" class="advance">다음 문제</button></div>
+</section></div>
+<div class="actionrow"><p id="notice"></p><button class="action" id="show" aria-expanded="false" aria-controls="solution"><svg class="ico"><use href="#book"/></svg><span>해설 바로 보기</span></button></div>
+</div></article></main>
+<nav class="dock" aria-label="문제 이동"><button data-move="-1" aria-label="이전 문제"><svg class="ico"><use href="#left"/></svg></button><button class="action" id="mobileShow"><svg class="ico"><use href="#book"/></svg>해설 바로 보기</button><button data-move="1" aria-label="다음 문제"><svg class="ico"><use href="#right"/></svg></button></nav>
+<dialog id="index" aria-label="전체 단원"><div class="dhead"><h2>통합과학1 <small>304문항</small></h2><button data-close aria-label="닫기"><svg class="ico"><use href="#close"/></svg></button></div><div class="contents"><section><h2>Ⅰ  과학의 기초</h2><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_1_%EA%B8%B0%EB%B3%B8%EB%9F%89%EA%B3%BC%20%EC%B8%A1%EC%A0%95.html"><span class="ord">01</span><span>기본량과 측정<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_1_%EC%8B%A0%ED%98%B8%EC%99%80%20%EB%94%94%EC%A7%80%ED%84%B8%20%EC%A0%95%EB%B3%B4.html"><span class="ord">02</span><span>신호와 디지털 정보<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_1_%EA%B3%BC%ED%95%99%EC%9D%98%20%EA%B8%B0%EC%B4%88%20%EC%A2%85%ED%95%A9.html"><span class="ord">✦</span><span>종합 문제<small>통합 실전</small></span><em>16문항</em></a></section><section><h2>Ⅱ  물질과 규칙성</h2><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EC%9A%B0%EC%A3%BC%20%EC%B4%88%EA%B8%B0%EC%9D%98%20%EC%9B%90%EC%86%8C.html"><span class="ord">01</span><span>우주 초기의 원소<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EC%A7%80%EA%B5%AC%EC%99%80%20%EC%83%9D%EB%AA%85%EC%B2%B4%EB%A5%BC%20%EC%9D%B4%EB%A3%A8%EB%8A%94%20%EC%9B%90%EC%86%8C%EC%9D%98%20%EC%83%9D%EC%84%B1.html"><span class="ord">02</span><span>지구와 생명체를 이루는 원소의 생성<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EC%9B%90%EC%86%8C%EC%9D%98%20%EC%A3%BC%EA%B8%B0%EC%84%B1.html"><span class="ord">03</span><span>원소의 주기성<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%ED%99%94%ED%95%99%20%EA%B2%B0%ED%95%A9%EA%B3%BC%20%EB%AC%BC%EC%A7%88%EC%9D%98%20%EC%84%B1%EC%A7%88.html"><span class="ord">04</span><span>화학 결합과 물질의 성질<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EC%9E%90%EC%97%B0%EC%9D%98%20%EA%B5%AC%EC%84%B1%20%EB%AC%BC%EC%A7%88.html"><span class="ord">05</span><span>자연의 구성 물질<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" aria-current="page" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EB%AC%BC%EC%A7%88%EC%9D%98%20%EC%A0%84%EA%B8%B0%EC%A0%81%20%EC%84%B1%EC%A7%88%EA%B3%BC%20%ED%99%9C%EC%9A%A9.html"><span class="ord">06</span><span>물질의 전기적 성질과 활용<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_2_%EB%AC%BC%EC%A7%88%EA%B3%BC%20%EA%B7%9C%EC%B9%99%EC%84%B1%20%EC%A2%85%ED%95%A9.html"><span class="ord">✦</span><span>종합 문제<small>통합 실전</small></span><em>16문항</em></a></section><section><h2>Ⅲ  시스템과 상호작용</h2><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98%20%EA%B5%AC%EC%84%B1%20%EC%9A%94%EC%86%8C.html"><span class="ord">01</span><span>지구시스템의 구성 요소<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9.html"><span class="ord">02</span><span>지구시스템의 상호작용<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%A7%80%EA%B6%8C%EC%9D%98%20%EB%B3%80%ED%99%94.html"><span class="ord">03</span><span>지권의 변화<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%A4%91%EB%A0%A5%EC%9E%A5%20%EB%82%B4%EC%9D%98%20%EC%9A%B4%EB%8F%99.html"><span class="ord">04</span><span>중력장 내의 운동<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%9A%B4%EB%8F%99%EB%9F%89%EA%B3%BC%20%EC%B6%A9%EA%B2%A9%EB%9F%89.html"><span class="ord">05</span><span>운동량과 충격량<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%83%9D%EB%AA%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EB%8B%A8%EC%9C%84.html"><span class="ord">06</span><span>생명 시스템의 기본 단위<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EB%AC%BC%EC%A7%88%EB%8C%80%EC%82%AC%EC%99%80%20%ED%9A%A8%EC%86%8C.html"><span class="ord">07</span><span>물질대사와 효소<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%84%B8%ED%8F%AC%20%EB%82%B4%20%EC%A0%95%EB%B3%B4%EC%9D%98%20%ED%9D%90%EB%A6%84.html"><span class="ord">08</span><span>세포 내 정보의 흐름<small>기본 9 · 적용 7</small></span><em>16문항</em></a><a class="chapter" href="%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%991_3_%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EC%83%81%ED%98%B8%EC%9E%91%EC%9A%A9%20%EC%A2%85%ED%95%A9.html"><span class="ord">✦</span><span>종합 문제<small>통합 실전</small></span><em>16문항</em></a></section></div></dialog>
+<dialog id="sheet" aria-label="정답과 해설"><div class="dhead"><h2 id="mobileTitle"></h2><button data-close aria-label="해설 닫기"><svg class="ico"><use href="#close"/></svg></button></div></dialog>
+<dialog id="diagram" aria-labelledby="diagramTitle"><div class="dhead"><h2 id="diagramTitle"></h2><button data-close aria-label="그림 닫기"><svg class="ico"><use href="#close"/></svg></button></div><div id="canvasArea" tabindex="0" role="region" aria-label="확대된 그림"><div id="diagramContent"></div></div><div class="magTools"><button id="magOut" aria-label="그림 축소">−</button><strong id="magStatus" aria-live="polite"></strong><button id="magIn" aria-label="그림 더 확대">＋</button></div></dialog>
+<script type="application/json" id="data">{"m":{"id":"is2-5","name":"물질의 전기적 성질과 활용","file":"통합과학1_2_물질의 전기적 성질과 활용.html","count":16,"unit":"Ⅱ  물질과 규칙성","u":1},"list":[{"i":128,"k":"B","hash":"B01","seq":"01","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>전류가 가장 잘 흐르는 재료\u003c/h2>\u003cp>같은 모양과 크기의 다섯 막대에 같은 전압을 걸었다. 모두 실온에서 건조하다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"전류가 가장 잘 흐르는 재료\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"28\" y=\"50\" width=\"72\" height=\"58\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"64\" y=\"85\" fill=\"white\" text-anchor=\"middle\" >구리\u003c/text>\u003crect x=\"111\" y=\"50\" width=\"72\" height=\"58\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"147\" y=\"85\" fill=\"white\" text-anchor=\"middle\" >유리\u003c/text>\u003crect x=\"194\" y=\"50\" width=\"72\" height=\"58\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"85\" fill=\"white\" text-anchor=\"middle\" >고무\u003c/text>\u003crect x=\"277\" y=\"50\" width=\"72\" height=\"58\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"313\" y=\"85\" fill=\"white\" text-anchor=\"middle\" >종이\u003c/text>\u003crect x=\"360\" y=\"50\" width=\"72\" height=\"58\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"396\" y=\"85\" fill=\"white\" text-anchor=\"middle\" >나무\u003c/text>\u003ctext x=\"230\" y=\"147\" fill=\"#284955\" text-anchor=\"middle\" >건조한 상태\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>전류가 가장 잘 흐르는 막대는?\u003c/div>\u003c/div>","opts":["종이","구리","고무","나무","유리"],"pick":2,"answer":"②　구리","facts":null,"truth":null,"steps":["금속에는 비교적 자유롭게 움직일 수 있는 전자가 많다.","제시된 재료 중 금속인 구리는 좋은 도체이다."]},{"i":129,"k":"B","hash":"B02","seq":"02","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>전선 겉과 속의 역할\u003c/h2>\u003cp>전선은 금속 심 B를 유연한 피복 A로 둘러싼 구조이다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"전선 겉과 속의 역할\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"36\" y=\"56\" width=\"286\" height=\"59\" rx=\"4\" fill=\"#346eb4\"/>\u003crect x=\"178\" y=\"73\" width=\"243\" height=\"25\" rx=\"4\" fill=\"#cd7b27\"/>\u003ctext x=\"114\" y=\"39\" fill=\"#284955\" text-anchor=\"middle\" >A\u003c/text>\u003cline x1=\"114\" y1=\"42\" x2=\"114\" y2=\"56\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003ctext x=\"375\" y=\"135\" fill=\"#284955\" text-anchor=\"middle\" >B\u003c/text>\u003cline x1=\"375\" y1=\"101\" x2=\"375\" y2=\"116\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>피복 A에 알맞은 전기적 성질은?\u003c/div>\u003c/div>","opts":["전도도가 매우 크다","자유 전자가 많다","전류가 거의 흐르지 않는다","항상 빛을 낸다","전류를 한 방향으로만 흘린다"],"pick":3,"answer":"③　전류가 거의 흐르지 않는다","facts":null,"truth":null,"steps":["금속 심은 전류가 지나는 통로이다.","피복은 전류가 밖으로 흐르지 않도록 부도체로 만든다."]},{"i":130,"k":"B","hash":"B03","seq":"03","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>금속 속을 움직이는 입자\u003c/h2>\u003cp>금속에 전압을 걸자 음전하를 띤 입자 X들이 일정한 방향으로 이동하는 경향을 보였다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"금속 속을 움직이는 입자\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003ccircle cx=\"77\" cy=\"44\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"77\" y=\"50\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"178\" cy=\"44\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"178\" y=\"50\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"279\" cy=\"44\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"279\" y=\"50\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"380\" cy=\"44\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"380\" y=\"50\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"77\" cy=\"126\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"77\" y=\"132\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"178\" cy=\"126\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"178\" y=\"132\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"279\" cy=\"126\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"279\" y=\"132\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"380\" cy=\"126\" r=\"18\" fill=\"#007d70\"/>\u003ctext x=\"380\" y=\"132\" fill=\"white\" text-anchor=\"middle\" >＋\u003c/text>\u003ccircle cx=\"97\" cy=\"83\" r=\"7\" fill=\"#346eb4\"/>\u003cline x1=\"109\" y1=\"83\" x2=\"364\" y2=\"83\" stroke=\"#346eb4\" stroke-width=\"2.7\" />\u003cpath d=\"M0 0l-11 -5 2 5 -2 5Z\" transform=\"translate(364 83) rotate(0)\" fill=\"#346eb4\"/>\u003ctext x=\"384\" y=\"91\" fill=\"#284955\" text-anchor=\"middle\" >X\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>X의 이름은?\u003c/div>\u003c/div>","opts":["원자핵","양성자","중성자","양공","자유 전자"],"pick":5,"answer":"⑤　자유 전자","facts":null,"truth":null,"steps":["금속의 양이온은 대체로 자기 자리에서 진동한다.","금속에서 전하를 운반하는 음전하 입자는 자유 전자이다."]},{"i":131,"k":"B","hash":"B04","seq":"04","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>전도도를 조절하는 재료\u003c/h2>\u003cp>두 원소의 전도도는 온도나 첨가한 불순물에 따라 크게 달라진다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"전도도를 조절하는 재료\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"37\" y=\"54\" width=\"162\" height=\"48\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"118\" y=\"84\" fill=\"white\" text-anchor=\"middle\" >규소\u003c/text>\u003crect x=\"261\" y=\"54\" width=\"162\" height=\"48\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"342\" y=\"84\" fill=\"white\" text-anchor=\"middle\" >저마늄\u003c/text>\u003ctext x=\"118\" y=\"134\" fill=\"#284955\" text-anchor=\"middle\" >Si\u003c/text>\u003ctext x=\"342\" y=\"134\" fill=\"#284955\" text-anchor=\"middle\" >Ge\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>전자 소자 재료로 쓰이는 두 물질의 분류는?\u003c/div>\u003c/div>","opts":["반도체","강자성체","염화물","단백질","알칼리 금속"],"pick":1,"answer":"①　반도체","facts":null,"truth":null,"steps":["규소와 저마늄은 전기 전도도를 조절하기 쉬운 물질이다.","이러한 성질을 이용해 반도체 소자를 만든다."]},{"i":132,"k":"B","hash":"B05","seq":"05","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>결정 속 규소의 이웃\u003c/h2>\u003cp>순수한 규소 결정의 일부를 평면에 나타냈다. 선 한 개는 이웃한 원자와의 공유 결합을 뜻한다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"결정 속 규소의 이웃\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cline x1=\"156\" y1=\"84\" x2=\"304\" y2=\"84\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003cline x1=\"230\" y1=\"29\" x2=\"230\" y2=\"139\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003ccircle cx=\"230\" cy=\"84\" r=\"24\" fill=\"#d25839\"/>\u003ctext x=\"230\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"156\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"156\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"304\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"304\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"29\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"35\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"139\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"145\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ctext x=\"383\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >규소 결정\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>가운데 규소 원자가 직접 결합한 이웃 수는?\u003c/div>\u003c/div>","opts":["1개","2개","3개","4개","5개"],"pick":4,"answer":"④　4개","facts":null,"truth":null,"steps":["규소에는 원자가 전자가 4개 있다.","이웃 네 원자와 전자쌍을 하나씩 공유한다."]},{"i":133,"k":"B","hash":"B06","seq":"06","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>전자를 더 내놓는 원소\u003c/h2>\u003cp>규소 결정 일부에 원자가 전자 5개인 인을 첨가했다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"전자를 더 내놓는 원소\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cline x1=\"156\" y1=\"84\" x2=\"304\" y2=\"84\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003cline x1=\"230\" y1=\"29\" x2=\"230\" y2=\"139\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003ccircle cx=\"230\" cy=\"84\" r=\"24\" fill=\"#d25839\"/>\u003ctext x=\"230\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >P\u003c/text>\u003ccircle cx=\"156\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"156\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"304\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"304\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"29\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"35\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"139\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"145\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ctext x=\"383\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >인 첨가\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>이 반도체의 주된 전하 운반자는?\u003c/div>\u003c/div>","opts":["양공","전자","양성자","중성자","규소 원자핵"],"pick":2,"answer":"②　전자","facts":null,"truth":null,"steps":["인이 이웃과 네 개의 공유 결합을 하고 나면 전자 하나가 상대적으로 약하게 묶인다.","이 전자가 쉽게 이동할 수 있어 전자가 주된 운반자인 n형이 된다."]},{"i":134,"k":"B","hash":"B07","seq":"07","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>빈자리로 설명하는 전류\u003c/h2>\u003cp>규소 결정에 원자가 전자가 3개인 붕소가 들어가면 결합 전자가 부족한 자리가 생긴다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"빈자리로 설명하는 전류\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cline x1=\"156\" y1=\"84\" x2=\"304\" y2=\"84\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003cline x1=\"230\" y1=\"29\" x2=\"230\" y2=\"139\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003ccircle cx=\"230\" cy=\"84\" r=\"24\" fill=\"#d25839\"/>\u003ctext x=\"230\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >B\u003c/text>\u003ccircle cx=\"156\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"156\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"304\" cy=\"84\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"304\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"29\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"35\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ccircle cx=\"230\" cy=\"139\" r=\"21\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"145\" fill=\"white\" text-anchor=\"middle\" >Si\u003c/text>\u003ctext x=\"383\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >붕소 첨가\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>이 빈자리를 양전하를 띤 것처럼 다룰 때 부르는 이름은?\u003c/div>\u003c/div>","opts":["양공","광자","중성자","핵자","자유 전자"],"pick":1,"answer":"①　양공","facts":null,"truth":null,"steps":["이웃 전자가 빈자리를 채우면 원래 전자가 있던 곳이 비게 된다.","빈자리가 양전하처럼 이동한다고 보며 이를 양공이라 한다."]},{"i":135,"k":"B","hash":"B08","seq":"08","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>한쪽으로만 흐르는 전류\u003c/h2>\u003cp>두 단자를 가진 반도체 소자가 전류를 주로 한 방향으로만 흐르게 한다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"한쪽으로만 흐르는 전류\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cline x1=\"78\" y1=\"84\" x2=\"382\" y2=\"84\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003crect x=\"138\" y=\"51\" width=\"92\" height=\"66\" rx=\"7\" fill=\"#d25839\"/>\u003ctext x=\"184\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >p\u003c/text>\u003crect x=\"230\" y=\"51\" width=\"92\" height=\"66\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"276\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >n\u003c/text>\u003ctext x=\"51\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >A\u003c/text>\u003ctext x=\"409\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >B\u003c/text>\u003ctext x=\"230\" y=\"146\" fill=\"#284955\" text-anchor=\"middle\" >두 종류의 반도체를 접합\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>이 소자의 이름은?\u003c/div>\u003c/div>","opts":["축전기","전동기","저항기","다이오드","변압기"],"pick":4,"answer":"④　다이오드","facts":null,"truth":null,"steps":["p형과 n형 반도체를 접합하면 전압 방향에 따라 전류가 다르게 흐른다.","이런 특성을 가진 대표적인 두 단자 소자가 다이오드이다."]},{"i":136,"k":"B","hash":"B09","seq":"09","label":"기본","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>마이크가 받은 작은 신호\u003c/h2>\u003cp>마이크에서 온 작은 전기 신호를 같은 모양의 더 큰 신호로 바꿨다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"마이크가 받은 작은 신호\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cpath d=\"M35.0 83.0 L36.0 81.4 L37.0 79.9 L38.0 78.5 L38.9 77.1 L39.9 75.9 L40.9 74.9 L41.9 74.1 L42.9 73.5 L43.9 73.1 L44.8 73.0 L45.8 73.1 L46.8 73.5 L47.8 74.1 L48.8 74.9 L49.8 75.9 L50.7 77.1 L51.7 78.5 L52.7 79.9 L53.7 81.4 L54.7 83.0 L55.6 84.6 L56.6 86.1 L57.6 87.5 L58.6 88.9 L59.6 90.1 L60.6 91.1 L61.5 91.9 L62.5 92.5 L63.5 92.9 L64.5 93.0 L65.5 92.9 L66.5 92.5 L67.5 91.9 L68.4 91.1 L69.4 90.1 L70.4 88.9 L71.4 87.5 L72.4 86.1 L73.3 84.6 L74.3 83.0 L75.3 81.4 L76.3 79.9 L77.3 78.5 L78.3 77.1 L79.3 75.9 L80.2 74.9 L81.2 74.1 L82.2 73.5 L83.2 73.1 L84.2 73.0 L85.2 73.1 L86.1 73.5 L87.1 74.1 L88.1 74.9 L89.1 75.9 L90.1 77.1 L91.0 78.5 L92.0 79.9 L93.0 81.4 L94.0 83.0 L95.0 84.6 L96.0 86.1 L97.0 87.5 L97.9 88.9 L98.9 90.1 L99.9 91.1 L100.9 91.9 L101.9 92.5 L102.8 92.9 L103.8 93.0 L104.8 92.9 L105.8 92.5 L106.8 91.9 L107.8 91.1 L108.8 90.1 L109.7 88.9 L110.7 87.5 L111.7 86.1 L112.7 84.6 L113.7 83.0 L114.7 81.4 L115.6 79.9 L116.6 78.5 L117.6 77.1 L118.6 75.9 L119.6 74.9 L120.5 74.1 L121.5 73.5 L122.5 73.1 L123.5 73.0 L124.5 73.1 L125.5 73.5 L126.5 74.1 L127.4 74.9 L128.4 75.9 L129.4 77.1 L130.4 78.5 L131.4 79.9 L132.3 81.4 L133.3 83.0 L134.3 84.6 L135.3 86.1 L136.3 87.5 L137.3 88.9 L138.3 90.1 L139.2 91.1 L140.2 91.9 L141.2 92.5 L142.2 92.9 L143.2 93.0 L144.2 92.9 L145.1 92.5 L146.1 91.9 L147.1 91.1 L148.1 90.1 L149.1 88.9 L150.1 87.5 L151.0 86.1 L152.0 84.6 L153.0 83.0\" fill=\"none\" stroke=\"#346eb4\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\u003crect x=\"181\" y=\"64\" width=\"98\" height=\"38\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"89\" fill=\"white\" text-anchor=\"middle\" >소자\u003c/text>\u003cpath d=\"M309.0 83.0 L310.0 77.4 L311.0 71.9 L311.9 66.7 L312.9 61.8 L313.9 57.5 L314.9 53.9 L315.9 50.9 L316.9 48.8 L317.9 47.4 L318.8 47.0 L319.8 47.4 L320.8 48.8 L321.8 50.9 L322.8 53.9 L323.8 57.5 L324.7 61.8 L325.7 66.7 L326.7 71.9 L327.7 77.4 L328.7 83.0 L329.6 88.6 L330.6 94.1 L331.6 99.3 L332.6 104.2 L333.6 108.5 L334.6 112.1 L335.6 115.1 L336.5 117.2 L337.5 118.6 L338.5 119.0 L339.5 118.6 L340.5 117.2 L341.4 115.1 L342.4 112.1 L343.4 108.5 L344.4 104.2 L345.4 99.3 L346.4 94.1 L347.4 88.6 L348.3 83.0 L349.3 77.4 L350.3 71.9 L351.3 66.7 L352.3 61.8 L353.3 57.5 L354.2 53.9 L355.2 50.9 L356.2 48.8 L357.2 47.4 L358.2 47.0 L359.1 47.4 L360.1 48.8 L361.1 50.9 L362.1 53.9 L363.1 57.5 L364.1 61.8 L365.1 66.7 L366.0 71.9 L367.0 77.4 L368.0 83.0 L369.0 88.6 L370.0 94.1 L370.9 99.3 L371.9 104.2 L372.9 108.5 L373.9 112.1 L374.9 115.1 L375.9 117.2 L376.9 118.6 L377.8 119.0 L378.8 118.6 L379.8 117.2 L380.8 115.1 L381.8 112.1 L382.8 108.5 L383.7 104.2 L384.7 99.3 L385.7 94.1 L386.7 88.6 L387.7 83.0 L388.6 77.4 L389.6 71.9 L390.6 66.7 L391.6 61.8 L392.6 57.5 L393.6 53.9 L394.6 50.9 L395.5 48.8 L396.5 47.4 L397.5 47.0 L398.5 47.4 L399.5 48.8 L400.4 50.9 L401.4 53.9 L402.4 57.5 L403.4 61.8 L404.4 66.7 L405.4 71.9 L406.4 77.4 L407.3 83.0 L408.3 88.6 L409.3 94.1 L410.3 99.3 L411.3 104.2 L412.3 108.5 L413.2 112.1 L414.2 115.1 L415.2 117.2 L416.2 118.6 L417.2 119.0 L418.1 118.6 L419.1 117.2 L420.1 115.1 L421.1 112.1 L422.1 108.5 L423.1 104.2 L424.1 99.3 L425.0 94.1 L426.0 88.6 L427.0 83.0\" fill=\"none\" stroke=\"#d25839\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\u003ctext x=\"98\" y=\"142\" fill=\"#284955\" text-anchor=\"middle\" >입력\u003c/text>\u003ctext x=\"371\" y=\"142\" fill=\"#284955\" text-anchor=\"middle\" >출력\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>이때 주로 이용한 트랜지스터의 작용은?\u003c/div>\u003c/div>","opts":["절연","정류","반사","굴절","증폭"],"pick":5,"answer":"⑤　증폭","facts":null,"truth":null,"steps":["출력 신호가 입력과 같은 모양을 유지하면서 진폭이 커졌다.","작은 신호로 큰 신호를 얻는 작용은 증폭이다."]},{"i":137,"k":"A","hash":"A01","seq":"01","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>같은 모양의 두 도선\u003c/h2>\u003cp>길이와 단면적이 같은 두 도선에 같은 전압을 걸었다. A에는 \u003cspan class=\"qty\">60 mA\u003c/span>, B에는 \u003cspan class=\"qty\">20 mA\u003c/span>가 흐른다. 온도는 같다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"같은 모양의 두 도선\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003ctext x=\"69\" y=\"59\" fill=\"#284955\" text-anchor=\"middle\" >A\u003c/text>\u003ctext x=\"69\" y=\"128\" fill=\"#284955\" text-anchor=\"middle\" >B\u003c/text>\u003crect x=\"133\" y=\"35\" width=\"270\" height=\"31\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"133\" y=\"104\" width=\"90\" height=\"31\" rx=\"4\" fill=\"#346eb4\"/>\u003ctext x=\"260\" y=\"23\" fill=\"#284955\" text-anchor=\"middle\" >A 60 mA\u003c/text>\u003ctext x=\"266\" y=\"128\" fill=\"#284955\" text-anchor=\"middle\" >B 20 mA\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>보기에서 옳은 것만을 있는 대로 고른 것은?\u003c/div>\u003c/div>","opts":["ㄱ","ㄷ","ㄱ, ㄴ","ㄱ, ㄷ","ㄴ, ㄷ"],"pick":4,"answer":"④　ㄱ, ㄷ","facts":["전류는 A에서 더 크다.","전기 전도도는 B가 더 크다.","도선의 저항은 B가 A의 3배이다."],"truth":[true,false,true],"steps":["\u003cspan class=\"qty\">60 mA\u003c/span>는 \u003cspan class=\"qty\">20 mA\u003c/span>의 3배이다.","모양이 같고 같은 전압에서 전류가 더 큰 A의 전도도가 더 크다.","저항은 전압을 전류로 나눈 값이다. B의 전류가 1/3이므로 저항은 3배이다."]},{"i":138,"k":"A","hash":"A02","seq":"02","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>온도에 따른 전도도\u003c/h2>\u003cp>어떤 순수한 반도체의 전기 전도도를 같은 기준으로 비교했다. 낮은 온도에서 2, 높은 온도에서 8이다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"온도에 따른 전도도\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003ctext x=\"69\" y=\"59\" fill=\"#284955\" text-anchor=\"middle\" >낮은 온도\u003c/text>\u003ctext x=\"69\" y=\"128\" fill=\"#284955\" text-anchor=\"middle\" >높은 온도\u003c/text>\u003crect x=\"133\" y=\"35\" width=\"64\" height=\"31\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"133\" y=\"104\" width=\"256\" height=\"31\" rx=\"4\" fill=\"#346eb4\"/>\u003ctext x=\"240\" y=\"58\" fill=\"#284955\" text-anchor=\"middle\" >2\u003c/text>\u003ctext x=\"413\" y=\"128\" fill=\"#284955\" text-anchor=\"middle\" >8\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>높은 온도에서의 전기 전도도는 낮은 온도의 몇 배인가?\u003c/div>\u003c/div>","opts":["2배","3배","4배","6배","8배"],"pick":3,"answer":"③　4배","facts":null,"truth":null,"steps":["두 값을 같은 기준으로 표시했으므로 직접 비교한다.","8 ÷ 2 = 4이므로 전도도는 4배이다."]},{"i":139,"k":"A","hash":"A03","seq":"03","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>불순물에 따른 차이\u003c/h2>\u003cp>규소에 소량의 인 또는 붕소를 각각 첨가했다. 두 시료 모두 외부와 전하를 주고받지 않았다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"불순물에 따른 차이\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"37\" y=\"54\" width=\"162\" height=\"48\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"118\" y=\"84\" fill=\"white\" text-anchor=\"middle\" >X\u003c/text>\u003crect x=\"261\" y=\"54\" width=\"162\" height=\"48\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"342\" y=\"84\" fill=\"white\" text-anchor=\"middle\" >Y\u003c/text>\u003ctext x=\"118\" y=\"134\" fill=\"#284955\" text-anchor=\"middle\" >규소에 인 첨가\u003c/text>\u003ctext x=\"342\" y=\"134\" fill=\"#284955\" text-anchor=\"middle\" >규소에 붕소 첨가\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>보기에서 옳은 것만을 있는 대로 고른 것은?\u003c/div>\u003c/div>","opts":["ㄴ","ㄷ","ㄱ, ㄴ","ㄱ, ㄷ","ㄱ, ㄴ, ㄷ"],"pick":1,"answer":"①　ㄴ","facts":["X는 전체적으로 음전하를 띤다.","Y는 양공이 주된 전하 운반자이다.","X보다 Y에 첨가한 원소의 원자가 전자 수가 2개 더 많다."],"truth":[false,true,false],"steps":["전도에 참여하는 전자가 많아도 시료 전체는 전기적으로 중성이다.","붕소는 원자가 전자가 규소보다 하나 적어 양공이 생기기 쉽다.","인은 5개, 붕소는 3개로 붕소 쪽이 2개 적다."]},{"i":140,"k":"A","hash":"A04","seq":"04","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>켜지는 표시등의 연결\u003c/h2>\u003cp>그림의 발광 다이오드를 순방향으로 연결해 표시등을 켜려 한다. 전압은 충분하고 회로에 전류 제한 저항이 있다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"켜지는 표시등의 연결\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cline x1=\"78\" y1=\"84\" x2=\"382\" y2=\"84\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003crect x=\"138\" y=\"51\" width=\"92\" height=\"66\" rx=\"7\" fill=\"#d25839\"/>\u003ctext x=\"184\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >p\u003c/text>\u003crect x=\"230\" y=\"51\" width=\"92\" height=\"66\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"276\" y=\"90\" fill=\"white\" text-anchor=\"middle\" >n\u003c/text>\u003ctext x=\"51\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >X\u003c/text>\u003ctext x=\"409\" y=\"90\" fill=\"#284955\" text-anchor=\"middle\" >Y\u003c/text>\u003ctext x=\"230\" y=\"149\" fill=\"#284955\" text-anchor=\"middle\" >발광 다이오드\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>X, Y에 연결할 전원의 극을 순서대로 고르면?\u003c/div>\u003c/div>","opts":["＋, −","−, ＋","＋, ＋","−, −","두 단자 모두 분리"],"pick":1,"answer":"①　＋, −","facts":null,"truth":null,"steps":["p형 쪽에 양극을, n형 쪽에 음극을 연결하면 순방향이다.","왼쪽 X가 p형이고 오른쪽 Y가 n형이므로 각각 ＋, −이다."]},{"i":141,"k":"A","hash":"A05","seq":"05","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>교류 신호의 절반\u003c/h2>\u003cp>같은 시간 동안의 입력과 출력이다. 이상적인 다이오드 한 개로 음의 반주기를 차단했다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"교류 신호의 절반\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003cpath d=\"M31.0 52.0 L32.5 49.5 L34.0 47.0 L35.5 44.6 L37.0 42.2 L38.5 40.0 L40.0 37.9 L41.6 35.9 L43.1 34.2 L44.6 32.6 L46.1 31.2 L47.6 30.1 L49.1 29.2 L50.6 28.5 L52.1 28.1 L53.6 28.0 L55.1 28.1 L56.6 28.5 L58.1 29.2 L59.7 30.1 L61.2 31.2 L62.7 32.6 L64.2 34.2 L65.7 35.9 L67.2 37.9 L68.7 40.0 L70.2 42.2 L71.7 44.6 L73.2 47.0 L74.7 49.5 L76.3 52.0 L77.8 54.5 L79.3 57.0 L80.8 59.4 L82.3 61.8 L83.8 64.0 L85.3 66.1 L86.8 68.1 L88.3 69.8 L89.8 71.4 L91.3 72.8 L92.8 73.9 L94.3 74.8 L95.9 75.5 L97.4 75.9 L98.9 76.0 L100.4 75.9 L101.9 75.5 L103.4 74.8 L104.9 73.9 L106.4 72.8 L107.9 71.4 L109.4 69.8 L110.9 68.1 L112.5 66.1 L114.0 64.0 L115.5 61.8 L117.0 59.4 L118.5 57.0 L120.0 54.5 L121.5 52.0 L123.0 49.5 L124.5 47.0 L126.0 44.6 L127.5 42.2 L129.0 40.0 L130.6 37.9 L132.1 35.9 L133.6 34.2 L135.1 32.6 L136.6 31.2 L138.1 30.1 L139.6 29.2 L141.1 28.5 L142.6 28.1 L144.1 28.0 L145.6 28.1 L147.1 28.5 L148.7 29.2 L150.2 30.1 L151.7 31.2 L153.2 32.6 L154.7 34.2 L156.2 35.9 L157.7 37.9 L159.2 40.0 L160.7 42.2 L162.2 44.6 L163.7 47.0 L165.2 49.5 L166.8 52.0 L168.3 54.5 L169.8 57.0 L171.3 59.4 L172.8 61.8 L174.3 64.0 L175.8 66.1 L177.3 68.1 L178.8 69.8 L180.3 71.4 L181.8 72.8 L183.3 73.9 L184.8 74.8 L186.4 75.5 L187.9 75.9 L189.4 76.0 L190.9 75.9 L192.4 75.5 L193.9 74.8 L195.4 73.9 L196.9 72.8 L198.4 71.4 L199.9 69.8 L201.4 68.1 L202.9 66.1 L204.5 64.0 L206.0 61.8 L207.5 59.4 L209.0 57.0 L210.5 54.5 L212.0 52.0\" fill=\"none\" stroke=\"#346eb4\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\u003cline x1=\"31\" y1=\"52\" x2=\"212\" y2=\"52\" stroke=\"#79969f\" stroke-width=\"1.8\" />\u003cpath d=\"M251 52q22 -48 44 0h44q22 -48 44 0h44\" fill=\"none\" stroke=\"#007d70\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />\u003ctext x=\"121\" y=\"115\" fill=\"#284955\" text-anchor=\"middle\" >입력\u003c/text>\u003ctext x=\"339\" y=\"115\" fill=\"#284955\" text-anchor=\"middle\" >출력\u003c/text>\u003cline x1=\"203\" y1=\"132\" x2=\"252\" y2=\"132\" stroke=\"#007d70\" stroke-width=\"2.7\" />\u003cpath d=\"M0 0l-11 -5 2 5 -2 5Z\" transform=\"translate(252 132) rotate(0)\" fill=\"#007d70\"/>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>보기에서 옳은 것만을 있는 대로 고른 것은?\u003c/div>\u003c/div>","opts":["ㄴ","ㄷ","ㄱ, ㄷ","ㄴ, ㄷ","ㄱ, ㄴ, ㄷ"],"pick":3,"answer":"③　ㄱ, ㄷ","facts":["다이오드의 정류 작용을 이용했다.","출력은 시간이 지나도 크기가 일정하다.","입력의 한 주기마다 양의 봉우리가 하나씩 남는다."],"truth":[true,false,true],"steps":["전류를 한쪽 방향으로만 흐르게 하는 작용이 정류이다.","출력은 방향이 같아도 크기가 주기적으로 달라진다.","양의 반주기만 통과하므로 한 주기에 봉우리 하나가 나타난다."]},{"i":142,"k":"A","hash":"A06","seq":"06","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>칩 위의 작은 스위치\u003c/h2>\u003cp>밝기 센서의 작은 신호로 트랜지스터 X를 제어해 조명에 전류가 흐르거나 끊기도록 했다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"칩 위의 작은 스위치\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"13.5\" y=\"57\" width=\"133\" height=\"48\" rx=\"7\" fill=\"#346eb4\"/>\u003ctext x=\"80\" y=\"87\" fill=\"white\" text-anchor=\"middle\" >센서\u003c/text>\u003ctext x=\"80\" y=\"136\" fill=\"#284955\" text-anchor=\"middle\" >\u003c/text>\u003crect x=\"163.5\" y=\"57\" width=\"133\" height=\"48\" rx=\"7\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"87\" fill=\"white\" text-anchor=\"middle\" >소자 X\u003c/text>\u003ctext x=\"230\" y=\"136\" fill=\"#284955\" text-anchor=\"middle\" >\u003c/text>\u003crect x=\"313.5\" y=\"57\" width=\"133\" height=\"48\" rx=\"7\" fill=\"#284955\"/>\u003ctext x=\"380\" y=\"87\" fill=\"white\" text-anchor=\"middle\" >조명\u003c/text>\u003ctext x=\"380\" y=\"136\" fill=\"#284955\" text-anchor=\"middle\" >\u003c/text>\u003cline x1=\"146\" y1=\"81\" x2=\"163\" y2=\"81\" stroke=\"#007d70\" stroke-width=\"2.7\" />\u003cpath d=\"M0 0l-11 -5 2 5 -2 5Z\" transform=\"translate(163 81) rotate(0)\" fill=\"#007d70\"/>\u003cline x1=\"296\" y1=\"81\" x2=\"313\" y2=\"81\" stroke=\"#007d70\" stroke-width=\"2.7\" />\u003cpath d=\"M0 0l-11 -5 2 5 -2 5Z\" transform=\"translate(313 81) rotate(0)\" fill=\"#007d70\"/>\u003ctext x=\"230\" y=\"38\" fill=\"#284955\" text-anchor=\"middle\" >밝기에 따라 켜짐과 꺼짐 전환\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>이 장치에서 X의 역할은?\u003c/div>\u003c/div>","opts":["빛의 굴절","전하 저장","전류의 개폐","자기장 차단","열의 단열"],"pick":3,"answer":"③　전류의 개폐","facts":null,"truth":null,"steps":["입력 신호에 따라 전류가 흐르는 상태와 끊기는 상태가 바뀐다.","이처럼 스위치 역할을 하는 것을 스위칭 작용이라고 한다."]},{"i":143,"k":"A","hash":"A07","seq":"07","label":"적용","body":"\u003cdiv class=\"scene\">\u003cdiv class=\"copy\">\u003ch2>한 칩에 모은 회로\u003c/h2>\u003cp>작은 반도체 기판 한 장 위에 여러 트랜지스터와 전자 부품 및 배선을 모았다.\u003c/p>\u003c/div>\u003cfigure>\u003csvg role=\"img\" aria-label=\"한 칩에 모은 회로\" viewBox=\"0 0 460 170\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect x=\"126\" y=\"28\" width=\"208\" height=\"114\" rx=\"4\" fill=\"#284955\"/>\u003cline x1=\"101\" y1=\"42\" x2=\"126\" y2=\"42\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"42\" x2=\"359\" y2=\"42\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"101\" y1=\"59\" x2=\"126\" y2=\"59\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"59\" x2=\"359\" y2=\"59\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"101\" y1=\"76\" x2=\"126\" y2=\"76\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"76\" x2=\"359\" y2=\"76\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"101\" y1=\"93\" x2=\"126\" y2=\"93\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"93\" x2=\"359\" y2=\"93\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"101\" y1=\"110\" x2=\"126\" y2=\"110\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"110\" x2=\"359\" y2=\"110\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"101\" y1=\"127\" x2=\"126\" y2=\"127\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003cline x1=\"334\" y1=\"127\" x2=\"359\" y2=\"127\" stroke=\"#cd7b27\" stroke-width=\"5\" />\u003crect x=\"149\" y=\"45\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#346eb4\"/>\u003crect x=\"192\" y=\"45\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"235\" y=\"45\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"278\" y=\"45\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#346eb4\"/>\u003crect x=\"149\" y=\"75\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"192\" y=\"75\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"235\" y=\"75\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#346eb4\"/>\u003crect x=\"278\" y=\"75\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"149\" y=\"105\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"192\" y=\"105\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#346eb4\"/>\u003crect x=\"235\" y=\"105\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003crect x=\"278\" y=\"105\" width=\"31\" height=\"18\" rx=\"4\" fill=\"#007d70\"/>\u003ctext x=\"53\" y=\"92\" fill=\"#284955\" text-anchor=\"middle\" >칩\u003c/text>\u003c/svg>\u003c/figure>\u003c/div>\u003cdiv class=\"ask\">\u003cdiv>보기에서 옳은 것만을 있는 대로 고른 것은?\u003c/div>\u003c/div>","opts":["ㄷ","ㄱ, ㄴ","ㄱ, ㄷ","ㄴ, ㄷ","ㄱ, ㄴ, ㄷ"],"pick":2,"answer":"②　ㄱ, ㄴ","facts":["이와 같은 회로를 집적 회로라고 한다.","여러 부품을 작게 모아 장치를 소형화할 수 있다.","이 회로 안의 모든 트랜지스터는 반드시 증폭에만 쓰인다."],"truth":[true,true,false],"steps":["한 기판에 여러 전자 부품과 배선을 모아 놓은 것이 집적 회로이다.","부품 사이의 거리를 줄이고 많은 기능을 작은 공간에 담을 수 있다.","트랜지스터는 증폭뿐 아니라 전류를 켜고 끄는 데도 쓰인다."]}],"after":"통합과학1_2_물질과 규칙성 종합.html"}</script>
+<script>(()=>{
+'use strict'
+const $=id=>document.getElementById(id), {m,list,after}=JSON.parse($('data').textContent)
+const mq=matchMedia('(max-width:800px)'), sheet=$('sheet'), solution=$('solution'), large=$('diagram')
+const draft=list.map(()=>({pick:0,read:false})),nums=[],letters=['ㄱ','ㄴ','ㄷ']
+let at=0,scale=0,mag=1,group
+const button=(parent,label,fn)=>{
+ const b=document.createElement('button')
+ b.type='button';b.textContent=label;b.addEventListener('click',fn);parent.append(b);return b
+}
+list.forEach((item,j)=>{
+ if(j===0||item.k!==list[j-1].k){
+  group=document.createElement('div');group.className='group'
+  const heading=document.createElement('b');heading.textContent=item.label;group.append(heading);$('numbers').append(group)
+ }
+ const b=button(group,item.seq,()=>go(j));b.className='num';b.setAttribute('aria-label',item.label+' '+item.seq+'번');nums.push(b)
+})
+function choose(v){
+ if(v<1||v>5||!solution.hidden)return
+ const s=draft[at];s.pick=s.pick===v?0:v;sync()
+}
+function sync(){
+ const q=list[at],s=draft[at]
+ ;[...$('choices').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(s.pick===k+1)))
+ if(q.facts){
+  const marked=s.pick?q.opts[s.pick-1]:''
+  ;[...$('claims').children].forEach((el,i)=>el.classList.toggle('marked',marked.includes(letters[i])))
+ }
+ $('reset').disabled=!s.pick
+ $('notice').textContent=s.pick?'해설을 열면 고른 답과 정답을 비교할 수 있어요.':'답을 고르지 않아도 해설을 볼 수 있어요.'
+}
+function hide(){
+ if(sheet.open)sheet.close()
+ solution.hidden=true;$('slot').append(solution);$('show').setAttribute('aria-expanded','false')
+ $('show').lastElementChild.textContent='해설 바로 보기'
+ document.querySelector('.tools').classList.remove('revealed')
+ document.querySelector('.paper').classList.remove('explained')
+}
+function show(){
+ const q=list[at],s=draft[at]
+ if(!solution.hidden)return
+ s.read=true;nums[at].classList.add('done')
+ $('key').innerHTML=q.answer
+ const wrong=s.pick&&s.pick!==q.pick
+ $('status').textContent=!s.pick?'정답':wrong?'내 답 '+s.pick+'번　/　정답':'맞았습니다　·　정답'
+ $('status').parentElement.classList.toggle('wrong',!!wrong)
+ $('reason').textContent=q.facts?'보기별 해설':'단계별 풀이'
+ $('steps').className=q.facts?'reasonList':''
+ $('steps').replaceChildren(...q.steps.map((text,i)=>{
+  const li=document.createElement('li')
+  if(q.facts){
+   const yes=q.truth[i]
+   li.innerHTML='<div class="statement"><b class="letter">'+letters[i]+'</b><span>'+q.facts[i]+'</span><strong class="verdict '+(yes?'yes':'no')+'">'+(yes?'옳음':'틀림')+'</strong></div><p>'+text+'</p>'
+  }else li.innerHTML=text
+  return li
+ }))
+ solution.hidden=false
+ if(mq.matches){
+  $('mobileTitle').textContent=q.label+' '+q.seq+'번 · 정답과 해설'
+  sheet.append(solution);sheet.showModal();sheet.scrollTop=0
+ }else{
+  document.querySelector('.tools').classList.add('revealed');document.querySelector('.paper').classList.add('explained')
+  $('show').setAttribute('aria-expanded','true');$('show').lastElementChild.textContent='다시 풀기'
+  const y=$('slot').getBoundingClientRect().top
+  if(y<30||y>innerHeight*.48)window.scrollBy(0,y-117)
+  $('solution').focus({preventScroll:true})
+ }
+}
+function move(delta){
+ const target=at+delta
+ if(target===list.length){if(after)location.assign(encodeURIComponent(after));else{hide();$('index').showModal()}return}
+ if(target>=0&&target<list.length)go(target)
+}
+function go(j){
+ if(!list[j])return
+ hide();at=j
+ const q=list[at]
+ $('position').textContent='총 '+list.length+'문항'
+ $('type').textContent=q.label+' '+q.seq
+ $('kind').textContent=q.facts?'보기 판단':'5지선다'
+ $('exercise').innerHTML=q.body
+ $('exercise').querySelector('figure').addEventListener('click',openFigure)
+ $('claims').replaceChildren()
+ $('claims').hidden=!q.facts
+ if(q.facts){
+  q.facts.forEach((text,i)=>{
+   const li=document.createElement('li')
+   li.innerHTML='<b class="letter">'+letters[i]+'</b><span>'+text+'</span>'
+   $('claims').append(li)
+  })
+ }
+ $('task').textContent='답 선택'
+ $('choices').replaceChildren()
+ q.opts.forEach((html,i)=>{
+  const b=button($('choices'),'',()=>choose(i+1))
+  b.innerHTML='<span class="circle">'+(i+1)+'</span><span>'+html+'</span>'
+ })
+ const widths=[...$('choices').children].map(b=>[...b.lastElementChild.textContent].reduce((n,c)=>n+(/[ㄱ-힣]/.test(c)?1:.56),0))
+ $('choices').className=q.facts?'sets':Math.max(...widths)>13?'long':Math.max(...widths)>6.5?'medium':''
+ nums.forEach((b,k)=>{if(k===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
+ document.querySelectorAll('[data-move="-1"]').forEach(b=>b.disabled=at===0)
+ const next=at<list.length-1?'다음 문제':after?'다음 단원':'전체 단원'
+ document.querySelectorAll('[data-move="1"]').forEach(b=>{b.title=next;b.setAttribute('aria-label',next);if(b.classList.contains('advance'))b.textContent=next})
+ try{history.replaceState(null,'','#'+q.hash)}catch{}
+ sync();window.scrollTo(0,0)
+}
+function route(){go(Math.max(0,list.findIndex(q=>q.hash===location.hash.slice(1).toUpperCase())))}
+function magnify(n){
+ const holder=$('canvasArea'),center=(holder.scrollLeft+holder.clientWidth*.5)/(holder.scrollWidth||1),middle=(holder.scrollTop+holder.clientHeight*.5)/(holder.scrollHeight||1)
+ mag=Math.max(1,Math.min(3,n))
+ $('diagramContent').style.width=mag*100+'%'
+ $('magOut').disabled=mag===1;$('magIn').disabled=mag===3
+ $('magStatus').textContent=(mag*100)+'%'
+ holder.scrollLeft=center*holder.scrollWidth-holder.clientWidth*.5
+ holder.scrollTop=middle*holder.scrollHeight-holder.clientHeight*.5
+}
+function openFigure(){
+ const fig=$('exercise').querySelector('figure svg')
+ if(!fig||large.open)return
+ $('diagramTitle').textContent=$('exercise').querySelector('h2').textContent
+ $('diagramContent').replaceChildren(fig.cloneNode(true))
+ large.showModal();magnify(1)
+}
+$('zoomFig').onclick=openFigure
+$('magIn').onclick=()=>magnify(mag+.5)
+$('magOut').onclick=()=>magnify(mag-.5)
+large.onclose=()=>{$('diagramContent').replaceChildren()}
+$('reset').onclick=()=>{draft[at].pick=0;sync()}
+$('show').onclick=()=>{if(solution.hidden)show();else{draft[at].pick=0;hide();sync();window.scrollTo(0,0)}}
+$('mobileShow').onclick=show
+$('openIndex').onclick=()=>{$('index').showModal();$('index').scrollTop=0}
+sheet.addEventListener('close',()=>{if(!sheet.open&&solution.parentElement===sheet)hide()})
+mq.addEventListener('change',()=>hide())
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(Number(b.dataset.move)))
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}))
+function size(n){scale=Math.min(3,Math.max(-1,Number(n)||0));document.documentElement.style.setProperty('--adjust',(scale*2)+'px');$('minus').disabled=scale===-1;$('plus').disabled=scale===3;try{localStorage.setItem('alps.text',String(scale))}catch{}}
+$('minus').onclick=()=>size(scale-1);$('plus').onclick=()=>size(scale+1)
+try{size(localStorage.getItem('alps.text'))}catch{size(0)}
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ if(/^[1-5]$/.test(e.key))choose(+e.key)
+ if(e.key==='Escape'&&!solution.hidden){hide();window.scrollTo(0,0)}
+})
+window.addEventListener('hashchange',route);route()
+})()
+</script></body></html>
