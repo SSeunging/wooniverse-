@@ -314,8 +314,15 @@
   }
   function stationAt(event) {
     const link = event.target.closest('[data-station]');
-    if (link) return Number(link.dataset.station);
-    return scene?.pick?.(event.clientX, event.clientY) ?? -1;
+    if (!link) return scene?.pick?.(event.clientX, event.clientY) ?? -1;
+    const linkedIndex = Number(link.dataset.station);
+    if (event.pointerType !== 'touch') return linkedIndex;
+    // Touch browsers can expand a nearby plaque's hit area onto a different
+    // building. Honor a plaque directly under the finger, then the visible mesh.
+    const underFinger = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-station]');
+    if (underFinger) return Number(underFinger.dataset.station);
+    const meshIndex = scene?.pick?.(event.clientX, event.clientY) ?? -1;
+    return meshIndex >= 0 ? meshIndex : linkedIndex;
   }
   function resetGesture() {
     modelPress = null;
@@ -357,7 +364,10 @@
         event.altKey || event.shiftKey || !scene || passage || flight) return;
     suppressDragClick = false;
     pressedPointer = event.pointerId;
-    modelPress = {index:stationAt(event),anchor:event.target.closest('.unit-building'),
+    const index = stationAt(event);
+    const nativeLink = event.target.closest('.unit-building');
+    const adjusted = !!nativeLink && Number(nativeLink.dataset.station) !== index;
+    modelPress = {index,anchor:adjusted ? null : nativeLink,adjusted,
       x:event.clientX,y:event.clientY,previousX:event.clientX,axis:null};
     syncRotation();
   });
@@ -372,12 +382,15 @@
     if (pressedPointer !== event.pointerId) return;
     const press = modelPress;
     resetGesture();
+    // The browser may still send a compatibility click to the adjusted plaque,
+    // even when the touch ended on a different mesh or was cancelled.
+    if (press?.adjusted) suppressDragClick = true;
     if (press && !press.anchor && !press.axis && press.index >= 0 &&
         event.type === 'pointerup' && surface.contains(event.target) &&
         Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12 &&
         stationAt(event) === press.index) {
-      const entry = buildings.children[press.index];
-      entry.click();
+      suppressDragClick = true;
+      buildings.children[press.index].click();
     }
     syncRotation();
   }
