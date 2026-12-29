@@ -6,7 +6,7 @@
   const palettes = {
     'integrated-1': {stone:'#c7d3dd',base:'#3c526e',roof:'#34578c',edge:'#a8d5dd',brass:'#e4b26b',glass:'#326c89',glow:'#bbf4ff',paper:'#e6f3f0',ink:'#51809b'},
     'integrated-2': {stone:'#f4d5aa',base:'#b86f64',roof:'#eb8895',edge:'#ffe4c3',brass:'#deab69',glass:'#39999e',glow:'#c9fff0',paper:'#fff0cf',ink:'#c28374'},
-    physics: {stone:'#9a725b',base:'#4e424a',roof:'#643c3e',edge:'#efa459',brass:'#ffc45e',glass:'#623c46',glow:'#ffcd74',paper:'#ffe0a0',ink:'#ac6634'},
+    physics: {stone:'#dca55d',base:'#684432',roof:'#327581',edge:'#f2b75e',brass:'#ffcf62',glass:'#246677',glow:'#ffe7a3',paper:'#ffe4ab',ink:'#986137'},
     mechanics: {stone:'#bf916b',base:'#634e4a',roof:'#657c92',edge:'#edf7fb',brass:'#cd9c70',glass:'#517b91',glow:'#ffe4a2',paper:'#f7fcff',ink:'#6796a6'},
     'em-quantum': {stone:'#c5afd6',base:'#554972',roof:'#765a9c',edge:'#bba9e4',brass:'#d7a5d9',glass:'#7580b9',glow:'#9cfff2',paper:'#eee5ff',ink:'#8b76b1'},
     experiments: {stone:'#cfbc91',base:'#566d52',roof:'#416f56',edge:'#b3d49b',brass:'#cfac71',glass:'#539e8b',glow:'#edffbb',paper:'#f4f1c9',ink:'#869951'}
@@ -200,11 +200,11 @@
     m.box(-.46,top+.05,-.28,.27,.68,.28,p.base);
     m.box(-.46,top+.67,-.28,.33,.13,.34,p.edge);
     // A brass pendulum is visible from the plaza; the working wheel is on the side.
-    for(const x of [-.51,.51])m.rod([x,.20,.76],[x,1.42,.76],.050,p.base,5);
-    m.rod([-.55,1.42,.76],[.55,1.42,.76],.055,p.brass,6);
-    m.rod([0,1.42,.76],[.20,.68,.78],.021,p.base,5);
-    m.round(.20,.49,.78,.075,.153,.13,p.brass,8);
-    m.round(.20,.62,.78,.153,.04,.11,p.brass,8);
+    for(const z of [-.47,.47])m.rod([-.84,.20,z],[-.84,1.42,z],.045,p.base,5);
+    m.rod([-.84,1.42,-.53],[-.84,1.42,.53],.048,p.brass,6);
+    m.rod([-.84,1.42,0],[-.84,.68,.20],.021,p.base,5);
+    m.round(-.84,.49,.20,.075,.153,.13,p.brass,8);
+    m.round(-.84,.62,.20,.153,.04,.11,p.brass,8);
   }
   function induction(m,p) {
     const top=hall(m,p,1.65,1.11,.59);
@@ -293,7 +293,7 @@
       }
     }
     m.box(0,.035,.72,1.74,.12,.42,p.base);
-    for(const x of [-.74,-.41,.41,.74]){
+    for(const x of [-.74,-.49,.49,.74]){
       m.round(x,.15,.85,.078,.072,.74,p.stone,8);
       m.round(x,.15,.85,.099,.09,.07,p.brass,8);
       m.round(x,.86,.85,.079,.102,.06,p.brass,8);
@@ -308,11 +308,21 @@
         m.box(-.56,top+.85,-.37,.31,.11,.33,p.edge);
         break;
       case 'physics':
-        m.box(0,top,0,1.85,.18,1.38,p.base);
-        m.box(0,top+.18,0,1.48,.17,1.07,p.roof);
-        m.box(0,top+.35,0,1.12,.12,.78,p.brass);
-        m.round(0,top+.47,0,.43,.31,.20,p.base,6);
-        m.round(0,top+.67,0,.31,0,.27,p.glow,6);
+        // A smooth, gilt pyramid contrasts with the stepped puzzle pyramid.
+        m.box(0,top,0,1.91,.12,1.70,p.base);
+        m.box(0,top+.12,0,1.82,.075,1.66,p.roof);
+        {
+          const baseY=top+.195,peak=[0,baseY+1.20,0];
+          const corners=[[-.87,baseY,-.80],[.87,baseY,-.80],[.87,baseY,.80],[-.87,baseY,.80]];
+          const summit=corners.map(([x,y,z])=>[x*.23,y+.924,z*.23]);
+          const gold=['#e1a759','#f5ca73','#eabc69','#c28a47'];
+          for(let i=0;i<4;i++){
+            const j=(i+1)%4;
+            m.hull([corners[i],corners[j],summit[j],summit[i]],gold[i],[0,baseY,0]);
+            m.hull([summit[i],summit[j],peak],'#ffe191',[0,baseY,0]);
+            m.rod(corners[i],peak,.015,p.brass,4);
+          }
+        }
         break;
       case 'integrated-2':
         m.dome(-.23,top,0,.68,.53,p.roof,p.edge,12);
@@ -338,6 +348,10 @@
   // The flag, split stair and target medallions can be read from either side
   // of the puzzle tower, even while the island turns.
   function challengeTower(m,p,slug) {
+    if(slug==='physics'){
+      sunPyramid(m,p);
+      return;
+    }
     const top=hall(m,p,1.36,1.22,.83);
     for(const side of [-1,1]){
       const x=side*.72;
@@ -373,6 +387,127 @@
         m.box(x,crown+.21,z,.22,.05,.23,cap);
       }
       flag(m,0,crown,0,.72,p);
+    }
+  }
+
+  // The four-sided pyramid carries raised masonry courses. Its axis, the
+  // processional stair and the bronze double door all share the same centre.
+  function sunPyramid(m,p) {
+    const square=(y,b,t,h,color)=>m.round(0,y,-.06,b*Math.SQRT2,t*Math.SQRT2,h,color,4,Math.PI/4);
+    square(0,1.13,1.13,.13,p.base);
+    const sand=['#d3a05d','#e0b56f','#e9bf77','#dca956','#edbc6a','#f4ca78'];
+    for(let i=0;i<6;i++){
+      const y=.13+i*.284,b=1.105-i*.147,t=b-.125;
+      square(y,b,t,.245,sand[i]);
+      square(y+.245,t+.026,t+.026,.039,i===2||i===4?p.brass:'#b27c40');
+    }
+    square(1.834,.223,.221,.09,p.roof);
+    square(1.924,.229,0,.40,p.brass);
+    // Tall stepped side pylons carry lapis, inlaid gold and a solar coat of arms.
+    for(const side of [-1,1]){
+      const x=.60*side;
+      m.box(x,.13,.85,.36,.77,.35,p.stone);
+      m.box(x,.18,1.033,.13,.63,.028,p.roof);
+      for(let i=0;i<3;i++)m.box(x,.28+.17*i,1.05,.07,.045,.02,p.brass);
+      m.box(x,.9,.85,.41,.09,.41,p.brass);
+      m.round(x,.99,.85,.18,.13,.18,p.glass,4,Math.PI/4);
+      m.round(x,1.17,.85,.13,0,.16,p.brass,4,Math.PI/4);
+    }
+    for(let i=0;i<8;i++){
+      const half=.84-i*.096,y=.28*i+.20,z=1.02-i*.14;
+      for(const side of [-1,1])m.box(half*side,y,z,.062,.045,.032,p.edge);
+    }
+  }
+
+  function doorway(m,p,slug,index) {
+    const laboratoryDepth={'integrated-1':.71,'integrated-2':.935,physics:.685,mechanics:.715,'em-quantum':.705,experiments:.755};
+    const z=[.71,.955,laboratoryDepth[slug],slug==='physics'?1.12:.72][index];
+    const width=slug==='physics'&&index===3?.75:.64,bottom=.17,height=.72;
+    const half=width/2,top=bottom+height;
+    // A short projecting vestibule prevents the open door illuminating solid
+    // stone and lets the hinge pins sit proud of every existing front wall.
+    const front=z-.032;
+    for(const s of [-1,1]){
+      m.box(s*(half+.048),bottom,front-.072,.095,height+.045,.17,p.base);
+      m.box(s*(half+.05),bottom+.035,front+.008,.041,height-.015,.031,p.brass);
+    }
+    m.box(0,top+.006,front-.07,width+.22,.075,.19,p.base);
+    m.box(0,top+.072,front-.066,width+.26,.035,.22,p.edge);
+    m.box(0,bottom-.033,front+.015,width+.13,.035,.23,p.edge);
+    if(slug==='mechanics'){
+      m.gable(0,top+.10,front-.048,width+.34,.29,.20,'#f6fbff',p.base);
+      for(const s of [-1,1]){
+        const x=s*(half+.21);
+        m.box(x,.59,front-.085,.11,.17,.085,p.glow);
+        m.box(x,.75,front-.085,.143,.034,.13,p.base);
+        m.box(x,.57,front-.085,.128,.028,.111,p.brass);
+      }
+    }else if(slug==='physics'){
+      const cz=front+.065;
+      m.rod([0,top+.166,cz-.025],[0,top+.166,cz+.015],.105,p.brass,12);
+      for(const s of [-1,1])m.face([[s*.06,top+.146,cz],[s*.32,top+.21,cz],[s*.26,top+.115,cz],[s*.12,top+.11,cz]],p.roof,[0,0,1]);
+    }else if(slug==='integrated-2'){
+      for(let i=-2;i<=2;i++){
+        const a=i*.30,root=[0,top+.09,front+.03];
+        m.rod(root,[.22*Math.sin(a),top+.09+.14*Math.cos(a),front+.03],.025,i%2?p.paper:p.roof,5);
+      }
+    }else if(slug==='em-quantum'){
+      m.round(0,top+.10,front,.09,.11,.09,p.glass,4,Math.PI/4);
+      m.round(0,top+.19,front,.11,0,.11,p.glow,4,Math.PI/4);
+    }else if(slug==='experiments'){
+      for(const s of [-1,1])m.face([[0,top+.13,front+.034],[s*.13,top+.24,front+.025],[s*.23,top+.21,front+.025],[s*.16,top+.12,front+.034]],p.edge,[0,0,1]);
+    }else{
+      m.rod([0,top+.17,front],[0,top+.17,front+.024],.077,p.brass,8);
+    }
+    return {x:0,z,bottom,width,height};
+  }
+
+  function craft(m,p,slug,index) {
+    if(slug==='mechanics'){
+      const sideZ=[.62,.61,.62,.61][index];
+      const halfWidth=[.875,.86,.74,.68][index]+.012;
+      // Exposed timber braces and a flower box beneath every side window.
+      for(const sign of [-1,1]){
+        const x=sign*halfWidth;
+        for(const z of [-.84*sideZ,.84*sideZ])m.box(x,.16,z,.05,.68,.074,p.base);
+        m.rod([x,.20,-sideZ*.78],[x,.86,-.08],.035,p.base,4);
+        m.rod([x,.20,sideZ*.78],[x,.86,.08],.035,p.base,4);
+        m.box(x,.34,0,.092,.08,.34,p.brass);
+        m.box(x,.415,0,.1,.028,.35,'#f0faff');
+      }
+    }else if(slug==='integrated-1'){
+      // Blue-glass star maps in a brass cartouche.
+      const x=.56,z=[.63,.63,.63,.62][index];
+      m.rod([x,.67,z],[x,.67,z+.035],.125,p.brass,10);
+      m.rod([x,.67,z+.036],[x,.67,z+.047],.099,p.glass,10);
+      for(let i=0;i<4;i++){
+        const a=i*TAU/4;
+        m.face([[x,.67,z+.05],[x+.019*Math.cos(a+.9),.67+.019*Math.sin(a+.9),z+.05],[x+.085*Math.cos(a),.67+.085*Math.sin(a),z+.05],[x+.019*Math.cos(a-.9),.67+.019*Math.sin(a-.9),z+.05]],p.glow,[0,0,1]);
+      }
+    }else if(slug==='em-quantum'){
+      for(const s of [-1,1]){
+        const x=.79*s,z=-.44;
+        m.round(x,.03,z,.11,.11,.34,p.base,6);
+        m.round(x,.37,z,.07,.13,.30,p.glass,5);
+        m.round(x,.67,z,.13,0,.21,p.glow,5);
+      }
+    }else if(slug==='experiments'){
+      for(const s of [-1,1]){
+        const x=.79*s,z=.31;
+        m.rod([x,.14,z],[x+.07*s,.88,z-.42],.024,p.roof,5);
+        for(let i=0;i<4;i++){
+          const y=.25+i*.135,cz=z-i*.082;
+          const tip=[x+s*.12,y+.075,cz-.065];
+          m.face([[x,y,cz],[x+s*.055,y+.07,cz+.04],tip,[x+s*.067,y+.052,cz-.08]],i%2?p.roof:p.edge,[s,1,.4]);
+          if(i%2===1)m.dome(x+s*.06,y+.03,cz,.052,.08,'#f9bb7f','#d7856e',6);
+        }
+      }
+    }else if(slug==='integrated-2'){
+      for(const s of [-1,1]){
+        const x=s*.74;
+        m.dome(x,.04,.63,.15,.125,'#f1bbac','#f6dcae',10);
+        m.dome(x,.15,.63,.078,.075,'#f4f2e4','#d3e6db',8);
+      }
     }
   }
 
@@ -435,12 +570,13 @@
     const p=palettes[slug];
     const design=[archive,gallery,laboratories[slug],challengeTower][index];
     if(!p||!design)return null;
-    const m=model();design(m,p,slug);entrance(m,p,slug,index);
+    const m=model();design(m,p,slug);entrance(m,p,slug,index);craft(m,p,slug,index);
+    const door=doorway(m,p,slug,index);
     let radius=0,height=0;
     for(const {points} of m.faces)for(const [x,y,z] of points){
       radius=Math.max(radius,Math.hypot(x,z));height=Math.max(height,y);
     }
-    return {faces:m.faces,radius,height};
+    return {faces:m.faces,radius,height,door};
   }
   window.PlanetBuildings={make};
 })();

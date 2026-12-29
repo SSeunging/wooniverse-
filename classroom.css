@@ -2,28 +2,32 @@
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
 body {
-  --tone:#bedaff; --panel:#132334; --scene:url('./surface-integrated-1.webp');
-  margin:0; min-height:100svh; color:#f4f7fb; background:#11202c;
+  --tone:#bedaff; --panel:#142438; --wood:#222b35; --brass:#ad9471; --base:#101a27;
+  --scene:url('./interior-integrated-1.webp');
+  --wall-height:clamp(350px,60svh,590px);
+  margin:0; min-height:100svh; color:#f4f7fb; background:var(--base);
   font:1rem/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   word-break:keep-all; overflow-wrap:anywhere;
 }
-body[data-course="integrated-2"] { --scene:url('./surface-integrated-2.webp'); --panel:#0f3038; }
-body[data-course="physics"] { --scene:url('./surface-physics.webp'); --panel:#312224; }
-body[data-course="mechanics"] { --scene:url('./surface-mechanics.webp'); --panel:#1d3042; }
-body[data-course="em-quantum"] { --scene:url('./surface-em-quantum.webp'); --panel:#28203b; }
-body[data-course="experiments"] { --scene:url('./surface-experiments.webp'); --panel:#1b3027; }
+body[data-course="integrated-2"] { --scene:url('./interior-integrated-2.webp'); --panel:#103236; --wood:#173c3e; --brass:#c99d6d; --base:#0b2429; }
+body[data-course="physics"] { --scene:url('./interior-physics.webp'); --panel:#292122; --wood:#362923; --brass:#e1af4d; --base:#231a19; }
+body[data-course="mechanics"] { --scene:url('./interior-mechanics.webp'); --panel:#2e2927; --wood:#433329; --brass:#c89970; --base:#261f1d; }
+body[data-course="em-quantum"] { --scene:url('./interior-em-quantum.webp'); --panel:#252039; --wood:#2e2840; --brass:#b9a2dd; --base:#1a172b; }
+body[data-course="experiments"] { --scene:url('./interior-experiments.webp'); --panel:#1e3029; --wood:#263e34; --brass:#b9a371; --base:#18271f; }
 body::before {
-  content:""; position:fixed; inset:0; z-index:-1;
-  background:linear-gradient(180deg,#09142147 0%,#07101b0a 28%,#0815209c 72%,#081520e8),var(--scene) center 42% / cover;
+  content:""; position:absolute; inset:0 0 auto; height:var(--wall-height); z-index:-1;
+  background:linear-gradient(0deg,var(--base),transparent 22%),
+    linear-gradient(90deg,#0c121c73,transparent 48%),
+    linear-gradient(180deg,#11172042,transparent 30%),var(--scene) center 62% / cover;
 }
 button, textarea { font:inherit; }
 a { color:inherit; text-decoration:none; }
 :is(a,input,button,textarea):focus-visible { outline:3px solid var(--tone); outline-offset:3px; }
 .room-shell { max-width:73rem; margin:0 auto; padding:0 clamp(14px,4vw,52px) clamp(30px,6vh,75px); }
-.room-hero { min-height:clamp(205px,32vh,320px); display:flex; flex-direction:column; justify-content:space-between; padding-bottom:1.5rem; }
+.room-hero { min-height:calc(var(--wall-height) - 3.5rem); display:flex; flex-direction:column; justify-content:space-between; padding-bottom:1.5rem; }
 .room-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:1rem; }
 #room-back,.room-brand,.room-location,.room-identity h1 { text-shadow:0 2px 8px #081220,0 1px 3px #081220; }
-#room-back { display:inline-flex; align-items:center; min-height:42px; padding:.36rem .85rem; border:1px solid #d1e4ec70; border-radius:999px; background:#0a1c2bd9; font-size:.86rem; font-weight:700; }
+#room-back { display:inline-flex; align-items:center; min-height:42px; padding:.36rem .85rem; border:1px solid var(--brass); border-radius:999px; background:color-mix(in srgb,var(--panel) 92%,transparent); font-size:.86rem; font-weight:700; }
 #room-back:hover { border-color:var(--tone); }
 .room-brand { color:#fff9e7; font:700 .75rem/1.1 Georgia,serif; letter-spacing:.18em; }
 .room-identity { display:flex; align-items:center; gap:clamp(.7rem,2.3vw,1.5rem); }
@@ -35,8 +39,9 @@ a { color:inherit; text-decoration:none; }
 .room-layout { display:grid; grid-template-columns:minmax(165px,23%) minmax(0,1fr); gap:clamp(12px,2vw,24px); align-items:start; }
 .room-layout:has(#room-units[hidden]) { display:block; max-width:52rem; margin-inline:auto; }
 #room-units,.room-panel {
-  background:color-mix(in srgb,var(--panel) 96%,transparent); border:1px solid color-mix(in srgb,var(--tone) 33%,transparent);
-  border-radius:16px; box-shadow:0 8px 30px #030d194f;
+  background:linear-gradient(115deg,var(--wood),var(--panel) 60%);
+  border:1px solid color-mix(in srgb,var(--brass) 56%,var(--panel));
+  border-radius:14px; box-shadow:inset 0 2px 0 #ffffff12,0 6px 25px #050b155a;
 }
 #room-units { display:grid; gap:4px; padding:7px; }
 #room-units a { display:grid; gap:.1rem; align-content:center; min-height:52px; padding:.66rem .85rem; border-radius:10px; }
@@ -57,8 +62,13 @@ a { color:inherit; text-decoration:none; }
 .room-empty { margin:.5rem 0; color:#e3eaf0; font-size:.95rem; }
 .room-all { display:inline-block; padding:.6rem 0; margin-top:.9rem; color:var(--tone); font-size:.88rem; font-weight:700; text-decoration:underline; text-underline-offset:.24rem; }
 .room-all:not([href]) { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .room-layout { animation:room-arrive .4s ease-out both; }
+  @keyframes room-arrive { from { opacity:.82; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+}
 @media (max-width:700px) {
-  .room-hero { min-height:185px; padding-bottom:1rem; }
+  body { --wall-height:clamp(255px,68vw,380px); }
+  .room-hero { min-height:calc(var(--wall-height) - 1.5rem); padding-bottom:1rem; }
   .room-layout { grid-template-columns:minmax(0,1fr); }
   #room-units { grid-template-columns:repeat(auto-fit,minmax(93px,1fr)); gap:2px; }
   #room-units a { padding:.4rem .5rem; min-height:49px; }

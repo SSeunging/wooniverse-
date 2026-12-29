@@ -9,6 +9,7 @@
   const buildings = byId('planet-buildings');
   const dock = byId('island-dock');
   const dialog = byId('unit-dialog');
+  const entryDialog = byId('building-entry');
   const motionButton = byId('surface-motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stations = [
@@ -31,14 +32,16 @@
   let currentCourse = '';
   let scene;
   let flight;
+  let passage;
   let pressedPointer = null;
   let modelPress = null;
   let hoveredStation = -1;
   let motionPaused = reducedMotion.matches;
+  let skipEntryMotion = false;
 
   function syncRotation() {
     const keyFocus = buildings.querySelector('.unit-building:focus-visible');
-    scene?.setPaused?.(motionPaused || document.hidden || !!flight || dialog.open ||
+    scene?.setPaused?.(motionPaused || document.hidden || !!flight || !!passage || dialog.open ||
       pressedPointer !== null || !!keyFocus);
   }
 
@@ -48,6 +51,7 @@
     motionButton.querySelector('span').textContent = paused ? '회전 재생' : '회전 멈춤';
     window.dispatchEvent(new CustomEvent('planetmotionchange', {detail:{paused}}));
     if (paused && flight) finishFlight(flight);
+    if (paused && passage) visitRoom(passage);
     syncRotation();
   }
 
@@ -63,6 +67,64 @@
     clearFlight();
     byId('planet-title').focus({preventScroll:true});
     syncRotation();
+  }
+
+  function resetEntry(restoreFocus) {
+    const trip = passage;
+    if (!trip) return;
+    passage = null;
+    clearTimeout(trip.guard);
+    trip.animation?.cancel();
+    trip.prefetch?.remove();
+    if (entryDialog.open) entryDialog.close();
+    entryDialog.classList.remove('at-threshold');
+    entryDialog.style.removeProperty('--room-art');
+    world.classList.remove('entering-building');
+    if (restoreFocus && trip.link.isConnected) trip.link.focus({preventScroll:true});
+    syncRotation();
+  }
+
+  function visitRoom(trip) {
+    if (!trip || passage !== trip || trip.leaving) return;
+    trip.leaving = true;
+    clearTimeout(trip.guard);
+    location.assign(trip.href);
+  }
+
+  function followBuilding(event) {
+    const link = event.target.closest('a[data-station]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    // Normal anchors also handle new tabs, reduced motion, and non-3D browsers.
+    if (skipEntryMotion || reducedMotion.matches || !scene?.enter || !entryDialog.showModal) return;
+    event.preventDefault();
+    if (passage) return;
+    const trip = {href:link.href, link};
+    passage = trip;
+    setHovered(-1);
+    const station = stations[Number(link.dataset.station)];
+    byId('entry-name').textContent = courses[currentCourse].name + ' · ' + station.title + ' 입장 중';
+    entryDialog.style.setProperty('--room-art', 'url("./interior-' + currentCourse + '.webp")');
+    world.classList.add('entering-building');
+    try {
+      // Fetch the selected page while the camera travels to its entrance.
+      trip.prefetch = document.createElement('link');
+      trip.prefetch.rel = 'prefetch';
+      trip.prefetch.href = trip.href;
+      document.head.append(trip.prefetch);
+      entryDialog.showModal();
+      const index = Number(link.dataset.station);
+      trip.animation = scene.enter(index, {
+        onThreshold:() => {
+          if (trip === passage) entryDialog.classList.add('at-threshold');
+        },
+        onFinish:() => visitRoom(trip)
+      });
+      if (!trip.animation) visitRoom(trip);
+      else if (!trip.leaving) trip.guard = setTimeout(() => visitRoom(trip), 4500);
+    } catch {
+      visitRoom(trip);
+    }
   }
 
   function coursePath(slug, unit, mode) {
@@ -177,6 +239,7 @@
   }
 
   function route(origin) {
+    resetEntry(false);
     const [section, slug, unitId, view] = location.hash.slice(1).split('/');
     const course = section === 'course' && planetLinks.has(slug) && courses?.[slug];
     if (!course) {
@@ -216,10 +279,26 @@
     });
   }
   for (const button of [motionButton, byId('motion')]) {
-    button.addEventListener('click', () => setMotionPaused(!motionPaused));
+    button.addEventListener('click', () => {
+      // A stationary island can still be entered through its front door.
+      skipEntryMotion = button.id === 'motion' && !motionPaused;
+      setMotionPaused(!motionPaused);
+    });
   }
   reducedMotion.addEventListener('change', event => setMotionPaused(event.matches));
   setMotionPaused(motionPaused);
+
+  buildings.addEventListener('click', followBuilding);
+  dock.addEventListener('click', followBuilding);
+  byId('entry-skip').addEventListener('click', () => visitRoom(passage));
+  entryDialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    if (!passage?.leaving) resetEntry(true);
+  });
+  window.addEventListener('pagehide', () => resetEntry(false));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { resetEntry(false); syncRotation(); }
+  });
 
   function setHovered(index) {
     if (index === hoveredStation) return;
@@ -274,6 +353,7 @@
       pressedPointer = null;
       modelPress = null;
       if (flight) finishFlight(flight);
+      if (passage && !passage.leaving) resetEntry(false);
     }
     syncRotation();
   });
