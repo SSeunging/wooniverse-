@@ -22,6 +22,33 @@
   }));
 
   const problemSets = {
+    forces: [
+      {label:'평형과 안정성', href:'./물리학1_평형과 안정성.html'},
+      {label:'등가속도 운동', href:'./물리학1_등가속도 운동.html'},
+      {label:'작용 반작용과 운동량 보존', href:'./물리학1_작용 반작용과 운동량 보존.html'},
+      {label:'역학적 에너지 보존', href:'./물리학1_역학적 에너지 보존.html'},
+      {label:'열과 에너지 보존', href:'./물리학1_열과 에너지 보존.html'},
+      {label:'열기관과 열효율', href:'./물리학1_열기관과 열효율.html'},
+      {label:'힘과 에너지 종합', href:'./물리학1_힘과 에너지 종합.html'}
+    ],
+    electricity: [
+      {label:'전기장과 전위차', href:'./물리학2_전기장과 전위차.html'},
+      {label:'소비 전력', href:'./물리학2_소비 전력.html'},
+      {label:'축전기의 활용', href:'./물리학2_축전기의 활용.html'},
+      {label:'물질의 자성', href:'./물리학2_물질의 자성.html'},
+      {label:'전류의 자기 작용', href:'./물리학2_전류의 자기 작용.html'},
+      {label:'전자기 유도', href:'./물리학2_전자기 유도.html'},
+      {label:'전기와 자기 종합', href:'./물리학2_전기와 자기 종합.html'}
+    ],
+    light: [
+      {label:'빛의 중첩과 간섭', href:'./물리학3_빛의 중첩과 간섭.html'},
+      {label:'빛의 굴절', href:'./물리학3_빛의 굴절.html'},
+      {label:'빛과 물질의 이중성', href:'./물리학3_빛과 물질의 이중성.html'},
+      {label:'스펙트럼과 에너지 준위', href:'./물리학3_스펙트럼과 에너지 준위.html'},
+      {label:'에너지띠와 반도체', href:'./물리학3_에너지띠와 반도체.html'},
+      {label:'특수 상대성 이론', href:'./물리학3_특수 상대성 이론.html'},
+      {label:'빛과 물질 종합', href:'./물리학3_빛과 물질 종합.html'}
+    ],
     motion: [
       {label:'힘과 운동', href:'./역학1_힘과 운동.html'},
       {label:'포물선 운동', href:'./역학1_포물선 운동.html'},
@@ -92,11 +119,12 @@
       ]
     },
     physics: {
+      problemIndex: './물리학 - 문제풀이.html',
       name: '물리학', world: '용암의 황금 도시', globe: 'planet-library.webp', tone: '#ffc180',
       units: [
-        unit('forces', '힘과 에너지', { labs: [collision, projectile, satellite] }),
-        unit('electricity', '전기와 자기'),
-        unit('light', '빛과 물질', { labs: [interference, refraction] })
+        unit('forces', '힘과 에너지', { problems: problemSets.forces, labs: [collision, projectile, satellite] }),
+        unit('electricity', '전기와 자기', { problems: problemSets.electricity }),
+        unit('light', '빛과 물질', { problems: problemSets.light, labs: [interference, refraction] })
       ]
     },
     mechanics: {
