@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  // A short original concept check accompanies each unit, including units
-  // that do not have an uploaded worksheet yet.
+  // Only the units listed here show a concept check above their resources.
+  // 전자기와 양자 uses its HTML problem sets alone.
   const questions = {
     'integrated-1': {
       foundations: {
@@ -82,26 +82,6 @@
         choices: ['2배가 된다', '4배가 된다', '절반이 된다'], answer: 0,
         hint: '줄을 따라가는 파동의 속력은 장력의 제곱근에 비례합니다.',
         why: '장력이 4배가 되면 파동 속력은 2배입니다. 줄의 길이가 같아 기본 모드의 파장이 같으므로 기본 진동수도 2배가 됩니다.'
-      }
-    },
-    'em-quantum': {
-      fields: {
-        ask: '자석을 닫힌 코일 쪽으로 움직이자 검류계 바늘이 움직였다. 자석과 코일을 그 위치에서 모두 정지시키면 충분한 시간이 지난 뒤 바늘은?',
-        choices: ['같은 눈금에 머문다', '반대쪽 끝을 계속 가리킨다', '0을 가리킨다'], answer: 2,
-        hint: '코일을 지나는 자기 선속이 시간에 따라 변하는지 생각해 보세요.',
-        why: '자석과 코일이 정지하고 자기장이 일정하면 자기 선속이 더 이상 변하지 않습니다. 유도 기전력이 사라져 유도 전류도 0이 됩니다.'
-      },
-      optics: {
-        ask: '광섬유 중심부를 따라가던 빛이 중심부와 겉층의 경계에서 전반사하려면 어떤 조건이 필요할까?',
-        choices: ['중심부의 굴절률이 더 크고, 입사각이 임계각보다 크다', '중심부의 굴절률이 더 작고, 입사각이 0°이다', '두 층의 굴절률이 같고, 입사각이 임계각보다 작다'], answer: 0,
-        hint: '전반사가 가능한 진행 방향과 경계면의 법선을 기준으로 잰 입사각을 생각해 보세요.',
-        why: '빛이 굴절률이 큰 매질에서 작은 매질 쪽으로 진행하면서 입사각이 임계각을 넘으면 전반사가 일어납니다.'
-      },
-      quantum: {
-        ask: '문턱 진동수보다 높은 단색광을 금속판에 비춘다. 진동수는 그대로 두고 빛의 세기만 키우면 광전자의 최대 운동 에너지는?',
-        choices: ['커진다', '그대로이다', '작아진다'], answer: 1,
-        hint: '광자 한 개의 에너지는 무엇으로 결정될까요?',
-        why: '광전자 한 개의 최대 운동 에너지는 광자 에너지에서 금속의 일함수를 뺀 값입니다. 같은 금속에 같은 진동수의 빛을 비추면 최대 운동 에너지는 같습니다.'
       }
     },
     experiments: {
