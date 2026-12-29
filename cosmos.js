@@ -2,6 +2,52 @@
  const main=document.querySelector('main'),sky=main.querySelector('.sky'),dust=document.querySelector('#dust');
  const motion=document.querySelector('#motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const planets=[...document.querySelectorAll('.planet')];
+ const coursePicker = document.getElementById('course-picker');
+ const courses = new Map(planets.map(planet => [planet.hash, planet]));
+ let chosenPlanet;
+
+ function courseLink(destination, slug, section) {
+   const address = new URL(destination, document.baseURI);
+   address.searchParams.set('course', slug);
+   address.hash = section;
+   return address.href;
+ }
+ function syncCourse() {
+   const planet = courses.get(location.hash);
+   if (!planet) {
+     if (coursePicker.open) coursePicker.close();
+     return;
+   }
+   chosenPlanet = planet;
+   const slug = planet.hash.substring('#course/'.length);
+   document.getElementById('course-title').textContent = planet.textContent.trim();
+   document.getElementById('course-image').src = planet.querySelector('img').src;
+   coursePicker.style.setProperty('--tone', planet.style.getPropertyValue('--tone'));
+   coursePicker.style.setProperty('--hue', planet.style.getPropertyValue('--hue') || '0deg');
+   document.getElementById('course-library').href = courseLink(learningSites.library, slug, 'library');
+   document.getElementById('course-problems').href = courseLink(learningSites.practice, slug, 'problems');
+   if (!coursePicker.open) coursePicker.showModal();
+ }
+ function closeCourse() {
+   if (history.state?.fromPlanetMap) {
+     history.back();
+   } else {
+     history.replaceState(history.state, '', location.pathname + location.search);
+     syncCourse();
+   }
+ }
+ planets.forEach(planet => planet.addEventListener('click', event => {
+   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   history.pushState({fromPlanetMap:true}, '', planet.hash);
+   syncCourse();
+ }));
+ coursePicker.querySelector('.close').onclick = closeCourse;
+ coursePicker.addEventListener('cancel', event => {event.preventDefault();closeCourse();});
+ coursePicker.addEventListener('close', () => chosenPlanet?.focus({preventScroll:true}));
+ window.addEventListener('popstate', syncCourse);
+ window.addEventListener('hashchange', syncCourse);
+ syncCourse();
  let paused=reduced.matches, t=0, angle=0,target=0,last=0,drawSun;
  function sync(){
    main.classList.toggle('paused',paused);
@@ -10,7 +56,7 @@
  }
  motion.onclick=()=>{paused=!paused;sync()};
  reduced.onchange=()=>{paused=reduced.matches;sync()};sync();
- document.getElementById('turn').onclick=()=>{target+=Math.PI/2};
+ document.getElementById('turn').onclick=()=>{target+=2*Math.PI/planets.length};
  main.onpointermove=e=>{
    if(paused||e.pointerType!=='mouse')return;
    sky.style.setProperty('--px',(0.5-e.clientX/innerWidth)*2+'%');
@@ -48,9 +94,9 @@
    if(angle!==target){
      angle=paused||target-angle<.002?target:angle+(target-angle)*(1-Math.exp(-6*dt));
      planets.forEach((p,i)=>{
-       const a=[-3,-1,3,1][i]*Math.PI/4+angle;
-       p.style.left=(50+45.25*Math.cos(a))+'%';
-       p.style.top=(50+45.25*Math.sin(a))+'%';
+       const a=(i-2)*2*Math.PI/planets.length+angle;
+       p.style.left=(50+38*Math.cos(a))+'%';
+       p.style.top=(50+40*Math.sin(a))+'%';
      });
    }
    if(paused&&!dirty)return;
