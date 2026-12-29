@@ -2,6 +2,7 @@
   'use strict';
 
   const courses = window.PLANET_COURSES;
+  const homeTitle = document.title;
   const byId = id => document.getElementById(id);
   const galaxy = byId('main');
   const world = byId('planet-world');
@@ -147,7 +148,7 @@
     currentCourse = '';
     world.hidden = true;
     galaxy.hidden = false;
-    document.title = 'WOONIVERSE · 물리우주';
+    document.title = homeTitle;
     window.dispatchEvent(new Event('galaxyvisibility'));
     planet?.focus({preventScroll: true});
     window.scrollTo(0, 0);
