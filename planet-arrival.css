@@ -5,7 +5,7 @@ dialog.arrival-flight {
   color: #fff; background: transparent; box-shadow: none;
 }
 dialog.arrival-flight::backdrop { background: transparent; backdrop-filter: none; }
-.arrival-visual, .arrival-space, .arrival-trails, .arrival-landscape {
+.arrival-visual, .arrival-space, .arrival-trails {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
 .arrival-visual {
@@ -24,11 +24,6 @@ dialog.arrival-flight::backdrop { background: transparent; backdrop-filter: none
 .arrival-globe {
   position: absolute; object-fit: contain; pointer-events: none;
   filter: hue-rotate(var(--globe-hue));
-}
-.arrival-landscape {
-  background-position: center; background-size: cover;
-  transform-origin: 50% 69%;
-  animation: wn-flight-ground var(--flight-time) linear both;
 }
 .arrival-cloud {
   position: absolute; top: -16%; height: 133%; width: 77%;
@@ -58,17 +53,13 @@ dialog.arrival-flight .arrival-skip:is(:hover,:focus-visible) {
   0%,78% { opacity: 1 } 93% { opacity: .47 } 100% { opacity: 0 }
 }
 @keyframes wn-flight-stars {
-  0% { transform: scale(1.05) } 59%,100% { transform: scale(1.45) }
+  0% { opacity:1; transform:scale(1.05) }
+  57% { opacity:1; transform:scale(1.43) }
+  78%,100% { opacity:0; transform:scale(1.48) }
 }
 @keyframes wn-flight-trails {
   0% { opacity: 0; transform: scale(.8) }
   21% { opacity: .56 } 45% { opacity: .92 } 64%,100% { opacity: 0; transform: scale(1.7) }
-}
-@keyframes wn-flight-ground {
-  0%,52% { opacity: 0; transform: translateY(10%) scale(1.24) }
-  66% { opacity: .45 }
-  74% { opacity: 1; transform: translateY(1.7%) scale(1.15) }
-  100% { opacity: 1; transform: translateY(0) scale(1.01) }
 }
 @keyframes wn-flight-mist {
   0%,43% { opacity: 0; transform: translate3d(var(--drift-in),15%,0) scale(.75) }

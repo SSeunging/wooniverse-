@@ -1,0 +1,47 @@
+.worksheet-tools { display:flex; justify-content:flex-end; margin-bottom:.65rem }
+.worksheet-tools button, .worksheet-catalog a {
+  display:inline-flex; min-height:44px; align-items:center; justify-content:center;
+  border:1px solid var(--rim,#79849d); padding:.45rem .9rem; border-radius:9px;
+  background:#ffffff0b; color:#fff; font:inherit; font-weight:650;
+}
+.worksheet-tools button:hover, .worksheet-catalog a:hover { background:#ffffff20 }
+.worksheet-catalog { display:flex; align-items:start; gap:.5rem; flex-wrap:wrap; margin:0 0 1rem }
+.worksheet-catalog h3 { width:100%; margin:0; font-size:.94rem }
+.worksheet-catalog a { font-size:.88rem }
+.worksheet-paper {
+  color:#233340; background:#fcfbf5; padding:clamp(15px,3vw,26px);
+  border-radius:12px; line-height:1.6; overflow-wrap:anywhere;
+}
+.worksheet-paper .worksheet-subject { margin:0; color:#365e5a; font-weight:700; font-size:.84rem }
+.worksheet-paper .worksheet-title { margin:.2rem 0 .65rem; color:#1c323a; font-size:clamp(1.22rem,3vw,1.62rem); line-height:1.35 }
+.worksheet-paper .worksheet-context { color:#35434b; margin:0 0 1rem }
+.worksheet-table { width:100%; border-collapse:collapse; font-size:.92rem; text-align:center; color:#243946 }
+.worksheet-table caption { text-align:left; margin-bottom:.25rem; font-weight:700 }
+.worksheet-table :is(td,th) { padding:.35rem .45rem; border:1px solid #bfccc7; overflow-wrap:anywhere; }
+.worksheet-table th { color:#21463d; background:#e6eee8 }
+.worksheet-question { display:block; color:#253742; font-weight:650; margin:.95rem 0 0 }
+.worksheet-paper .worksheet-answer {
+  display:block; color:#192e39; background:#fff; min-height:5.3rem; width:100%;
+  margin:.38rem 0 0; padding:.65rem .75rem; border:1px solid #95aaa7; border-radius:6px;
+  font:inherit; font-weight:400; line-height:1.5; box-sizing:border-box; resize:vertical;
+}
+.worksheet-paper .worksheet-answer:focus-visible { outline:3px solid #216858; outline-offset:1px }
+.worksheet-print-copy { display:none }
+@media(max-width:420px) {
+  .worksheet-table :is(td,th) { padding:.3rem .25rem; font-size:.81rem }
+}
+@media print {
+  body.worksheet-printing { display:block; height:auto; min-height:0; margin:0; overflow:visible; color:#17252b; background:white }
+  body.worksheet-printing > :not(.worksheet-print-copy), body.worksheet-printing dialog::backdrop { display:none !important }
+  body.worksheet-printing > .worksheet-print-copy { display:block; padding:3mm; border-radius:0; color:#17252b; background:white; font-size:11pt; line-height:1.45 }
+  .worksheet-print-copy .worksheet-subject { font-size:10pt; color:#333 }
+  .worksheet-print-copy .worksheet-title { font-size:17pt; color:#111; margin:1.5mm 0 3mm }
+  .worksheet-print-copy .worksheet-context { margin:0 0 4mm }
+  .worksheet-print-copy .worksheet-table { font-size:10.5pt; break-inside:avoid }
+  .worksheet-print-copy .worksheet-table :is(th,td) { padding:1.5mm 3mm; border:1px solid #85938a }
+  .worksheet-print-copy .worksheet-question { display:block; margin:4mm 0 0; break-inside:avoid; font-size:11pt }
+  .worksheet-print-copy .worksheet-print-answer {
+    display:block; min-height:18mm; margin-top:2mm; padding:2mm 3mm; border:1px solid #b0b9b5;
+    white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; font-weight:400;
+  }
+}

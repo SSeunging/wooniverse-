@@ -9,18 +9,15 @@
 [data-course="em-quantum"] { --base: #261831; --panel: #2f1f3b }
 [data-course="experiments"] { --base: #152b26; --panel: #1a332f }
 #planet-world {
-  display: flex;
-  flex-direction: column;
-  height: max(100svh, 600px);
-  background: var(--base);
+  height: max(100svh, 540px);
+  background: #10192a url('./island-sky.webp') center / cover;
 }
 .planet-head {
-  flex: none;
-  padding: clamp(12px, 2.3vh, 25px) clamp(18px, 5vw, 88px) clamp(14px, 2.1vh, 24px);
-  background: radial-gradient(ellipse at 18% 100%, color-mix(in srgb, var(--tone) 12%, transparent), transparent 65%), var(--base);
-  border-bottom: 1px solid var(--rim);
-  z-index: 1;
+  position: absolute; top:0; left:0; right:0; z-index:3; pointer-events:none;
+  padding: 8px clamp(18px, 3.5vw, 70px) 16px;
+  background: linear-gradient(#080d1ce6, #090e219c 53%, transparent);
 }
+.planet-head a, .planet-head button { pointer-events:auto }
 .planet-bar, .planet-identity, .universe-back { display: flex; align-items: center }
 .planet-bar { justify-content: space-between; gap: 1em }
 .planet-tools { display:flex; align-items:center; justify-content:flex-end; gap:clamp(.65rem,2vw,1.6rem) }
@@ -45,17 +42,17 @@
 .planet-brand { color: var(--tone); font: 600 .77rem Georgia,serif; letter-spacing: .22em }
 .planet-identity { gap: clamp(10px, 1.5vw, 22px) }
 .planet-identity img {
-  height: clamp(58px, 7.7vh, 86px); width: auto;
+  height: clamp(46px, 6.5vh, 68px); width: auto;
   filter: hue-rotate(var(--hue)) drop-shadow(0 2px 10px color-mix(in srgb, var(--tone) 32%, transparent));
 }
 #planet-place { color: var(--tone); font-weight: 700; font-size: .84rem; letter-spacing: .045em }
-#planet-title { line-height: 1.2; font-size: clamp(1.85rem, 3.2vw, 3.1rem); letter-spacing: -.065em; text-shadow: none }
+#planet-title { line-height: 1.2; font-size: clamp(1.65rem, 2.7vw, 2.7rem); letter-spacing: -.05em; text-shadow: 0 2px 14px #030719 }
 #planet-title:focus, #unit-title:focus { outline: none }
 .planet-guide { margin-left: auto; align-self: flex-end; padding-bottom: .3em; font-size: .92rem; color: #e3e8ef }
 #planet-surface {
-  position: relative; flex: 1; min-height: 0; container-type: size;
-  background: radial-gradient(ellipse at 45% 60%, color-mix(in srgb, var(--tone) 19%, var(--base)), var(--base));
+  position: absolute; inset:0; container-type:size;
 }
+#planet-surface.over-building { cursor:pointer }
 #planet-landscape, #planet-buildings { position: absolute; inset: 0; width: 100%; height: 100% }
 #planet-landscape { display: block; pointer-events: none }
 #planet-buildings {
@@ -64,26 +61,61 @@
 }
 #planet-buildings.on-map { display: block; padding: 0 }
 .unit-building {
-  display: grid; place-items: start center; min-height: 44px;
-  max-width: min(14rem, 39cqw); border-radius: 12px;
-  text-align: center; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  color:#fff; border-radius:.55rem; text-align:center; pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
 }
-.on-map .unit-building { position: absolute; transform: translateX(-50%); width: max-content }
-.on-map .unit-building::before {
-  content: ""; position: absolute; height: var(--hit-h); width: var(--hit-w);
-  bottom: 100%; left: 50%; transform: translateX(-50%);
+.on-map .unit-building { position:absolute; transform:translateX(-50%); min-width:32px; min-height:34px; }
+.station-badge {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-width:29px; height:26px; padding:0 5px; border-radius:7px;
+  background:#142239; color:var(--tone); border:1px solid var(--rim);
+  font:700 .73rem/1 ui-monospace,Consolas,monospace; letter-spacing:.025em;
 }
-.building-label {
-  display: grid; gap: .12rem; place-items: center; min-height: 44px; padding: .38rem .95rem .48rem;
-  border: 1px solid var(--rim); border-radius: 11px;
-  background: color-mix(in srgb, var(--panel) 96%, transparent);
-  box-shadow: 0 4px 14px #06081565, inset 0 1px #ffffff25;
+.station-badge svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
+.on-map .station-badge { border-color:var(--tone); box-shadow:0 2px 9px #050c1fcc; }
+.on-map .unit-building .station-name {
+  display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); padding:.35rem .65rem;
+  background:#0e182ef5; border:1px solid var(--rim); border-radius:7px;
+  width:max-content; max-width:38vw; font-size:.82rem; font-weight:650;
+  pointer-events:none;
 }
-.building-label small { color: var(--tone); font-size: .68rem; font-weight: 700; line-height: 1.1 }
-.building-label b { line-height: 1.28; font-size: clamp(.83rem,1.25vw,1.09rem); letter-spacing: -.04em }
-.unit-building:is(:focus-visible,:hover) .building-label {
-  background: color-mix(in srgb, var(--panel) 84%, var(--tone));
-  border-color: var(--tone); box-shadow: 0 0 0 2px var(--panel),0 0 0 3px var(--tone);
+.on-map .unit-building:is(:focus-visible,:hover,.is-highlighted) .station-name { display:block; }
+.on-map .unit-building[data-id=worksheets] {
+  gap:3px; padding:1px 7px 1px 4px; min-height:26px; border-radius:7px;
+  background:#202237; border:1px solid #eccc80; color:#ffe4a6; box-shadow:0 2px 9px #050c1fcc;
+}
+.on-map .unit-building[data-id=worksheets] .station-badge {
+  min-width:18px; height:21px; padding:0; background:transparent; color:inherit; border:0; box-shadow:none;
+}
+.on-map .unit-building[data-id=worksheets] .station-name {
+  display:block; position:static; transform:none; padding:0; background:none; color:inherit; border:0; font-size:.72rem;
+}
+.on-map .unit-building[data-id=worksheets]:is(:hover,:focus-visible,.is-highlighted) { background:#f7e5b9; color:#142038; }
+.on-map .unit-building:is(:hover,:focus-visible,.is-highlighted) .station-badge { background:#f7e5b9; color:#142038; border-color:white; }
+#island-dock {
+  position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  z-index:3; display:flex; gap:.3rem; width:max-content; max-width:95%; padding:.38rem;
+  background:linear-gradient(135deg,#101a30f7,#112039f0); border:1px solid var(--rim);
+  border-radius:17px; box-shadow:0 6px 25px #03081380;
+}
+.dock-building {
+  display:flex; gap:.55rem; align-items:center; min-width:0; min-height:46px; padding:.35rem .7rem;
+  font-weight:650; line-height:1.25; font-size:clamp(.78rem,1.08vw,.98rem);
+  max-width:17rem; border:1px solid transparent; border-radius:10px;
+}
+.dock-building:is(:hover,:focus-visible,.is-highlighted) { background:#f0f5ff15; border-color:var(--rim); }
+.dock-building[data-id=worksheets] { background:#ffc96812; color:#ffe4ae; border-color:#f3ce863d; }
+.dock-building[data-id=worksheets] .station-badge { color:#ffd58f; border-color:#d5b77578; }
+@media (max-width:850px) {
+  #island-dock { width:min(96%,48rem); gap:.12rem; }
+  .dock-building { flex:1; flex-direction:column; justify-content:center; gap:.25rem; text-align:center; padding:.25rem .2rem; font-size:.77rem; }
+  .dock-building .station-badge { min-width:23px; height:22px; font-size:.67rem; }
+}
+@media (max-width:500px) {
+  #island-dock { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); bottom:max(6px,env(safe-area-inset-bottom)); }
+  .dock-building { flex-direction:row; justify-content:flex-start; min-height:39px; text-align:left; font-size:.71rem; gap:.3rem; }
+  .dock-building .station-badge { padding:0 3px; }
 }
 #unit-dialog {
   --tone: #bddcff;
@@ -122,14 +154,13 @@
 .unit-files strong { font-weight: 600; font-size: .95rem }
 .file-open { margin-left: auto; color: var(--tone) }
 @media(max-width:650px) {
-  #planet-world { height: max(100svh,660px) }
+  #planet-world { height: max(100svh,540px) }
   .planet-head { padding: 7px 18px 14px }
   .planet-identity { display: grid; grid-template-columns: auto 1fr; gap: 2px 11px }
   .planet-identity img { grid-row: span 2; width: 55px; height: 55px }
   .planet-guide { grid-column: 2; margin: 0; padding: 0; font-size: .79rem }
   #planet-place { font-size: .73rem }
   #planet-title { font-size: 1.6rem }
-  .building-label { padding: .32rem .5rem .36rem }
 }
 @media(max-width:420px) {
   .unit-modes a { flex-direction: column; gap: .25rem; min-height: 62px }
@@ -144,5 +175,6 @@
   .planet-identity img { width: 44px; height: 44px }
   #planet-title { font-size: 1.4rem }
   #planet-place, .planet-guide { font-size: .74rem }
-  .building-label { min-height: 38px }
+  #island-dock { bottom:4px; padding:.18rem; }
+  .dock-building { flex-direction:row; min-height:33px; font-size:.71rem; }
 }

@@ -5,7 +5,9 @@
   const byId = id => document.getElementById(id);
   const galaxy = byId('main');
   const world = byId('planet-world');
+  const surface = byId('planet-surface');
   const buildings = byId('planet-buildings');
+  const dock = byId('island-dock');
   const dialog = byId('unit-dialog');
   const content = byId('unit-content');
   const motionButton = byId('surface-motion');
@@ -20,6 +22,9 @@
   let scene;
   let flight;
   let pressedPointer = null;
+  let modelPress = null;
+  let hoveredStation = -1;
+  let returnLink = null;
   let motionPaused = reducedMotion.matches;
 
   function syncRotation() {
@@ -60,6 +65,8 @@
     const planet = planetLinks.get(currentCourse);
     clearFlight();
     pressedPointer = null;
+    modelPress = null;
+    returnLink = null;
     if (dialog.open) dialog.close();
     scene?.destroy();
     scene = null;
@@ -79,17 +86,49 @@
       const button = buildings.children[index];
       button.style.left = (point.x * 100) + '%';
       button.style.top = (point.y * 100) + '%';
-      button.style.setProperty('--hit-w', (point.width * 100) + 'cqw');
-      button.style.setProperty('--hit-h', (point.height * 100) + 'cqh');
       const depth = String(point.zIndex ?? index + 1);
       if (button.style.zIndex !== depth) button.style.zIndex = depth;
     }
     buildings.classList.add('on-map');
   }
 
+  function bookMark() {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('aria-hidden','true');
+    const pages = document.createElementNS(icon.namespaceURI, 'path');
+    pages.setAttribute('d','M12 6c-3-2.3-6.6-2.6-10-1.6V18c3.4-1 7-.6 10 1.5 3-2.1 6.6-2.5 10-1.5V4.4C18.6 3.4 15 3.7 12 6Zm0 0v13');
+    icon.append(pages);
+    return icon;
+  }
+
+  function makeStation(slug, station, index, isDock) {
+    const archive = station.id === 'worksheets';
+    const link = document.createElement('a');
+    link.className = isDock ? 'dock-building' : 'unit-building';
+    link.dataset.station = String(index);
+    link.dataset.id = station.id;
+    link.href = coursePath(slug, station.id);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-label', archive ? '학습지 건물' : (index + 1) + '단원 ' + station.title);
+    const badge = document.createElement('span');
+    badge.className = 'station-badge';
+    badge.setAttribute('aria-hidden','true');
+    if (archive) badge.append(bookMark());
+    else badge.textContent = String(index + 1).padStart(2,'0');
+    const title = document.createElement('span');
+    title.className = 'station-name';
+    title.textContent = station.title;
+    link.append(badge, title);
+    return link;
+  }
+
   function enterCourse(slug, course, origin) {
     clearFlight();
     pressedPointer = null;
+    modelPress = null;
+    returnLink = null;
+    setHovered(-1);
     if (dialog.open) dialog.close();
     scene?.destroy();
     scene = null;
@@ -107,21 +146,9 @@
     byId('planet-title').textContent = course.name;
     byId('planet-place').textContent = course.world;
     buildings.classList.remove('on-map');
-    buildings.replaceChildren(...course.units.map((unit, index) => {
-      const link = document.createElement('a');
-      link.className = 'unit-building';
-      link.href = coursePath(slug, unit.id);
-      link.setAttribute('aria-haspopup', 'dialog');
-      const label = document.createElement('span');
-      label.className = 'building-label';
-      const number = document.createElement('small');
-      number.textContent = (index + 1) + '단원';
-      const title = document.createElement('b');
-      title.textContent = unit.title;
-      label.append(number, title);
-      link.append(label);
-      return link;
-    }));
+    const stations = [...course.units, {id:'worksheets', title:'학습지'}];
+    buildings.replaceChildren(...stations.map((station, i) => makeStation(slug, station, i, false)));
+    dock.replaceChildren(...stations.map((station, i) => makeStation(slug, station, i, true)));
     galaxy.hidden = true;
     world.hidden = false;
     const arriving = !!origin && !!window.PlanetArrival && !motionPaused;
@@ -130,7 +157,7 @@
     window.scrollTo(0, 0);
     // The unit links also work as a list when the canvas is unavailable.
     if (window.PlanetScene) scene = window.PlanetScene.mount(
-      byId('planet-landscape'), slug, course.units.length, placeBuildings, {paused:true}
+      byId('planet-landscape'), slug, stations.length, placeBuildings, {paused:true}
     );
     if (arriving) {
       const visit = {};
@@ -190,6 +217,8 @@
     currentUnit = unit.id;
     byId('unit-place').textContent = course.name + ' · ' + (index + 1) + '단원';
     byId('unit-title').textContent = unit.title;
+    dialog.dataset.kind = 'unit';
+    dialog.querySelector('.unit-modes').hidden = false;
     for (const link of modeLinks) {
       const key = link.dataset.mode;
       link.href = coursePath(slug, unit.id, key);
@@ -197,10 +226,27 @@
       else link.removeAttribute('aria-current');
     }
     renderMode(slug, unit, mode);
+    openRoom();
+  }
+
+  function openRoom() {
     if (!dialog.open) {
       dialog.showModal();
       byId('unit-title').focus({preventScroll: true});
     }
+  }
+
+  function showWorksheets(slug, course) {
+    currentUnit = 'worksheets';
+    dialog.dataset.kind = 'worksheets';
+    byId('unit-place').textContent = course.name;
+    byId('unit-title').textContent = '학습지';
+    dialog.querySelector('.unit-modes').hidden = true;
+    content.hidden = false;
+    content.setAttribute('aria-label', course.name + ' 학습지');
+    content.replaceChildren();
+    window.PlanetWorksheets.render(content, slug, course);
+    openRoom();
   }
 
   function route(origin) {
@@ -213,17 +259,21 @@
     if (slug !== currentCourse) enterCourse(slug, course, origin);
     else if (flight) clearFlight();
     const unit = course.units.find(item => item.id === unitId);
-    const mode = Object.hasOwn(modeNames, view) ? view : '';
-    const canonical = coursePath(slug, unit?.id, unit && mode);
+    const archive = unitId === 'worksheets';
+    const mode = unit && Object.hasOwn(modeNames, view) ? view : '';
+    const canonical = coursePath(slug, archive ? 'worksheets' : unit?.id, mode);
     if (location.hash !== canonical) history.replaceState(null, '', canonical);
-    if (unit) showUnit(slug, course, unit, mode);
+    if (archive) showWorksheets(slug, course);
+    else if (unit) showUnit(slug, course, unit, mode);
     else if (dialog.open) {
       dialog.close();
-      const index = course.units.findIndex(item => item.id === currentUnit);
-      buildings.children[index]?.focus({preventScroll: true});
+      const fallback = Array.from(dock.children).find(link => link.dataset.id === currentUnit);
+      (returnLink?.isConnected ? returnLink : fallback)?.focus({preventScroll:true});
       currentUnit = '';
+      returnLink = null;
+      content.replaceChildren();
     }
-    document.title = [modeNames[mode], unit?.title, course.name, 'WOONIVERSE'].filter(Boolean).join(' · ');
+    document.title = [modeNames[mode], archive ? '학습지' : unit?.title, course.name, 'WOONIVERSE'].filter(Boolean).join(' · ');
     syncRotation();
   }
 
@@ -243,15 +293,55 @@
   reducedMotion.addEventListener('change', event => setMotionPaused(event.matches));
   setMotionPaused(motionPaused);
 
-  // Keep the selected building under a finger or keyboard focus while the user acts.
-  buildings.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || !event.target.closest('.unit-building')) return;
+  function setHovered(index) {
+    if (index === hoveredStation) return;
+    for (const list of [buildings, dock]) {
+      list.children[hoveredStation]?.classList.remove('is-highlighted');
+      list.children[index]?.classList.add('is-highlighted');
+    }
+    hoveredStation = index;
+    surface.classList.toggle('over-building', index >= 0);
+  }
+  function stationAt(event) {
+    const link = event.target.closest('[data-station]');
+    if (link) return Number(link.dataset.station);
+    return scene?.pick?.(event.clientX, event.clientY) ?? -1;
+  }
+  surface.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch' && pressedPointer === null) setHovered(stationAt(event));
+  });
+  surface.addEventListener('pointerleave', () => setHovered(-1));
+  dock.addEventListener('pointerover', event => {
+    const link = event.target.closest('[data-station]');
+    if (link) setHovered(Number(link.dataset.station));
+  });
+  dock.addEventListener('pointerleave', () => setHovered(-1));
+  for (const nav of [buildings, dock]) {
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('[data-station]');
+      if (link) returnLink = link;
+    });
+  }
+  surface.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const index = stationAt(event);
+    if (index < 0) return;
     pressedPointer = event.pointerId;
+    modelPress = event.target.closest('.unit-building') ? null : {index,x:event.clientX,y:event.clientY};
     syncRotation();
   });
   function releasePointer(event) {
     if (pressedPointer !== event.pointerId) return;
+    const press = modelPress;
+    modelPress = null;
     pressedPointer = null;
+    if (press && event.type === 'pointerup' && surface.contains(event.target) &&
+        Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12 &&
+        stationAt(event) === press.index) {
+      const entry = buildings.children[press.index];
+      returnLink = entry;
+      location.hash = entry.hash;
+    }
     syncRotation();
   }
   window.addEventListener('pointerup', releasePointer);
@@ -261,6 +351,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       pressedPointer = null;
+      modelPress = null;
       if (flight) finishFlight(flight);
     }
     syncRotation();

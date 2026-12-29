@@ -87,7 +87,7 @@
     ], {duration, fill: 'both'});
   }
 
-  function start({planet, slug, course, origin, onFinish}, callback) {
+  function start({planet, course, origin, onFinish}, callback) {
     activeFlight?.cancel();
     let settled = false;
     let modal, timer;
@@ -131,11 +131,9 @@
     globe.src = image.currentSrc || image.src;
     globe.alt = '';
     globe.style.setProperty('--globe-hue', styles.getPropertyValue('--hue').trim() || '0deg');
-    const landscape = layer('div', 'landscape');
-    landscape.style.backgroundImage = 'url("surface-' + encodeURIComponent(slug) + '.webp")';
     const width = document.documentElement.clientWidth;
     const height = window.innerHeight;
-    visual.append(space, starTrails(width,height), globe, landscape,
+    visual.append(space, starTrails(width,height), globe,
       cloudBank('left', tone), cloudBank('right', tone));
 
     const caption = layer('div', 'caption');

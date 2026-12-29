@@ -8,15 +8,19 @@
 <title>WOONIVERSE · 물리우주</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 10L9 26L16 12L21 23L31 4' fill='none' stroke='%23ffce87' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./cosmos.css?v=worlds-1">
-<link rel="stylesheet" href="./planet-world.css?v=2">
-<link rel="stylesheet" href="./planet-arrival.css?v=1">
+<link rel="stylesheet" href="./planet-world.css?v=island-1">
+<link rel="stylesheet" href="./planet-arrival.css?v=island-1">
+<link rel="stylesheet" href="./planet-worksheets.css?v=1">
 <link rel="stylesheet" href="./planet-practice.css?v=1">
 <script defer src="./portal.js?v=courses-2"></script>
 <script defer src="./planet-courses.js?v=1"></script>
-<script defer src="./planet-scene.js?v=2"></script>
-<script defer src="./planet-arrival.js?v=1"></script>
+<script defer src="./island-terrain.js?v=1"></script>
+<script defer src="./planet-buildings.js?v=1"></script>
+<script defer src="./planet-scene.js?v=island-1"></script>
+<script defer src="./planet-arrival.js?v=island-1"></script>
+<script defer src="./planet-worksheets.js?v=1"></script>
 <script defer src="./planet-practice.js?v=1"></script>
-<script defer src="./planet-world.js?v=2"></script>
+<script defer src="./planet-world.js?v=island-1"></script>
 <script defer src="./cosmos.js?v=worlds-2"></script>
 <script defer src="./calendar.js?v=1"></script>
 </head>
@@ -74,13 +78,14 @@
     <div class="planet-identity">
       <img id="planet-symbol" width="72" height="72" alt="">
       <div><p id="planet-place"></p><h1 id="planet-title" tabindex="-1"></h1></div>
-      <p class="planet-guide">건물을 눌러 단원을 선택하세요.</p>
+      <p class="planet-guide">섬 위의 건물을 눌러 입장하세요.</p>
     </div>
   </div>
   <div id="planet-surface">
     <canvas id="planet-landscape" aria-hidden="true"></canvas>
-    <nav id="planet-buildings" aria-label="단원 건물 선택"></nav>
+    <nav id="planet-buildings" aria-label="섬 위의 건물"></nav>
   </div>
+  <nav id="island-dock" aria-label="건물 목록"></nav>
 </main>
 <dialog id="unit-dialog" aria-labelledby="unit-title" aria-describedby="unit-place">
   <button id="unit-close" class="close" type="button" aria-label="단원 지도로 돌아가기">×</button>
