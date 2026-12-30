@@ -22,6 +22,31 @@
   }));
 
   const problemSets = {
+    change: [
+      {label:'지질 시대의 환경과 생물', href:'./통합과학2_1_지질 시대의 환경과 생물.html'},
+      {label:'자연선택과 진화', href:'./통합과학2_1_자연선택과 진화.html'},
+      {label:'생물다양성과 보전', href:'./통합과학2_1_생물다양성과 보전.html'},
+      {label:'산화와 환원', href:'./통합과학2_1_산화와 환원.html'},
+      {label:'산과 염기의 중화 반응', href:'./통합과학2_1_산과 염기의 중화 반응.html'},
+      {label:'물질 변화에서 에너지 출입', href:'./통합과학2_1_물질 변화에서 에너지 출입.html'},
+      {label:'변화와 다양성 종합', href:'./통합과학2_1_변화와 다양성 종합.html'}
+    ],
+    environment: [
+      {label:'생태계의 구성 요소', href:'./통합과학2_2_생태계의 구성 요소.html'},
+      {label:'생태계의 평형', href:'./통합과학2_2_생태계의 평형.html'},
+      {label:'환경 변화가 생태계에 미치는 영향', href:'./통합과학2_2_환경 변화가 생태계에 미치는 영향.html'},
+      {label:'온실 효과와 지구 온난화', href:'./통합과학2_2_온실 효과와 지구 온난화.html'},
+      {label:'지구 환경 변화와 인간 생활', href:'./통합과학2_2_지구 환경 변화와 인간 생활.html'},
+      {label:'태양 에너지의 생성과 전환', href:'./통합과학2_2_태양 에너지의 생성과 전환.html'},
+      {label:'발전', href:'./통합과학2_2_발전.html'},
+      {label:'에너지 효율과 신재생 에너지', href:'./통합과학2_2_에너지 효율과 신재생 에너지.html'},
+      {label:'환경과 에너지 종합', href:'./통합과학2_2_환경과 에너지 종합.html'}
+    ],
+    future: [
+      {label:'과학의 유용성과 빅데이터의 활용', href:'./통합과학2_3_과학의 유용성과 빅데이터의 활용.html'},
+      {label:'과학 기술의 발전과 과학 윤리', href:'./통합과학2_3_과학 기술의 발전과 과학 윤리.html'},
+      {label:'과학과 미래 사회 종합', href:'./통합과학2_3_과학과 미래 사회 종합.html'}
+    ],
     foundations: [
       {label:'기본량과 측정', href:'./통합과학1_1_기본량과 측정.html'},
       {label:'신호와 디지털 정보', href:'./통합과학1_1_신호와 디지털 정보.html'},
@@ -137,11 +162,12 @@
       ]
     },
     'integrated-2': {
+      problemIndex: './통합과학2 - 문제풀이.html',
       name: '통합과학2', world: '산호빛 라군', globe: 'planet-career.webp', tone: '#83efde',
       units: [
-        unit('change', '변화와 다양성'),
-        unit('environment', '환경과 에너지'),
-        unit('future', '과학과 미래 사회')
+        unit('change', '변화와 다양성', { problems: problemSets.change }),
+        unit('environment', '환경과 에너지', { problems: problemSets.environment }),
+        unit('future', '과학과 미래 사회', { problems: problemSets.future })
       ]
     },
     physics: {
