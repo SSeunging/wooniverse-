@@ -27,6 +27,97 @@
 }
 .worksheet-paper .worksheet-answer:focus-visible { outline:3px solid #216858; outline-offset:1px }
 .worksheet-print-copy { display:none }
+
+/* 역학과 에너지 · 산장 서가 */
+body[data-kind="worksheets"][data-course="mechanics"] {
+  --wall-height:clamp(350px,47svh,545px);
+  background:radial-gradient(ellipse at top,#634634 0%,#2c201c 60%,#1d1817 100%);
+}
+body[data-kind="worksheets"][data-course="mechanics"]::before {
+  background:linear-gradient(0deg,#2c201c 0%,transparent 22%),
+    linear-gradient(105deg,#140d0ae6,transparent 45%,#150f0926),
+    var(--scene) center 58% / cover;
+}
+body[data-kind="worksheets"][data-course="mechanics"] .room-layout {max-width:68rem}
+body[data-course="mechanics"] .room-hero:has(+ .room-layout .me-shelf) { min-height:calc(var(--wall-height) - 3.25rem) }
+body[data-course="mechanics"] .room-panel:has(.me-shelf) {
+  padding:clamp(14px,2.25vw,27px); border-color:#a17852;
+  background:linear-gradient(140deg,#473025,#2d211dfc 60%,#3e3029);
+  box-shadow:0 2px 0 #21140d, inset 0 0 0 4px #2c201d, inset 0 0 0 5px #acc09923,0 15px 55px #12090666;
+}
+.me-shelf { color:#fff5db; margin-bottom:1.45rem }
+.me-intro,.me-total,.me-total a,.me-volume li,.me-open,.me-save{ display:flex; align-items:center }
+.me-intro { justify-content:space-between; gap:12px; margin:0 0 1.25rem; flex-wrap:wrap }
+.me-intro h2 { font-size:clamp(1.28rem,2.6vw,1.7rem); line-height:1.3; letter-spacing:-.045em; margin:0 }
+.me-intro p { color:#e2c7a3; font-size:.87rem; margin:.3rem 0 0; font-weight:550 }
+.me-total { background:#f2d49e; color:#412914; border:1px solid #ffe9c0; border-radius:10px; box-shadow:0 3px 0 #96613c; overflow:hidden; flex-shrink:0 }
+.me-total .me-open { font-size:.91rem; padding-inline:1rem; font-weight:750; min-height:44px }
+.me-total .me-save { border-left:1px solid #bc955c; color:inherit }
+.me-total a:hover { background:#fff0c8 }
+.me-volumes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.6vw,20px); align-items:start }
+.me-volume {
+  --cover:#174d52; --edge:#103838;
+  background:#fff9e9; border-radius:8px 13px 13px 8px;
+  color:#33291e; overflow:hidden; scroll-margin-top:14px;
+  box-shadow:0 2px 0 #bda781,0 4px 0 #f4e2bf,0 6px 0 #947959,0 12px 18px #130a065c;
+}
+.me-volume:target { outline:3px solid #ffdc84; outline-offset:4px }
+.me-heat { --cover:#8f432e; --edge:#622b20 }
+.me-sound { --cover:#374973; --edge:#243054 }
+.me-volume header {
+  color:#fff8de; padding:1.15rem .85rem 1.12rem 1.3rem; position:relative; isolation:isolate;
+  background:linear-gradient(90deg,#140c0926 3px,#fff1af12 4px,transparent 7px,#0e080835 9px,transparent 11px),
+  radial-gradient(circle at 96% 10%,#ffffff18,transparent 38%),linear-gradient(120deg,var(--cover) 30%,var(--edge));
+  border-bottom:3px double #cfb57e;
+}
+.me-volume header small { display:block; color:#f4d49d; font-weight:650; font-size:.78rem; letter-spacing:.1em }
+.me-volume h3 { font-size:clamp(1.06rem,1.7vw,1.27rem); margin:.22rem 0 0; letter-spacing:-.045em; line-height:1.32 }
+.me-figure { display:block; width:18px; line-height:0 }
+.me-figure svg { width:100%; display:block }
+.me-volume header .me-figure { position:absolute; width:min(32%,102px); inset:50% 4% auto auto; transform:translateY(-50%); color:#ffe1ab; z-index:-1 }
+.me-volume ol { margin:0; padding:.15rem 0 .28rem; list-style:none; background:linear-gradient(90deg,#d5ba8933,transparent 4%,transparent 96%,#e4cfad26) }
+.me-volume li { min-height:52px; align-items:stretch }
+.me-volume li+li { border-top:1px solid #e5d7bf }
+.me-open { flex:1; gap:.55rem; min-width:0 }
+.me-volume .me-open { padding:.6rem 0 .6rem .9rem }
+.me-open strong { font-size:.97rem; line-height:1.35; letter-spacing:-.035em; font-weight:700 }
+.me-order { font-size:.75rem; color:var(--cover); font-weight:750; font-variant-numeric:tabular-nums }
+.me-pages { margin-left:auto; font-size:.74rem; color:#6b5b47; white-space:nowrap }
+.me-save { flex:0 0 44px; justify-content:center; min-height:44px; color:var(--cover) }
+.me-volume a:hover { background:#efe5ce }
+.me-volume .me-open:hover strong { text-decoration:underline; text-underline-offset:.19em }
+.me-shelf a:focus-visible { outline:2px solid #00605e; outline-offset:-3px }
+.me-extra { border-top:1px solid #c5956352; margin-top:1rem; padding-top:.6rem }
+.me-extra summary { color:#ffe6c4; cursor:pointer; min-height:44px; padding:.5rem 0; font-size:.93rem; font-weight:650 }
+.me-extra summary:focus-visible { outline:2px solid #ffd590 }
+.me-shelf + .worksheet-catalog { align-items:center; margin-top:1.9rem; color:#f1d2a8 }
+.me-shelf + .worksheet-catalog h3 { width:auto; margin-right:.5rem }
+@media(max-width:935px){
+  .me-volumes { grid-template-columns:1fr; gap:1.5rem }
+  .me-volume header { padding:.8rem 1.35rem; display:flex; align-items:center; gap:.85rem; min-height:68px }
+  .me-volume h3 { margin:0; font-size:1.17rem }
+  .me-volume header .me-figure { width:79px; right:4% }
+  .me-volume .me-open { padding-left:1.15rem; gap:.8rem }
+  .me-volume .me-save {flex-basis:52px}
+  .me-volume li {min-height:49px}
+  .me-open strong {font-size:1rem}
+  body[data-kind="worksheets"][data-course="mechanics"] {--wall-height:clamp(282px,65vw,386px)}
+}
+@media(max-width:540px){
+  .me-intro { margin:.25rem 0 1.2rem; padding-inline:.16rem }
+  .me-total .me-open { font-size:.84rem; padding-inline:.7rem }
+  .me-intro p { font-size:.79rem }
+  .me-shelf + .worksheet-catalog h3 {width:100%}
+  .me-shelf + .worksheet-catalog a {font-size:.81rem}
+  .me-volume .me-open {padding-left:.86rem; gap:.6rem}
+  .me-volume header {gap:.56rem; padding-left:1.1rem}
+  .me-volume header .me-figure { width:68px }
+}
+@media(max-width:396px){
+  .me-total {width:100%}
+  .me-total .me-open { justify-content:center }
+}
+
 @media(max-width:420px) {
   .worksheet-table :is(td,th) { padding:.3rem .25rem; font-size:.81rem }
 }

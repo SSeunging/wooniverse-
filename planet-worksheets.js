@@ -127,6 +127,98 @@
     return section;
   }
 
+
+  const mechanicsBooks = [
+    { id: 'motion', numeral: 'Ⅰ', topics: [
+      ['힘과 운동', 3], ['포물선 운동', 3], ['원운동', 2],
+      ['케플러 법칙과 중력', 3], ['탈출 속도', 2], ['일반 상대성 이론', 2]
+    ] },
+    { id: 'heat', numeral: 'Ⅱ', topics: [
+      ['단열과 열팽창', 2], ['이상 기체 법칙', 3], ['열역학 제1법칙', 2],
+      ['열기관과 열효율', 2], ['열역학 제2법칙', 2]
+    ] },
+    { id: 'sound', numeral: 'Ⅲ', topics: [
+      ['단진동', 4], ['탄성파', 2], ['도플러 효과', 3], ['소리의 간섭', 3], ['정상파', 3]
+    ] }
+  ];
+
+  // Original line drawings for the spines of the three volumes.
+  function figure(kind) {
+    const drawings = {
+      motion: '<g transform="rotate(-25 50 40)"><circle cx="50" cy="40" r="22" fill="#f6d399" stroke="none"/><path d="M31 32q16-13 38 0M28 39q22-11 44-1M31 49q17-9 39-3" stroke="#a67949"/><ellipse cx="50" cy="40" rx="46" ry="11" stroke-dasharray="150 37" transform="rotate(180 50 40)"/><path d="M4 40a46 11 0 0 0 92 0" stroke-width="2"/><circle cx="87" cy="34" r="4" fill="#fff3d9"/></g>',
+      heat: '<g stroke-width="1.8"><path d="M34 15h26m-20 0v21L19 65q-5 8 5 8h48q10 0 5-8L55 36V15"/><path fill="#f8c37a" stroke="none" d="M34 51q6-5 14-1t14 0l12 17q1 2-3 2H25q-3 0-2-2Z"/><circle cx="38" cy="61" r="3" stroke="#a04e33"/><circle cx="52" cy="55" r="2" fill="#fff3d9"/><path d="M54 27h-6m6 6h-4m7 6h-8M32 32q-9-5-3-11m38 12c10-10-5-13 4-22"/></g>',
+      sound: Array.from({length:6}, (_,i) => '<path opacity="'+(1-.115*i)+'" d="M3 '+(40+i)+' C24 '+(40-i*12)+' 26 '+(4+i*11)+' 49 40 S74 '+(78-i*12)+' 97 40" stroke-width="1.65"/>').join('')+'<circle cx="49" cy="40" r="3.5" fill="#f3cf89"/><circle cx="20" cy="19" r="3" fill="#fff2c0"/>',
+      save: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke-width="1.8"/>'
+    };
+    const wrap = node('span', 'me-figure');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<svg viewBox="0 0 '+ (kind === 'save' ? '24 24' : '100 80') +
+      '" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
+      drawings[kind] + '</svg>';
+    return wrap;
+  }
+
+  function pdfLink(code, title, save = false) {
+    const a = node('a', save ? 'me-save' : 'me-open');
+    a.href = './me-sheet-' + code + '.pdf';
+    const description = title + ' PDF ' + (save ? '저장' : '열기 (새 탭)');
+    a.title = description;
+    a.setAttribute('aria-label', description);
+    if (save) {
+      a.download = 'WOONIVERSE_역학과에너지_' + title.replaceAll(' ', '_') + '_학생용.pdf';
+      a.append(figure('save'));
+    } else {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    return a;
+  }
+
+  function showMechanics(container, course, toolbar, paper) {
+    const shelf = node('div', 'me-shelf');
+    const intro = node('header', 'me-intro');
+    const lead = node('div');
+    const all = mechanicsBooks.flatMap(book => book.topics);
+    const count = all.reduce((sum, item) => sum + item[1], 0);
+    lead.append(node('h2', '', '개념 학습지'), node('p', '', '학생용  ·  ' + all.length + '개 주제  ·  A4 ' + count + '쪽'));
+    const total = node('div', 'me-total');
+    const open = pdfLink('all', '전체 학습지');
+    open.textContent = '전체 PDF 열기 ↗';
+    total.append(open, pdfLink('all', '전체 학습지', true));
+    intro.append(lead, total);
+    const volumes = node('div', 'me-volumes');
+    for (const [i, book] of mechanicsBooks.entries()) {
+      const unit = course.units.find(item => item.id === book.id);
+      const volume = node('section', 'me-volume me-' + book.id);
+      volume.id = 'unit/' + book.id;
+      const head = node('header');
+      const title = node('h3', '', unit.title);
+      title.id = 'me-' + book.id;
+      volume.setAttribute('aria-labelledby', title.id);
+      head.append(node('small', '', book.numeral + ' 단원'), title, figure(book.id));
+      const list = node('ol');
+      for (const [j, [name, pages]] of book.topics.entries()) {
+        const code = String(i + 1) + (j + 1);
+        const li = node('li');
+        const view = pdfLink(code, name);
+        view.append(node('span', 'me-order', String(j + 1).padStart(2, '0')),
+          node('strong', '', name), node('span', 'me-pages', pages + '쪽'));
+        li.append(view, pdfLink(code, name, true));
+        list.append(li);
+      }
+      volume.append(head, list);
+      volumes.append(volume);
+    }
+    shelf.append(intro, volumes);
+    const extra = node('details', 'me-extra');
+    extra.append(node('summary', '', '추가 활동  ·  ' + sheets.mechanics.title), toolbar, paper);
+    const links = libraryLinks(course);
+    container.replaceChildren(shelf, ...(links ? [links] : []), extra);
+    // The island also links directly to a volume from a lesson marker.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && volumes.contains(target)) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
   function render(container, slug, course) {
     const sheet = sheets[slug];
     if (!sheet) return false;
@@ -159,8 +251,8 @@
     print.type = 'button';
     print.addEventListener('click', () => window.print());
     toolbar.append(print);
-    const links = slug === 'mechanics' ? libraryLinks(course) : null;
-    container.replaceChildren(...(links ? [links] : []), toolbar, paper);
+    if (slug === 'mechanics') showMechanics(container, course, toolbar, paper);
+    else container.replaceChildren(toolbar, paper);
     return true;
   }
 
@@ -173,7 +265,7 @@
   window.addEventListener('beforeprint', () => {
     clearPrintSheet();
     const paper = document.querySelector('#room-content .worksheet-paper, dialog[open] .worksheet-paper');
-    if (!paper) return;
+    if (!paper || paper.closest('details:not([open])')) return;
     const copy = paper.cloneNode(true);
     const answers = paper.querySelectorAll('textarea');
     copy.querySelectorAll('textarea').forEach((input, i) => {
