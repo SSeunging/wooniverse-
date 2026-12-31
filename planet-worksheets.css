@@ -89,6 +89,43 @@ body[data-course="mechanics"] .room-panel:has(.me-shelf) {
 .me-shelf a:focus-visible { outline:2px solid #00605e; outline-offset:-3px }
 .me-shelf + .worksheet-catalog { align-items:center; margin-top:1.9rem; color:#f1d2a8 }
 .me-shelf + .worksheet-catalog h3 { width:auto; margin-right:.5rem }
+/* 전자기와 양자 · 수정 기록 보관실 */
+body[data-kind="worksheets"][data-course="em-quantum"] {
+  --wall-height:clamp(350px,47svh,545px);
+  background:radial-gradient(ellipse at 68% 15%,#504075,#251f3d 54%,#151328);
+}
+body[data-kind="worksheets"][data-course="em-quantum"]::before {
+  background:linear-gradient(0deg,#251f3d,transparent 24%),
+    linear-gradient(100deg,#160f29e8,transparent 51%,#17122e18),var(--scene) center 57% / cover;
+}
+body[data-kind="worksheets"][data-course="em-quantum"] .room-layout:has(#room-units[hidden]) {max-width:68rem}
+body[data-course="em-quantum"] .room-hero:has(+ .room-layout .me-shelf) {min-height:calc(var(--wall-height) - 3.25rem)}
+body[data-course="em-quantum"] .room-panel:has(.me-shelf) {
+  padding:clamp(14px,2.25vw,27px);
+  border-color:#9883be;
+  background:linear-gradient(135deg,#40345b,#292242 58%,#332957);
+  box-shadow:0 2px 0 #120d24,inset 0 0 0 4px #281f42,inset 0 0 0 5px #ddcdff28,0 18px 44px #0b071b70;
+}
+.me-fields {--cover:#334e82;--edge:#252949}
+.me-optics {--cover:#206365;--edge:#1c384f}
+.me-quantum {--cover:#674480;--edge:#392850}
+[data-course="em-quantum"] .me-intro p {color:#ded5f8}
+[data-course="em-quantum"] .me-volume {background:#fffbf1;color:#282338}
+[data-course="em-quantum"] .me-volume a:hover {background:#efe9fa}
+[data-course="em-quantum"] .me-volume header .me-figure {color:#ffe2ad}
+[data-course="em-quantum"] .me-volume header small {white-space:nowrap}
+@media(min-width:936px) and (max-width:1110px){
+  [data-course="em-quantum"] .me-volume .me-open {gap:.38rem;padding-left:.66rem}
+  [data-course="em-quantum"] .me-open strong {font-size:.9rem}
+}
+@media(max-width:380px){
+  [data-course="em-quantum"] .me-volume header .me-figure {width:17%}
+  [data-course="em-quantum"] .me-volume header {padding-left:.88rem;gap:.42rem}
+  [data-course="em-quantum"] .me-volume h3 {font-size:1rem}
+  [data-course="em-quantum"] .me-volume .me-open {gap:.4rem;padding-left:.62rem}
+  [data-course="em-quantum"] .me-open strong {font-size:.92rem}
+  [data-course="em-quantum"] .me-volume .me-save {flex-basis:44px}
+}
 @media(max-width:935px){
   .me-volumes { grid-template-columns:1fr; gap:1.5rem }
   .me-volume header { padding:.8rem 1.35rem; display:flex; align-items:center; gap:.85rem; min-height:68px }
@@ -98,7 +135,7 @@ body[data-course="mechanics"] .room-panel:has(.me-shelf) {
   .me-volume .me-save {flex-basis:52px}
   .me-volume li {min-height:49px}
   .me-open strong {font-size:1rem}
-  body[data-kind="worksheets"][data-course="mechanics"] {--wall-height:clamp(282px,65vw,386px)}
+  body[data-kind="worksheets"]:is([data-course="mechanics"],[data-course="em-quantum"]) {--wall-height:clamp(282px,65vw,386px)}
 }
 @media(max-width:540px){
   .me-intro { margin:.25rem 0 1.2rem; padding-inline:.16rem }

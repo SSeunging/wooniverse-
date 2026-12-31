@@ -36,17 +36,6 @@
         '같은 조건에서 전압을 4.5 V로 바꾸면 전류가 얼마일지 예상하세요. 예상에 사용한 관계를 식이나 문장으로 쓰세요.'
       ]
     },
-    'em-quantum': {
-      unit: 'optics', title: '볼록 렌즈로 맺은 상 관찰하기',
-      setup: '높이 2.0 cm인 물체와 볼록 렌즈를 놓고 스크린을 움직여 선명한 실상을 찾았다. 거리는 렌즈 중심에서 측정했고, 상의 높이는 크기만 기록했다.',
-      columns: ['물체 거리 (cm)', '상 거리 (cm)', '상 높이 (cm)'],
-      rows: [['30', '15', '1.0'], ['20', '20', '2.0'], ['15', '30', '4.0']],
-      questions: [
-        '물체를 렌즈 쪽으로 옮기면 선명한 상을 얻기 위해 스크린을 어느 방향으로 옮겨야 했나요?',
-        '상 높이를 물체 높이로 나누어 세 경우의 배율을 구하세요. 상 거리를 물체 거리로 나눈 값과 비교하세요.',
-        '이 실험에서 물체보다 큰 실상을 얻은 배치를 고르고, 그때 필요한 렌즈와 스크린 사이의 거리를 쓰세요.'
-      ]
-    },
     experiments: {
       unit: 'methods', title: '컵의 보온 효과를 어떻게 비교할까?',
       setup: '같은 컵 두 개에 같은 양의 따뜻한 물을 담았다. 한 컵만 천으로 감싸고 같은 방에 두었다. 아래는 모형 측정 자료다.',
@@ -131,12 +120,30 @@
     ] }
   ];
 
-  // Original line drawings for the spines of the three volumes.
+  const emBooks = [
+    { id: 'fields', numeral: 'Ⅰ', topics: [
+      ['전기장과 전위', 3], ['정전기 유도와 유전 분극', 2], ['전류에 의한 자기장', 3],
+      ['로런츠 힘', 3], ['전자기 유도', 3], ['회로 소자와 반도체 소자', 3]
+    ] },
+    { id: 'optics', numeral: 'Ⅱ', topics: [
+      ['파동의 간섭과 회절', 3], ['렌즈와 상', 3], ['편광의 원리와 활용', 2],
+      ['레이저의 원리와 활용', 2]
+    ] },
+    { id: 'quantum', numeral: 'Ⅲ', topics: [
+      ['광전 효과', 3], ['물질파', 3], ['양자 기술', 2],
+      ['양자 터널 효과', 2], ['현대 원자 모형', 3], ['별의 에너지와 스펙트럼', 3]
+    ] },
+  ];
+
+  // Original line drawings for each volume.
   function figure(kind) {
     const drawings = {
       motion: '<g transform="rotate(-25 50 40)"><circle cx="50" cy="40" r="22" fill="#f6d399" stroke="none"/><path d="M31 32q16-13 38 0M28 39q22-11 44-1M31 49q17-9 39-3" stroke="#a67949"/><ellipse cx="50" cy="40" rx="46" ry="11" stroke-dasharray="150 37" transform="rotate(180 50 40)"/><path d="M4 40a46 11 0 0 0 92 0" stroke-width="2"/><circle cx="87" cy="34" r="4" fill="#fff3d9"/></g>',
       heat: '<g stroke-width="1.8"><path d="M34 15h26m-20 0v21L19 65q-5 8 5 8h48q10 0 5-8L55 36V15"/><path fill="#f8c37a" stroke="none" d="M34 51q6-5 14-1t14 0l12 17q1 2-3 2H25q-3 0-2-2Z"/><circle cx="38" cy="61" r="3" stroke="#a04e33"/><circle cx="52" cy="55" r="2" fill="#fff3d9"/><path d="M54 27h-6m6 6h-4m7 6h-8M32 32q-9-5-3-11m38 12c10-10-5-13 4-22"/></g>',
       sound: Array.from({length:6}, (_,i) => '<path opacity="'+(1-.115*i)+'" d="M3 '+(40+i)+' C24 '+(40-i*12)+' 26 '+(4+i*11)+' 49 40 S74 '+(78-i*12)+' 97 40" stroke-width="1.65"/>').join('')+'<circle cx="49" cy="40" r="3.5" fill="#f3cf89"/><circle cx="20" cy="19" r="3" fill="#fff2c0"/>',
+      fields: '<g stroke-width="1.5"><path d="M18 40C-8 -6 108 -6 82 40M18 40C-8 86 108 86 82 40M18 40Q50 -5 82 40M18 40Q50 85 82 40M18 40H82"/><path d="m48 14 5 4-5 4m0 14 5 4-5 4m0 14 5 4-5 4"/><circle cx="18" cy="40" r="11" fill="#ffa58f"/><circle cx="82" cy="40" r="11" fill="#8ddcfe"/><path d="M13 40h10m-5-5v10M77 40h10" stroke="#342443" stroke-width="2.5"/></g>',
+      optics: '<g stroke-width="1.8"><path d="M12 67 45 11 77 67Z" fill="#cdb8ff" fill-opacity=".23"/><path d="M45 11 39 60 12 67m27-7 38 7" opacity=".55"/><path d="m3 53 24-12 33-4" stroke="#fffceb" stroke-width="2.5"/><path d="m60 37 36-3" stroke="#f89f8d"/><path d="m61 38 35 2" stroke="#ffdb8a"/><path d="m62 39 34 7" stroke="#98f1da"/><path d="m63 40 33 12" stroke="#88d4ff"/><path d="m64 41 32 17" stroke="#d8b8ff"/></g>',
+      quantum: '<g stroke-width="1.65"><ellipse cx="50" cy="40" rx="44" ry="14"/><ellipse cx="50" cy="40" rx="44" ry="14" transform="rotate(60 50 40)"/><ellipse cx="50" cy="40" rx="44" ry="14" transform="rotate(-60 50 40)"/><circle cx="50" cy="40" r="8" fill="#ffcf89"/><circle cx="12" cy="33" r="3.5" fill="#bfedff"/><circle cx="84" cy="49" r="3" fill="#ffddda"/><circle cx="28" cy="78" r="2" fill="#d3bfff"/></g>',
       save: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke-width="1.8"/>'
     };
     const wrap = node('span', 'me-figure');
@@ -147,14 +154,14 @@
     return wrap;
   }
 
-  function pdfLink(code, title, save = false) {
+  function sheetLink(em, code, title, save = false) {
     const a = node('a', save ? 'me-save' : 'me-open');
-    a.href = './me-sheet-' + code + '.pdf?v=2';
+    a.href = em ? './eq-sheet-' + code + '.pdf?v=1' : './me-sheet-' + code + '.pdf?v=2';
     const description = title + ' PDF ' + (save ? '저장' : '열기 (새 탭)');
     a.title = description;
     a.setAttribute('aria-label', description);
     if (save) {
-      a.download = 'WOONIVERSE_역학과에너지_' + title.replaceAll(' ', '_') + '_학생용.pdf';
+      a.download = (em ? 'WOONIVERSE_전자기와양자_' : 'WOONIVERSE_역학과에너지_') + title.replaceAll(' ', '_') + '_학생용.pdf';
       a.append(figure('save'));
     } else {
       a.target = '_blank';
@@ -163,11 +170,14 @@
     return a;
   }
 
-  function showMechanics(container, course) {
+  function showBooks(container, course, slug) {
+    const em = slug === 'em-quantum';
+    const books = em ? emBooks : mechanicsBooks;
+    const pdfLink = (code, title, save) => sheetLink(em, code, title, save);
     const shelf = node('div', 'me-shelf');
     const intro = node('header', 'me-intro');
     const lead = node('div');
-    const all = mechanicsBooks.flatMap(book => book.topics);
+    const all = books.flatMap(book => book.topics);
     const count = all.reduce((sum, item) => sum + item[1], 0);
     lead.append(node('h2', '', '개념 학습지'), node('p', '', '학생용  ·  ' + all.length + '개 주제  ·  A4 ' + count + '쪽'));
     const total = node('div', 'me-total');
@@ -176,7 +186,7 @@
     total.append(open, pdfLink('all', '전체 학습지', true));
     intro.append(lead, total);
     const volumes = node('div', 'me-volumes');
-    for (const [i, book] of mechanicsBooks.entries()) {
+    for (const [i, book] of books.entries()) {
       const unit = course.units.find(item => item.id === book.id);
       const volume = node('section', 'me-volume me-' + book.id);
       volume.id = 'unit/' + book.id;
@@ -207,8 +217,8 @@
   }
 
   function render(container, slug, course) {
-    if (slug === 'mechanics') {
-      showMechanics(container, course);
+    if (slug === 'mechanics' || slug === 'em-quantum') {
+      showBooks(container, course, slug);
       return true;
     }
     const sheet = sheets[slug];
