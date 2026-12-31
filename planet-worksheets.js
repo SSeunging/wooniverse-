@@ -156,7 +156,7 @@
 
   function sheetLink(em, code, title, save = false) {
     const a = node('a', save ? 'me-save' : 'me-open');
-    a.href = em ? './eq-sheet-' + code + '.pdf?v=1' : './me-sheet-' + code + '.pdf?v=2';
+    a.href = em ? './eq-sheet-' + code + '.pdf?v=2' : './me-sheet-' + code + '.pdf?v=2';
     const description = title + ' PDF ' + (save ? '저장' : '열기 (새 탭)');
     a.title = description;
     a.setAttribute('aria-label', description);
