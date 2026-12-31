@@ -36,17 +36,6 @@
         '같은 조건에서 전압을 4.5 V로 바꾸면 전류가 얼마일지 예상하세요. 예상에 사용한 관계를 식이나 문장으로 쓰세요.'
       ]
     },
-    mechanics: {
-      unit: 'heat', title: '움직이는 피스톤의 에너지 장부',
-      setup: '마찰을 무시할 수 있는 피스톤 안의 기체가 열을 받고 팽창했다. 표에서 일은 기체가 외부에 한 일을 뜻한다.',
-      columns: ['과정', '받은 열 (J)', '외부에 한 일 (J)'],
-      rows: [['A', '150', '40'], ['B', '150', '90']],
-      questions: [
-        '기체가 얻은 에너지와 외부로 전달한 에너지를 각각 어떤 항목에서 읽을 수 있나요?',
-        '과정 A와 B에서 기체의 내부 에너지가 얼마나 변했는지 계산하고 증가 또는 감소를 표시하세요.',
-        '피스톤을 고정하고 기체에 열 150 J을 공급한다면 결과가 어떻게 바뀔까요? 기체가 하는 일과 내부 에너지 변화를 연결해 설명하세요.'
-      ]
-    },
     'em-quantum': {
       unit: 'optics', title: '볼록 렌즈로 맺은 상 관찰하기',
       setup: '높이 2.0 cm인 물체와 볼록 렌즈를 놓고 스크린을 움직여 선명한 실상을 찾았다. 거리는 렌즈 중심에서 측정했고, 상의 높이는 크기만 기록했다.',
@@ -160,7 +149,7 @@
 
   function pdfLink(code, title, save = false) {
     const a = node('a', save ? 'me-save' : 'me-open');
-    a.href = './me-sheet-' + code + '.pdf';
+    a.href = './me-sheet-' + code + '.pdf?v=2';
     const description = title + ' PDF ' + (save ? '저장' : '열기 (새 탭)');
     a.title = description;
     a.setAttribute('aria-label', description);
@@ -174,7 +163,7 @@
     return a;
   }
 
-  function showMechanics(container, course, toolbar, paper) {
+  function showMechanics(container, course) {
     const shelf = node('div', 'me-shelf');
     const intro = node('header', 'me-intro');
     const lead = node('div');
@@ -210,16 +199,18 @@
       volumes.append(volume);
     }
     shelf.append(intro, volumes);
-    const extra = node('details', 'me-extra');
-    extra.append(node('summary', '', '추가 활동  ·  ' + sheets.mechanics.title), toolbar, paper);
     const links = libraryLinks(course);
-    container.replaceChildren(shelf, ...(links ? [links] : []), extra);
+    container.replaceChildren(shelf, ...(links ? [links] : []));
     // The island also links directly to a volume from a lesson marker.
     const target = document.getElementById(location.hash.slice(1));
     if (target && volumes.contains(target)) requestAnimationFrame(() => target.scrollIntoView());
   }
 
   function render(container, slug, course) {
+    if (slug === 'mechanics') {
+      showMechanics(container, course);
+      return true;
+    }
     const sheet = sheets[slug];
     if (!sheet) return false;
     const draft = loadDraft(slug);
@@ -251,8 +242,7 @@
     print.type = 'button';
     print.addEventListener('click', () => window.print());
     toolbar.append(print);
-    if (slug === 'mechanics') showMechanics(container, course, toolbar, paper);
-    else container.replaceChildren(toolbar, paper);
+    container.replaceChildren(toolbar, paper);
     return true;
   }
 

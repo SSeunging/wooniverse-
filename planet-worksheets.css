@@ -87,9 +87,6 @@ body[data-course="mechanics"] .room-panel:has(.me-shelf) {
 .me-volume a:hover { background:#efe5ce }
 .me-volume .me-open:hover strong { text-decoration:underline; text-underline-offset:.19em }
 .me-shelf a:focus-visible { outline:2px solid #00605e; outline-offset:-3px }
-.me-extra { border-top:1px solid #c5956352; margin-top:1rem; padding-top:.6rem }
-.me-extra summary { color:#ffe6c4; cursor:pointer; min-height:44px; padding:.5rem 0; font-size:.93rem; font-weight:650 }
-.me-extra summary:focus-visible { outline:2px solid #ffd590 }
 .me-shelf + .worksheet-catalog { align-items:center; margin-top:1.9rem; color:#f1d2a8 }
 .me-shelf + .worksheet-catalog h3 { width:auto; margin-right:.5rem }
 @media(max-width:935px){
